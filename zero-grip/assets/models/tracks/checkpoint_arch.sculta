@@ -1,0 +1,22 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - CHECKPOINT ARCH (Arco Holografico de Setor)
+# ==============================================================================
+
+# 1. Pilares inclinados de aluminio escuro (largura util de 22m)
+arch_pillars = box(0.85, 1.10, 6.20, z0=0.0) | move(-11.4, 0.0, 0.0)
+  | add(box(0.85, 1.10, 6.20, z0=0.0), at=(11.4, 0.0, 0.0))
+  | add(box(23.6, 0.90, 0.65, at=(0.0, 0.0, 6.20)))
+  | mat("arch_dark_metal", color=(0.14, 0.18, 0.24), metallic=0.78, roughness=0.35)
+
+# 2. Faixas luminosas de checkpoint (azul-esmeralda neon)
+arch_leds = box(22.0, 1.02, 0.18, at=(0.0, 0.0, 5.82))
+  | add(box(0.18, 1.16, 5.40, at=(-10.95, 0.0, 2.85)))
+  | add(box(0.18, 1.16, 5.40, at=(10.95, 0.0, 2.85)))
+  | mat("checkpoint_neon", color=(0.10, 0.95, 0.72), metallic=0.0, roughness=0.15, emissive=(0.08, 0.95, 0.70), emissive_strength=2.40)
+
+# 3. Bases reforçadas no gelo
+arch_bases = box(1.50, 1.70, 0.35, z0=0.0) | move(-11.4, 0.0, 0.0)
+  | add(box(1.50, 1.70, 0.35, z0=0.0), at=(11.4, 0.0, 0.0))
+  | mat("arch_base_white", color=(0.86, 0.91, 0.96), metallic=0.20, roughness=0.35)

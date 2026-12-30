@@ -7,8 +7,10 @@ extends CharacterBody3D
 signal snap_boost_triggered(tier: int)
 signal cryo_pad_hit()
 signal overheat_started()
+signal reset_requested()
 
 @export var config: SledConfig
+@export var controls_locked: bool = false
 @export var default_surface: SurfaceProfile
 @export var input_provider_path: NodePath = NodePath("LocalInputProvider")
 @export var visual_pivot_path: NodePath = NodePath("SledVisuals")
@@ -46,6 +48,7 @@ var _overheat_timer: float = 0.0
 var _hop_cooldown_timer: float = 0.0
 var _coyote_timer: float = 0.0
 var _pad_cooldown_timer: float = 0.0
+var _spinout_timer: float = 0.0
 var _was_grounded: bool = true
 var _visual_roll: float = 0.0
 var _visual_pitch: float = 0.0
@@ -76,7 +79,21 @@ func _physics_process(delta: float) -> void:
 		_input_provider.poll_input(current_input)
 
 	if current_input.reset_pressed:
-		respawn()
+		if reset_requested.get_connections().size() > 0:
+			reset_requested.emit()
+		else:
+			respawn()
+		return
+
+	if controls_locked:
+		velocity.x = 0.0
+		velocity.z = 0.0
+		if not is_on_floor():
+			velocity.y -= config.gravity * delta
+		move_and_slide()
+		speed_mps = 0.0
+		speed_kmh = 0.0
+		slip_angle_deg = 0.0
 		return
 
 	_update_timers(delta)
@@ -148,6 +165,8 @@ func _physics_process(delta: float) -> void:
 	var lat_speed: float = horiz_vel.dot(right_dir)
 
 	var max_speed: float = config.base_top_speed * current_surface.top_speed_multiplier
+	if _spinout_timer > 0.0:
+		max_speed *= 0.35
 	if is_overheated:
 		max_speed *= config.overheat_speed_factor
 	if is_boosting:
@@ -227,9 +246,25 @@ func respawn() -> void:
 	thermal_heat = 0.0
 	is_overheated = false
 	_overheat_timer = 0.0
+	_spinout_timer = 0.0
+	boost_meter = config.starting_boost_meter
+
+
+func apply_launch_boost(is_perfect: bool) -> void:
+	var forward_dir: Vector3 = -global_transform.basis.z
+	if is_perfect:
+		velocity += forward_dir * (config.tier1_boost_speed + 12.0)
+		snap_boost_bonus = maxf(snap_boost_bonus, config.tier1_boost_speed)
+		snap_boost_timer = maxf(snap_boost_timer, 0.90)
+		snap_boost_triggered.emit(1)
+	else:
+		_spinout_timer = 0.65
+		overheat_started.emit()
 
 
 func _update_timers(delta: float) -> void:
+	if _spinout_timer > 0.0:
+		_spinout_timer = maxf(0.0, _spinout_timer - delta)
 	if snap_boost_timer > 0.0:
 		snap_boost_timer = maxf(0.0, snap_boost_timer - delta)
 		if snap_boost_timer <= 0.0:

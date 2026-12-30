@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/race/ghost_visual.gd" id="1_gv"]
+[ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_v1.glb" id="2_sled_glb"]
+
+[node name="GhostSled" type="Node3D"]
+script = ExtResource("1_gv")
+
+[node name="AeroSledModel" parent="." instance=ExtResource("2_sled_glb")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

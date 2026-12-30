@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=43 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/racers/player_sled.tscn" id="1_sled"]
 [ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="2_hud"]
@@ -9,6 +9,12 @@
 [ext_resource type="Resource" path="res://resources/surfaces/cryo_pad.tres" id="7_pad"]
 [ext_resource type="PackedScene" path="res://assets/models/tracks/cryo_boost_pad.glb" id="8_pad_glb"]
 [ext_resource type="PackedScene" path="res://assets/models/tracks/start_gate.glb" id="9_gate_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/checkpoint_arch.glb" id="10_cp_glb"]
+[ext_resource type="Script" path="res://scripts/race/checkpoint_zone.gd" id="11_cp_script"]
+[ext_resource type="Script" path="res://scripts/race/race_manager.gd" id="12_rm"]
+[ext_resource type="Script" path="res://scripts/race/ghost_system.gd" id="13_gs"]
+[ext_resource type="Resource" path="res://resources/tracks/cryo_test_oval.tres" id="14_td"]
+[ext_resource type="PackedScene" path="res://scenes/racers/ghost_sled.tscn" id="15_ghost"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_Arctic"]
 sky_top_color = Color(0.14, 0.34, 0.58, 1)
@@ -119,6 +125,9 @@ size = Vector3(4, 5, 260)
 [sub_resource type="BoxMesh" id="Mesh_WallEW"]
 material = SubResource("Mat_Barrier")
 size = Vector3(4, 5, 260)
+
+[sub_resource type="BoxShape3D" id="Shape_CheckpointWide"]
+size = Vector3(72, 10, 6)
 
 [node name="CryoTestOval" type="Node3D"]
 
@@ -305,10 +314,70 @@ radius = 0.65
 height = 4.4
 material = SubResource("Mat_PylonOrange")
 
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Checkpoint_0_Finish" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0, 0)
+script = ExtResource("11_cp_script")
+checkpoint_index = 0
+is_finish_line = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_0_Finish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="Checkpoint_1_North" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -92)
+script = ExtResource("11_cp_script")
+checkpoint_index = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_1_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_1_North" instance=ExtResource("10_cp_glb")]
+
+[node name="Checkpoint_2_West" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 0, 0)
+script = ExtResource("11_cp_script")
+checkpoint_index = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_2_West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_2_West" instance=ExtResource("10_cp_glb")]
+
+[node name="Checkpoint_3_South" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 92)
+script = ExtResource("11_cp_script")
+checkpoint_index = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_3_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_3_South" instance=ExtResource("10_cp_glb")]
+
 [node name="PlayerSled" parent="." instance=ExtResource("1_sled")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.15, 14)
+
+[node name="GhostSled" parent="." instance=ExtResource("15_ghost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.15, 14)
+
+[node name="GhostSystem" type="Node" parent="."]
+script = ExtResource("13_gs")
+ghost_sled_path = NodePath("../GhostSled")
+
+[node name="RaceManager" type="Node" parent="."]
+script = ExtResource("12_rm")
+track_data = ExtResource("14_td")
+racer_path = NodePath("../PlayerSled")
+ghost_system_path = NodePath("../GhostSystem")
+checkpoints_root_path = NodePath("../Checkpoints")
 
 [node name="HUDLayer" type="CanvasLayer" parent="."]
 
 [node name="RaceHUD" parent="HUDLayer" instance=ExtResource("2_hud")]
 racer_path = NodePath("../../PlayerSled")
+race_manager_path = NodePath("../../RaceManager")

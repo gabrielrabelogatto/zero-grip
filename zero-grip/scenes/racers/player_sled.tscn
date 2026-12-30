@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/racer/racer_controller.gd" id="1_ctrl"]
 [ext_resource type="Resource" path="res://resources/sled_configs/aero_sled_default.tres" id="2_cfg"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/racer/local_input_provider.gd" id="4_in"]
 [ext_resource type="Script" path="res://scripts/racer/racer_camera.gd" id="5_cam"]
 [ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_v1.glb" id="6_sled_glb"]
+[ext_resource type="Script" path="res://scripts/racer/racer_audio.gd" id="7_audio"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_body"]
 size = Vector3(1.26, 0.72, 2.55)
@@ -78,3 +79,7 @@ script = ExtResource("5_cam")
 current = true
 fov = 72.0
 far = 650.0
+
+[node name="RacerAudio" type="Node" parent="."]
+script = ExtResource("7_audio")
+
