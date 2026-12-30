@@ -45,6 +45,11 @@ func _ready() -> void:
 			_race_manager.race_finished.connect(func(_t: float, _b: float, _m: String, _pb: bool) -> void: audio.play_cue(880.0, 0.35))
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://scenes/main/track_select.tscn")
+
+
 func _process(_delta: float) -> void:
 	if _racer != null:
 		_update_racer_telemetry()

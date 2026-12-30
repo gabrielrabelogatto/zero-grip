@@ -1,0 +1,19 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - TRACK RACING BARRIER (Barreira Modular de Pista 8m)
+# ==============================================================================
+
+# 1. Corpo principal da barreira (8m de comprimento, 1.2m de altura)
+barrier_body = box(8.00, 0.65, 1.15, z0=0.0)
+  | mat("barrier_dark", color=(0.13, 0.17, 0.23), metallic=0.55, roughness=0.40)
+
+# 2. Tampo superior branco de alta visibilidade
+barrier_cap = box(8.04, 0.70, 0.14, at=(0.0, 0.0, 1.18))
+  | mat("barrier_white", color=(0.90, 0.94, 0.98), metallic=0.15, roughness=0.30)
+
+# 3. Faixas refletivas neon (laranja de curva / alerta)
+barrier_stripes = box(1.40, 0.72, 0.26, at=(-2.60, 0.0, 0.62))
+  | add(box(1.40, 0.72, 0.26, at=(0.0, 0.0, 0.62)))
+  | add(box(1.40, 0.72, 0.26, at=(2.60, 0.0, 0.62)))
+  | mat("barrier_neon_orange", color=(1.0, 0.45, 0.12), metallic=0.0, roughness=0.20, emissive=(1.0, 0.42, 0.10), emissive_strength=1.80)

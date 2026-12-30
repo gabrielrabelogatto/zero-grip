@@ -1,0 +1,23 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - ALPINE SNOW PINE (Pinheiro Nevado para Cenario)
+# ==============================================================================
+
+# 1. Tronco de madeira escura
+trunk = cyl(0.32, 2.20, segs=12, z0=0.0)
+  | mat("pine_bark", color=(0.24, 0.16, 0.11), metallic=0.0, roughness=0.90)
+
+# 2. Camadas de folhagem verde-pinheiro escuro
+foliage = box(3.40, 3.40, 1.35, at=(0.0, 0.0, 2.40))
+  | add(box(2.60, 2.60, 1.30, at=(0.0, 0.0, 3.65)) | rot(0, 0, 45))
+  | add(box(1.85, 1.85, 1.25, at=(0.0, 0.0, 4.85)))
+  | add(box(1.10, 1.10, 1.15, at=(0.0, 0.0, 5.95)) | rot(0, 0, 45))
+  | mat("pine_needles", color=(0.09, 0.24, 0.18), metallic=0.0, roughness=0.82)
+
+# 3. Camadas de neve acumulada no topo de cada nivel
+snow_caps = box(3.52, 3.52, 0.28, at=(0.0, 0.0, 3.12))
+  | add(box(2.70, 2.70, 0.26, at=(0.0, 0.0, 4.35)) | rot(0, 0, 45))
+  | add(box(1.94, 1.94, 0.24, at=(0.0, 0.0, 5.52)))
+  | add(box(1.18, 1.18, 0.26, at=(0.0, 0.0, 6.58)) | rot(0, 0, 45))
+  | mat("pine_snow", color=(0.92, 0.96, 1.0), metallic=0.0, roughness=0.72)

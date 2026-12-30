@@ -1,0 +1,375 @@
+[gd_scene load_steps=41 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/racers/player_sled.tscn" id="1_sled"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="2_hud"]
+[ext_resource type="Resource" path="res://resources/surfaces/mirror_ice.tres" id="3_mirror"]
+[ext_resource type="Resource" path="res://resources/surfaces/carved_ice.tres" id="4_carved"]
+[ext_resource type="Resource" path="res://resources/surfaces/black_ice.tres" id="5_black"]
+[ext_resource type="Resource" path="res://resources/surfaces/packed_snow.tres" id="6_snow"]
+[ext_resource type="Resource" path="res://resources/surfaces/cryo_pad.tres" id="7_pad"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/cryo_boost_pad.glb" id="8_pad_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/start_gate.glb" id="9_gate_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/checkpoint_arch.glb" id="10_cp_glb"]
+[ext_resource type="Script" path="res://scripts/race/checkpoint_zone.gd" id="11_cp_script"]
+[ext_resource type="Script" path="res://scripts/race/race_manager.gd" id="12_rm"]
+[ext_resource type="Script" path="res://scripts/race/ghost_system.gd" id="13_gs"]
+[ext_resource type="Resource" path="res://resources/tracks/frostbite_canyon.tres" id="14_td"]
+[ext_resource type="PackedScene" path="res://scenes/racers/ghost_sled.tscn" id="15_ghost"]
+[ext_resource type="Material" path="res://assets/materials/mat_mirror_ice.tres" id="16_mat_mirror"]
+[ext_resource type="Material" path="res://assets/materials/mat_carved_ice.tres" id="17_mat_carved"]
+[ext_resource type="Material" path="res://assets/materials/mat_black_ice.tres" id="18_mat_black"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="19_crystal"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ice_barrier.glb" id="20_barrier"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Sunset"]
+sky_top_color = Color(0.08, 0.12, 0.28, 1)
+sky_horizon_color = Color(0.88, 0.5, 0.36, 1)
+ground_bottom_color = Color(0.14, 0.18, 0.26, 1)
+ground_horizon_color = Color(0.68, 0.42, 0.36, 1)
+
+[sub_resource type="Sky" id="Sky_Sunset"]
+sky_material = SubResource("SkyMat_Sunset")
+
+[sub_resource type="Environment" id="Env_Sunset"]
+background_mode = 2
+sky = SubResource("Sky_Sunset")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.85
+glow_bloom = 0.3
+fog_enabled = true
+fog_light_color = Color(0.62, 0.46, 0.52, 1)
+fog_density = 0.002
+
+[sub_resource type="StandardMaterial3D" id="Mat_CanyonRock"]
+albedo_color = Color(0.18, 0.24, 0.34, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Mat_TunnelRoof"]
+albedo_color = Color(0.12, 0.18, 0.28, 1)
+roughness = 0.55
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(300, 2, 280)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+material = ExtResource("16_mat_mirror")
+size = Vector3(300, 2, 280)
+
+[sub_resource type="BoxShape3D" id="Shape_CanyonCore"]
+size = Vector3(110, 14, 120)
+
+[sub_resource type="BoxMesh" id="Mesh_CanyonCore"]
+material = SubResource("Mat_CanyonRock")
+size = Vector3(110, 14, 120)
+
+[sub_resource type="BoxShape3D" id="Shape_ChicanePillar"]
+size = Vector3(28, 12, 26)
+
+[sub_resource type="BoxMesh" id="Mesh_ChicanePillar"]
+material = SubResource("Mat_CanyonRock")
+size = Vector3(28, 12, 26)
+
+[sub_resource type="BoxShape3D" id="Shape_CarvedHairpin"]
+size = Vector3(140, 0.06, 38)
+
+[sub_resource type="BoxMesh" id="Mesh_CarvedHairpin"]
+material = ExtResource("17_mat_carved")
+size = Vector3(140, 0.06, 38)
+
+[sub_resource type="BoxShape3D" id="Shape_BlackTunnel"]
+size = Vector3(28, 0.06, 78)
+
+[sub_resource type="BoxMesh" id="Mesh_BlackTunnel"]
+material = ExtResource("18_mat_black")
+size = Vector3(28, 0.06, 78)
+
+[sub_resource type="BoxMesh" id="Mesh_TunnelRoof"]
+material = SubResource("Mat_TunnelRoof")
+size = Vector3(36, 2.5, 58)
+
+[sub_resource type="BoxShape3D" id="Shape_JumpRamp"]
+size = Vector3(18, 0.6, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_JumpRamp"]
+material = ExtResource("17_mat_carved")
+size = Vector3(18, 0.6, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_CryoPad"]
+size = Vector3(3.8, 0.12, 5.4)
+
+[sub_resource type="BoxShape3D" id="Shape_WallNS"]
+size = Vector3(300, 16, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_WallNS"]
+material = SubResource("Mat_CanyonRock")
+size = Vector3(300, 16, 8)
+
+[sub_resource type="BoxShape3D" id="Shape_WallEW"]
+size = Vector3(8, 16, 280)
+
+[sub_resource type="BoxMesh" id="Mesh_WallEW"]
+material = SubResource("Mat_CanyonRock")
+size = Vector3(8, 16, 280)
+
+[sub_resource type="BoxShape3D" id="Shape_CheckpointWide"]
+size = Vector3(92, 10, 6)
+
+[node name="FrostbiteCanyon" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Sunset")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.321394, 0.55667, 0, 0.866025, 0.5, -0.642788, -0.383022, 0.663414, 0, 70, 0)
+light_color = Color(1, 0.82, 0.68, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="TrackGeometry" type="Node3D" parent="."]
+
+[node name="CanyonIceFloor" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+metadata/surface_profile = ExtResource("3_mirror")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CanyonIceFloor"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="CollisionFloor" type="CollisionShape3D" parent="TrackGeometry/CanyonIceFloor"]
+shape = SubResource("Shape_Floor")
+
+[node name="CanyonCore" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+metadata/surface_profile = ExtResource("6_snow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CanyonCore"]
+shape = SubResource("Shape_CanyonCore")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CanyonCore"]
+mesh = SubResource("Mesh_CanyonCore")
+
+[node name="ChicanePillarEast" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 126, 6, -48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/ChicanePillarEast"]
+shape = SubResource("Shape_ChicanePillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/ChicanePillarEast"]
+mesh = SubResource("Mesh_ChicanePillar")
+
+[node name="CarvedHairpinNorth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -104)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedHairpinNorth"]
+shape = SubResource("Shape_CarvedHairpin")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CarvedHairpinNorth"]
+mesh = SubResource("Mesh_CarvedHairpin")
+
+[node name="CarvedHairpinSouth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 104)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedHairpinSouth"]
+shape = SubResource("Shape_CarvedHairpin")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CarvedHairpinSouth"]
+mesh = SubResource("Mesh_CarvedHairpin")
+
+[node name="BlackIceTunnelFloor" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 0.01, -30)
+metadata/surface_profile = ExtResource("5_black")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/BlackIceTunnelFloor"]
+shape = SubResource("Shape_BlackTunnel")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/BlackIceTunnelFloor"]
+mesh = SubResource("Mesh_BlackTunnel")
+
+[node name="TunnelRoof" type="MeshInstance3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 9.5, -34)
+mesh = SubResource("Mesh_TunnelRoof")
+
+[node name="TunnelGlow" type="OmniLight3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 6.5, -34)
+light_color = Color(0.2, 0.85, 1, 1)
+light_energy = 4.2
+omni_range = 36.0
+
+[node name="CanyonJumpRamp" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, -102, 1.1, 34)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CanyonJumpRamp"]
+shape = SubResource("Shape_JumpRamp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CanyonJumpRamp"]
+mesh = SubResource("Mesh_JumpRamp")
+
+[node name="CryoPad_TunnelEntry" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 0.02, -52)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_TunnelEntry"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_TunnelEntry" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_Landing" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 0.02, 64)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_Landing"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_Landing" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_SouthBoost" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 32, 0.02, 104)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_SouthBoost"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_SouthBoost" instance=ExtResource("8_pad_glb")]
+
+[node name="WallNorth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -138)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallNorth"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallNorth"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WallSouth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 138)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallSouth"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallSouth"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WallEast" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 148, 8, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallEast"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallEast"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="WallWest" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -148, 8, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallWest"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallWest"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="StartGate" parent="TrackGeometry" instance=ExtResource("9_gate_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 10)
+
+[node name="Scenery" type="Node3D" parent="."]
+
+[node name="Crystal_NE" parent="Scenery" instance=ExtResource("19_crystal")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 62, 0, -64)
+
+[node name="Crystal_NW" parent="Scenery" instance=ExtResource("19_crystal")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, -62, 0, -64)
+
+[node name="Crystal_SW" parent="Scenery" instance=ExtResource("19_crystal")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, -62, 0, 64)
+
+[node name="Crystal_SE" parent="Scenery" instance=ExtResource("19_crystal")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 62, 0, 64)
+
+[node name="Crystal_TunnelL" parent="Scenery" instance=ExtResource("19_crystal")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -122, 0, -34)
+
+[node name="Crystal_TunnelR" parent="Scenery" instance=ExtResource("19_crystal")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -82, 0, -34)
+
+[node name="Barrier_HairpinN1" parent="Scenery" instance=ExtResource("20_barrier")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 128, 0, -118)
+
+[node name="Barrier_HairpinN2" parent="Scenery" instance=ExtResource("20_barrier")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -128, 0, -118)
+
+[node name="Barrier_HairpinS1" parent="Scenery" instance=ExtResource("20_barrier")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -128, 0, 118)
+
+[node name="Barrier_HairpinS2" parent="Scenery" instance=ExtResource("20_barrier")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 128, 0, 118)
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Checkpoint_0_Finish" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0, 10)
+script = ExtResource("11_cp_script")
+checkpoint_index = 0
+is_finish_line = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_0_Finish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="Checkpoint_1_North" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -104)
+script = ExtResource("11_cp_script")
+checkpoint_index = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_1_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_1_North" instance=ExtResource("10_cp_glb")]
+
+[node name="Checkpoint_2_West" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -102, 0, 10)
+script = ExtResource("11_cp_script")
+checkpoint_index = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_2_West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_2_West" instance=ExtResource("10_cp_glb")]
+
+[node name="Checkpoint_3_South" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 104)
+script = ExtResource("11_cp_script")
+checkpoint_index = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_3_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_3_South" instance=ExtResource("10_cp_glb")]
+
+[node name="PlayerSled" parent="." instance=ExtResource("1_sled")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0.15, 26)
+
+[node name="GhostSled" parent="." instance=ExtResource("15_ghost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 95, 0.15, 26)
+
+[node name="GhostSystem" type="Node" parent="."]
+script = ExtResource("13_gs")
+ghost_sled_path = NodePath("../GhostSled")
+
+[node name="RaceManager" type="Node" parent="."]
+script = ExtResource("12_rm")
+track_data = ExtResource("14_td")
+racer_path = NodePath("../PlayerSled")
+ghost_system_path = NodePath("../GhostSystem")
+checkpoints_root_path = NodePath("../Checkpoints")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="RaceHUD" parent="HUDLayer" instance=ExtResource("2_hud")]
+racer_path = NodePath("../../PlayerSled")
+race_manager_path = NodePath("../../RaceManager")

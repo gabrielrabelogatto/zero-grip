@@ -1,0 +1,380 @@
+[gd_scene load_steps=38 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/racers/player_sled.tscn" id="1_sled"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="2_hud"]
+[ext_resource type="Resource" path="res://resources/surfaces/mirror_ice.tres" id="3_mirror"]
+[ext_resource type="Resource" path="res://resources/surfaces/carved_ice.tres" id="4_carved"]
+[ext_resource type="Resource" path="res://resources/surfaces/black_ice.tres" id="5_black"]
+[ext_resource type="Resource" path="res://resources/surfaces/packed_snow.tres" id="6_snow"]
+[ext_resource type="Resource" path="res://resources/surfaces/cryo_pad.tres" id="7_pad"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/cryo_boost_pad.glb" id="8_pad_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/start_gate.glb" id="9_gate_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/checkpoint_arch.glb" id="10_cp_glb"]
+[ext_resource type="Script" path="res://scripts/race/checkpoint_zone.gd" id="11_cp_script"]
+[ext_resource type="Script" path="res://scripts/race/race_manager.gd" id="12_rm"]
+[ext_resource type="Script" path="res://scripts/race/ghost_system.gd" id="13_gs"]
+[ext_resource type="Resource" path="res://resources/tracks/glacier_circuit.tres" id="14_td"]
+[ext_resource type="PackedScene" path="res://scenes/racers/ghost_sled.tscn" id="15_ghost"]
+[ext_resource type="Material" path="res://assets/materials/mat_mirror_ice.tres" id="16_mat_mirror"]
+[ext_resource type="Material" path="res://assets/materials/mat_carved_ice.tres" id="17_mat_carved"]
+[ext_resource type="Material" path="res://assets/materials/mat_black_ice.tres" id="18_mat_black"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/snow_pine.glb" id="19_pine"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="20_crystal"]
+[ext_resource type="PackedScene" path="res://assets/models/props/ice_barrier.glb" id="21_barrier"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Glacier"]
+sky_top_color = Color(0.1, 0.3, 0.56, 1)
+sky_horizon_color = Color(0.72, 0.88, 0.98, 1)
+ground_bottom_color = Color(0.6, 0.74, 0.86, 1)
+ground_horizon_color = Color(0.74, 0.88, 0.98, 1)
+
+[sub_resource type="Sky" id="Sky_Glacier"]
+sky_material = SubResource("SkyMat_Glacier")
+
+[sub_resource type="Environment" id="Env_Glacier"]
+background_mode = 2
+sky = SubResource("Sky_Glacier")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.74, 0.88, 0.98, 1)
+fog_density = 0.0014
+
+[sub_resource type="StandardMaterial3D" id="Mat_Snow"]
+albedo_color = Color(0.93, 0.96, 1, 1)
+roughness = 0.86
+
+[sub_resource type="StandardMaterial3D" id="Mat_GlacierWall"]
+albedo_color = Color(0.45, 0.64, 0.78, 1)
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="Shape_LakeFloor"]
+size = Vector3(320, 2, 320)
+
+[sub_resource type="BoxMesh" id="Mesh_LakeFloor"]
+material = ExtResource("16_mat_mirror")
+size = Vector3(320, 2, 320)
+
+[sub_resource type="BoxShape3D" id="Shape_CenterIsland"]
+size = Vector3(130, 5, 130)
+
+[sub_resource type="BoxMesh" id="Mesh_CenterIsland"]
+material = SubResource("Mat_Snow")
+size = Vector3(130, 5, 130)
+
+[sub_resource type="BoxShape3D" id="Shape_SplitDivider"]
+size = Vector3(92, 4, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_SplitDivider"]
+material = SubResource("Mat_GlacierWall")
+size = Vector3(92, 4, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_CarvedSweeper"]
+size = Vector3(150, 0.06, 40)
+
+[sub_resource type="BoxMesh" id="Mesh_CarvedSweeper"]
+material = ExtResource("17_mat_carved")
+size = Vector3(150, 0.06, 40)
+
+[sub_resource type="BoxShape3D" id="Shape_BlackShortcut"]
+size = Vector3(100, 0.06, 18)
+
+[sub_resource type="BoxMesh" id="Mesh_BlackShortcut"]
+material = ExtResource("18_mat_black")
+size = Vector3(100, 0.06, 18)
+
+[sub_resource type="BoxShape3D" id="Shape_CryoPad"]
+size = Vector3(3.8, 0.12, 5.4)
+
+[sub_resource type="BoxShape3D" id="Shape_WallNS"]
+size = Vector3(320, 6, 6)
+
+[sub_resource type="BoxMesh" id="Mesh_WallNS"]
+material = SubResource("Mat_GlacierWall")
+size = Vector3(320, 6, 6)
+
+[sub_resource type="BoxShape3D" id="Shape_WallEW"]
+size = Vector3(6, 6, 320)
+
+[sub_resource type="BoxMesh" id="Mesh_WallEW"]
+material = SubResource("Mat_GlacierWall")
+size = Vector3(6, 6, 320)
+
+[sub_resource type="BoxShape3D" id="Shape_CheckpointWide"]
+size = Vector3(96, 10, 6)
+
+[node name="GlacierCircuit" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Glacier")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 80, 0)
+light_color = Color(0.96, 0.99, 1, 1)
+light_energy = 1.3
+shadow_enabled = true
+
+[node name="TrackGeometry" type="Node3D" parent="."]
+
+[node name="MirrorLakeFloor" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+metadata/surface_profile = ExtResource("3_mirror")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/MirrorLakeFloor"]
+shape = SubResource("Shape_LakeFloor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/MirrorLakeFloor"]
+mesh = SubResource("Mesh_LakeFloor")
+
+[node name="CenterIsland" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 4)
+metadata/surface_profile = ExtResource("6_snow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CenterIsland"]
+shape = SubResource("Shape_CenterIsland")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CenterIsland"]
+mesh = SubResource("Mesh_CenterIsland")
+
+[node name="NorthSplitDivider" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -104)
+metadata/surface_profile = ExtResource("6_snow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/NorthSplitDivider"]
+shape = SubResource("Shape_SplitDivider")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/NorthSplitDivider"]
+mesh = SubResource("Mesh_SplitDivider")
+
+[node name="CarvedRouteNorthSafe" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -134)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedRouteNorthSafe"]
+shape = SubResource("Shape_CarvedSweeper")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CarvedRouteNorthSafe"]
+mesh = SubResource("Mesh_CarvedSweeper")
+
+[node name="BlackIceShortcutNorth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -82)
+metadata/surface_profile = ExtResource("5_black")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/BlackIceShortcutNorth"]
+shape = SubResource("Shape_BlackShortcut")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/BlackIceShortcutNorth"]
+mesh = SubResource("Mesh_BlackShortcut")
+
+[node name="CarvedBowlSouth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 118)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedBowlSouth"]
+shape = SubResource("Shape_CarvedSweeper")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CarvedBowlSouth"]
+mesh = SubResource("Mesh_CarvedSweeper")
+
+[node name="CryoPad_EastStart" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 0.02, -46)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_EastStart"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_EastStart" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_BlackShortcut" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.02, -82)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_BlackShortcut"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_BlackShortcut" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_WestExit" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108, 0.02, 42)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_WestExit"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_WestExit" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_SouthExit" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 48, 0.02, 118)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_SouthExit"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_SouthExit" instance=ExtResource("8_pad_glb")]
+
+[node name="WallNorth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -158)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallNorth"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallNorth"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WallSouth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 158)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallSouth"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallSouth"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WallEast" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 158, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallEast"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallEast"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="WallWest" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -158, 3, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallWest"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallWest"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="StartGate" parent="TrackGeometry" instance=ExtResource("9_gate_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 0, 0)
+
+[node name="Scenery" type="Node3D" parent="."]
+
+[node name="Pine_C1" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -35, 5, -35)
+
+[node name="Pine_C2" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, 0, 0, 2.6, 28, 5, -25)
+
+[node name="Pine_C3" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(2.4, 0, 0, 0, 2.4, 0, 0, 0, 2.4, 0, 5, 22)
+
+[node name="Pine_C4" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(2.1, 0, 0, 0, 2.1, 0, 0, 0, 2.1, -38, 5, 42)
+
+[node name="Pine_C5" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 40, 5, 36)
+
+[node name="Pine_OuterNE" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(3.0, 0, 0, 0, 3.0, 0, 0, 0, 3.0, 148, 0, -142)
+
+[node name="Pine_OuterNW" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(3.0, 0, 0, 0, 3.0, 0, 0, 0, 3.0, -148, 0, -142)
+
+[node name="Pine_OuterSW" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(3.0, 0, 0, 0, 3.0, 0, 0, 0, 3.0, -148, 0, 142)
+
+[node name="Pine_OuterSE" parent="Scenery" instance=ExtResource("19_pine")]
+transform = Transform3D(3.0, 0, 0, 0, 3.0, 0, 0, 0, 3.0, 148, 0, 142)
+
+[node name="Crystal_SplitEast" parent="Scenery" instance=ExtResource("20_crystal")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 46, 0, -104)
+
+[node name="Crystal_SplitWest" parent="Scenery" instance=ExtResource("20_crystal")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -46, 0, -104)
+
+[node name="Crystal_SouthNE" parent="Scenery" instance=ExtResource("20_crystal")]
+transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, 68, 0, 72)
+
+[node name="Crystal_SouthNW" parent="Scenery" instance=ExtResource("20_crystal")]
+transform = Transform3D(2.0, 0, 0, 0, 2.0, 0, 0, 0, 2.0, -68, 0, 72)
+
+[node name="Barrier_NE1" parent="Scenery" instance=ExtResource("21_barrier")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 138, 0, -130)
+
+[node name="Barrier_NW1" parent="Scenery" instance=ExtResource("21_barrier")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, -138, 0, -130)
+
+[node name="Barrier_SW1" parent="Scenery" instance=ExtResource("21_barrier")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -138, 0, 130)
+
+[node name="Barrier_SE1" parent="Scenery" instance=ExtResource("21_barrier")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 138, 0, 130)
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Checkpoint_0_Finish" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 0, 0)
+script = ExtResource("11_cp_script")
+checkpoint_index = 0
+is_finish_line = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_0_Finish"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="Checkpoint_1_North" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, -108)
+script = ExtResource("11_cp_script")
+checkpoint_index = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_1_North"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchSafe" parent="Checkpoints/Checkpoint_1_North" instance=ExtResource("10_cp_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 0)
+
+[node name="ArchShortcut" parent="Checkpoints/Checkpoint_1_North" instance=ExtResource("10_cp_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, 0)
+
+[node name="Checkpoint_2_West" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108, 0, 0)
+script = ExtResource("11_cp_script")
+checkpoint_index = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_2_West"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_2_West" instance=ExtResource("10_cp_glb")]
+
+[node name="Checkpoint_3_South" type="Area3D" parent="Checkpoints"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 118)
+script = ExtResource("11_cp_script")
+checkpoint_index = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Checkpoint_3_South"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="Checkpoints/Checkpoint_3_South" instance=ExtResource("10_cp_glb")]
+
+[node name="PlayerSled" parent="." instance=ExtResource("1_sled")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 0.15, 16)
+
+[node name="GhostSled" parent="." instance=ExtResource("15_ghost")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 108, 0.15, 16)
+
+[node name="GhostSystem" type="Node" parent="."]
+script = ExtResource("13_gs")
+ghost_sled_path = NodePath("../GhostSled")
+
+[node name="RaceManager" type="Node" parent="."]
+script = ExtResource("12_rm")
+track_data = ExtResource("14_td")
+racer_path = NodePath("../PlayerSled")
+ghost_system_path = NodePath("../GhostSystem")
+checkpoints_root_path = NodePath("../Checkpoints")
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="RaceHUD" parent="HUDLayer" instance=ExtResource("2_hud")]
+racer_path = NodePath("../../PlayerSled")
+race_manager_path = NodePath("../../RaceManager")

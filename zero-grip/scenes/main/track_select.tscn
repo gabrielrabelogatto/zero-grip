@@ -1,0 +1,231 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/track_select.gd" id="1_ts"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Card"]
+bg_color = Color(0.06, 0.1, 0.17, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.82, 1, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnNormal"]
+bg_color = Color(0.1, 0.48, 0.68, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnHover"]
+bg_color = Color(0.16, 0.74, 0.96, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_QuitNormal"]
+bg_color = Color(0.18, 0.2, 0.26, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[node name="TrackSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ts")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.06, 0.11, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 54
+text = "ZERO GRIP"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.86, 0.96, 1)
+theme_override_font_sizes/font_size = 16
+text = "COMPETITIVE ICE-SLIDING TIME TRIAL  //  SELECT A TRACK"
+horizontal_alignment = 1
+
+[node name="CardGlacier" type="PanelContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Card")
+
+[node name="HBox" type="HBoxContainer" parent="CenterContainer/MainVBox/CardGlacier"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="CenterContainer/MainVBox/CardGlacier/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="CenterContainer/MainVBox/CardGlacier/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "1. GLACIER CIRCUIT"
+
+[node name="Desc" type="Label" parent="CenterContainer/MainVBox/CardGlacier/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "BEGINNER  |  Wide alpine frozen lake, sweeping apexes & Black Ice split-route"
+
+[node name="PBGlacier" type="Label" parent="CenterContainer/MainVBox/CardGlacier/HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "PB: --:--.---"
+
+[node name="BtnGlacier" type="Button" parent="CenterContainer/MainVBox/CardGlacier/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "RACE"
+
+[node name="CardCanyon" type="PanelContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Card")
+
+[node name="HBox" type="HBoxContainer" parent="CenterContainer/MainVBox/CardCanyon"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="CenterContainer/MainVBox/CardCanyon/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="CenterContainer/MainVBox/CardCanyon/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "2. FROSTBITE CANYON"
+
+[node name="Desc" type="Label" parent="CenterContainer/MainVBox/CardCanyon/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.65, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+text = "INTERMEDIATE  |  Narrow glacial gorge, sharp hairpins, jump ramp & Black Ice tunnel"
+
+[node name="PBCanyon" type="Label" parent="CenterContainer/MainVBox/CardCanyon/HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "PB: --:--.---"
+
+[node name="BtnCanyon" type="Button" parent="CenterContainer/MainVBox/CardCanyon/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "RACE"
+
+[node name="CardOval" type="PanelContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Card")
+
+[node name="HBox" type="HBoxContainer" parent="CenterContainer/MainVBox/CardOval"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="CenterContainer/MainVBox/CardOval/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Name" type="Label" parent="CenterContainer/MainVBox/CardOval/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "3. CRYO TEST OVAL"
+
+[node name="Desc" type="Label" parent="CenterContainer/MainVBox/CardOval/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.95, 0.78, 1)
+theme_override_font_sizes/font_size = 13
+text = "TRAINING  |  Open test oval with all 5 surfaces & jump ramp"
+
+[node name="PBOval" type="Label" parent="CenterContainer/MainVBox/CardOval/HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 13
+text = "PB: --:--.---"
+
+[node name="BtnOval" type="Button" parent="CenterContainer/MainVBox/CardOval/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "RACE"
+
+[node name="FooterHBox" type="HBoxContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnQuit" type="Button" parent="CenterContainer/MainVBox/FooterHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_QuitNormal")
+text = "QUIT GAME"

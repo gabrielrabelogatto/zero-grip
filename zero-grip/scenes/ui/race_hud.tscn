@@ -88,7 +88,7 @@ text = "Shift / Space: Edge Carve (Release = Snap-Boost)"
 [node name="Keys3" type="Label" parent="ControlsPanel/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-text = "E / Ctrl: Cryo-Boost   |   F: Ice-Hop   |   R: Restart"
+text = "E/Ctrl: Boost | F: Hop | R: Restart | ESC: Tracks"
 
 [node name="RaceTimerPanel" type="PanelContainer" parent="."]
 layout_mode = 1
