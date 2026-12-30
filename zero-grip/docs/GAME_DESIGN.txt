@@ -1,0 +1,302 @@
+================================================================================
+                          ZERO GRIP - GAME DESIGN DOCUMENT
+                                  VERSAO BETA (v0.1)
+================================================================================
+
+1. VISAO GERAL DO PROJETO
+--------------------------------------------------------------------------------
+Titulo:         Zero Grip
+Repositorio:    zero-grip
+Genero:         Corrida Arcade Competitiva 3D em Pista de Gelo (High-Speed Drift)
+Engine:         Godot 4.7 (Forward Plus | Jolt Physics | D3D12)
+Linguagem:      GDScript (tipagem estatica)
+Pipeline 3D:    Sculta (C:\sculta_props\zero-grip\) -> exportacao .glb -> res://assets/models/
+Publico-alvo:   Jogadores competitivos de corrida arcade (estilo Trackmania + F-Zero
+                + dinamica pura de gelo sem tracao).
+
+CONCEITO CENTRAL:
+Em Zero Grip, voce pilota um Aero-Sled (treno cinetico de alta velocidade equipado
+com laminas criogenicas) em pistas congeladas onde a aderencia praticamente nao
+existe. Em vez de "frear e fazer curva", o jogador domina inercia, angulo de
+derrapagem (Edge Carve), vacuo (Slipstream) e atalhos arriscados para derrotar
+rivais por milesimos de segundo.
+
+PILARES DE DESIGN:
+  [1] Inercia e Rei:
+      O sled nunca vira "no trilho". O vetor de velocidade desliza separado da
+      direcao do nariz; prever a curva antes dela chegar e a base da habilidade.
+  [2] Facil de Deslizar, Dificil de Dominar:
+      Controles diretos e responsivos nos primeiros 10 segundos, mas com teto de
+      habilidade altissimo em micro-drifts, troca de superficies e controle de boost.
+  [3] Competitivo Limpo (Skill Pura):
+      Zero pay-to-win e zero "rubber-banding" artificial. Quem vence e quem faz
+      o melhor tracado, aproveita o vacuo e acerta os boosts de saida de curva.
+  [4] Pronto para Servidores desde o Dia 1:
+      Fisica fixa a 60 Hz e sistema de entrada desacoplado (InputPacket). O mesmo
+      controlador fisico dirige Jogador Local, IA, Ghost e Jogador Remoto (futuro
+      servidor dedicado).
+
+
+2. FISICA DE GELO E MECANICAS COMPETITIVAS
+--------------------------------------------------------------------------------
+2.1 MOVIMENTACAO BASE (AERO-SLED)
+  - Baixissimo atrito lateral: o sled tende a continuar na direcao do movimento.
+  - Velocidade de cruzeiro: ~180 km/h | Velocidade com Boost/Vacuo: ate 290 km/h.
+  - Vetor de velocidade vs. Vetor de direcao: gera o "Slip Angle" (angulo de
+    derrapagem), usado tanto na fisica quanto no audio, particulas e ganho de carga.
+
+2.2 EDGE CARVE (CRIA A CURVA + CARREGA BOOST)
+  - Segurar o botao de Carve crava as laminas laterais no gelo.
+  - Aumenta a forca centripeta para fechar o raio da curva sem perder embalo.
+  - Enquanto derrapa em velocidade, enche a barra de Carga Termica (Boost Meter)
+    e gera faiscas de gelo que mudam de cor conforme o nivel acumulado:
+      * Nivel 1 (Azul Glacial):  Mini-Snap  (+15% impulso por 0.6s)
+      * Nivel 2 (Laranja Solar): Hyper-Snap (+28% impulso por 1.1s)
+      * Nivel 3 (Violeta Zero):  Zero-Snap  (+42% impulso por 1.7s)
+  - Soltar o Carve dispara automaticamente o Snap-Boost na direcao do nariz do sled,
+    realinhando o vetor de velocidade instantaneamente (mecanica chave de ataque
+    a saida de curva!).
+
+2.3 CRYO-BOOST (IMPULSO MANUAL)
+  - O jogador tambem acumula energia na Barra de Boost (via Carve, Vacuo e Faixas
+    Termicas) e pode acionar o Cryo-Boost manualmente em retas ou subidas.
+  - Risco de Superaquecimento (Overheat): segurar o Cryo-Boost alem do limite
+    termico ou encadear 3 boosts seguidos sem resfriar no gelo ativa um alivio
+    termico de 1.5s (pequena limitacao de velocidade maxima). Isso premia gestao
+    inteligente da barra em vez de apertar o botao sem pensar.
+
+2.4 ICE-HOP (MICRO-SALTO)
+  - Um salto curto e rapido (~0.35s no ar) para:
+      * Pular rachaduras de gelo, desniveis e bancos de neve baixos.
+      * Inverter o sentido da derrapagem instantaneamente em curvas em "S" (chicanes).
+      * Pousar com o nariz alinhado para ganhar um pequeno bonus de tracao (Landing Snap).
+
+2.5 SLIPSTREAM / VACUO (ULTRAPASSAGEM COMPETITIVA)
+  - Ficar atras de um rival (distancia de 4m a 20m dentro do cone traseiro) cria
+    um tunel visual de cristais de gelo.
+  - Concede +12% de velocidade maxima e recarga passiva de Boost, permitindo
+    preparar a ultrapassagem no fim da reta.
+
+2.6 CONTATO LATERAL (BUMP & SHOVE)
+  - Colisoes entre sleds transferem momento de forma controlada via Jolt Physics
+    (sem efeito "pinball" caotico).
+  - Cooldown anti-stunlock de 0.4s apos cada impacto para manter a corrida justa
+    e fluida.
+
+2.7 LARGADA PERFEITA (PERFECT START)
+  - Durante a contagem regressiva (3 - 2 - 1 - GO!), segurar aceleracao dentro da
+    zona verde do medidor entrega um Snap-Boost Nivel 1 imediato na largada.
+  - Acelerar cedo demais gera derrapagem parada por 0.6s (patinacao no gelo).
+
+
+3. TIPOS DE SUPERFICIE (5 SUPERFICIES DE PISTA)
+--------------------------------------------------------------------------------
+Cada trecho da pista pode misturar superficies com propriedades fisicas proprias
+(armazenadas como Resources .tres em res://resources/surfaces/):
+
+  1. Mirror Ice (Gelo Espelhado):
+     - Atrito minimo, maior velocidade maxima, resfria o motor mais rapido.
+     - Exige antecipacao forte para fazer curvas.
+  2. Carved Ice (Gelo Riscado):
+     - Linha de corrida padrao. Melhor mordida das laminas no Edge Carve.
+  3. Black Ice (Gelo Negro):
+     - Aderencia lateral quase nula, mas acelera +10% naturalmente.
+     - Alto risco / alta recompensa em atalhos e curvas rapidas.
+  4. Packed Snow (Neve Compactada):
+     - Bordas fora da pista. Reduz velocidade gradualmente e amortece saidas
+       de pista sem travar o jogador em parede invisivel.
+  5. Cryo-Pad (Faixa Termica de Boost):
+     - Placa luminosa no chao que da pico instantaneo de velocidade e +15% de Boost.
+
+
+4. MODOS DE JOGO (ESCOPO DA VERSAO BETA)
+--------------------------------------------------------------------------------
+  [1] Time Trial & Ghost Racing (Solo Competitivo):
+      - Corrida contra o relogio com sistema de Ghost (gravacao e reproducao
+        do proprio recorde pessoal + Ghosts oficiais das medalhas).
+      - Medalhas por pista: Bronze, Prata, Ouro e Author (tempo dos criadores).
+      - Delta em tempo real a cada checkpoint (-0.214s verde / +0.088s vermelho).
+
+  [2] Versus AI Cup (Corrida Competitiva Offline):
+      - Grid de 8 corredores (Jogador + 7 IAs) em 3 voltas.
+      - IAs seguem splines/linhas de corrida reais, usam Edge Carve, Vacuo e
+        disputam posicoes sem trapaca de velocidade.
+      - 3 niveis de dificuldade: Rookie, Pro e Apex.
+
+  [3] Multiplayer Online (Arquitetura pronta na Beta / Servidores na Etapa 6):
+      - Salas para 8 a 12 jogadores via Servidor Dedicado (Godot Headless / ENet).
+      - Modos de sala:
+          * Ranked Battle (Colisao LIGADA, 3 voltas, sistema de MMR:
+            Bronze -> Frost -> Glacier -> Zero Master).
+          * Pure Time-Attack Lobby (Colisao DESLIGADA / Ghosts ao vivo,
+            rodadas de 5 minutos para cravar o melhor tempo da sala).
+      - Entrada por codigo de sala ou navegador de servidores.
+
+
+5. PISTAS DA VERSAO BETA (4 PISTAS + ARENA DE TESTES)
+--------------------------------------------------------------------------------
+  [0] Cryo Test Oval (Pista de Testes - Etapa 2):
+      - Oval amplo com curva em S, rampa de salto e faixas com todas as 5
+        superficies para calibrar a fisica do sled e dos controles.
+
+  [1] Glacier Circuit (Iniciante | Alta Velocidade):
+      - Lago alpino congelado cercado por pinheiros nevados e montanhas.
+      - Curvas largas de alta velocidade, uma ponte de gelo com rota dividida
+        (caminho seguro em Carved Ice vs. atalho rapido em Black Ice).
+
+  [2] Frostbite Canyon (Intermediaria | Tecnica):
+      - Desfiladeiro glacial estreito com paredes de gelo inclinadas (banking),
+        grampos fechados (hairpins) e tunel de atalho em gelo negro.
+
+  [3] Aurora Peak (Avancada | Verticalidade e Saltos):
+      - Descida e subida de montanha sob a Aurora Boreal.
+      - Grandes saltos estilo ski-jump, plataformas duplas (superior mais curta
+        e estreita / inferior mais larga) e chicanes em alta velocidade.
+
+  [4] Subzero Citadel (Expert | Arena Competitiva):
+      - Complexo futurista de pesquisa criogenica com tubos de vidro, curvas
+        parabolicas de 180 graus e pontes sem mureta sobre um abismo glacial.
+
+
+6. CONTROLES, CAMERA E GAME FEEL
+--------------------------------------------------------------------------------
+6.1 CONTROLES (TECLADO + GAMEPAD)
+  - Acelerar:          W / Seta Cima       | RT (Gamepad)
+  - Freio / Re:        S / Seta Baixo      | LT (Gamepad)
+  - Virar Esq / Dir:   A / D ou Setas      | Analogico Esq
+  - Edge Carve:        Shift ou Espaco     | RB / A
+  - Cryo-Boost:        E ou Ctrl           | LB / B
+  - Ice-Hop:           F                   | X
+  - Respawn Rapido:    R                   | Y
+  - Placar ao Vivo:    Tab                 | Select / View
+
+6.2 CAMERA DINAMICA
+  - Camera em 3a pessoa (SpringArm suave) que acompanha o vetor de velocidade,
+    deslocando-se levemente para o lado externo da curva no drift para dar visao
+    limpa do apice.
+  - FOV dinamico: 72 graus em cruzeiro -> ate 92 graus em Cryo-Boost / Vacuo.
+  - Micro screen-shake ao disparar Snap-Boost, pousar de saltos e sofrer impactos.
+
+6.3 AUDIO E EFEITOS VISUAIS (VFX)
+  - Som continuo de raspagem de lamina no gelo cujo pitch e volume variam em tempo
+    real com o Slip Angle e o tipo de superficie.
+  - Vento dinamico proporcional a velocidade.
+  - Rastros duplos riscados no gelo atras das laminas + particulas de cristais
+    de gelo e neve + brilho nos propulsores de acordo com o nivel de carga.
+
+
+7. HUD E INTERFACE (UI / UX)
+--------------------------------------------------------------------------------
+  - HUD de Corrida:
+      * Velocimetro digital (km/h) + barra de velocidade.
+      * Barra de Carga Termica / Cryo-Boost + indicador de Superaquecimento.
+      * Posicao atual (ex.: 1st / 8) e Volta (LAP 2/3).
+      * Cronometro principal + Delta de Checkpoint em tempo real.
+      * Minimapa com contorno da pista e marcadores dos rivais.
+      * Seta traseira de alerta quando um rival entra no seu vacuo.
+  - Telas da Beta:
+      * Menu Principal (camera 3D orbitando o Aero-Sled no gelo).
+      * Selecao de Modo e Pista (com tempos de medalha e recorde pessoal).
+      * Garagem Cosmetica (cores do chassi, cor do rastro de gelo e propulsor;
+        100% cosmetico para manter o jogo justo).
+      * Configuracoes (Graficos, Audio, Controles, FOV).
+      * Tela de Podio e Resumo de Voltas / Splits.
+
+
+8. ARQUITETURA TECNICA E PIPELINE 3D
+--------------------------------------------------------------------------------
+8.1 PADRAO DE DESENVOLVIMENTO NO GODOT 4.7
+  - Editor-First: pistas, checkpoints, prefabs de sleds, barreiras e props sao
+    montados como cenas .tscn reais no editor; GDScript cuida da fisica, regras
+    de corrida, IA, HUD e rede.
+  - Desacoplamento de Input (Multiplayer-Ready):
+      * Todo corredor recebe um objeto RacerInput (throttle, steer, carve, boost, hop).
+      * Fontes de input intercambiaveis: LocalInputProvider, AIInputProvider,
+        GhostPlaybackProvider e (futuramente) NetworkInputProvider.
+  - Validacao de Voltas:
+      * Checkpoints numerados em ordem sequencial obrigatoria (impede cortar a
+        linha de chegada dando re ou pulando setores).
+
+8.2 PIPELINE DE MODELAGEM 3D (SCULTA)
+  - Pasta de trabalho do Sculta: C:\sculta_props\zero-grip\
+      * sleds/       -> Aero-Sled base, laminas, propulsores, variantes cosmeticas
+      * tracks/      -> Modulos de pista, porticos de largada, faixas de boost, rampas
+      * props/       -> Barreiras de seguranca, bandeiras, postes de luz, cristais
+      * environment/ -> Pinheiros nevados, icebergs, rochas glaciais, torres cryo
+  - Os arquivos exportados (.glb) entram em res://assets/models/ seguindo a mesma
+    divisao de subpastas.
+
+
+9. ESTRUTURA DE PASTAS DO PROJETO
+--------------------------------------------------------------------------------
+Projeto Godot (C:\Users\bielr\Documents\GitHub\zero-grip\zero-grip\):
+  docs/                      -> Documentacao (GAME_DESIGN.txt)
+  scenes/
+    main/                    -> Cena inicial, menu principal, carregador
+    racers/                  -> Aero-Sled (player, IA, ghost)
+    tracks/                  -> Cenas completas das pistas
+    track_elements/          -> Checkpoints, boost pads, rampas, barreiras, largada
+    ui/                      -> HUD, menus, podio, minimapa, configuracoes
+    vfx/                     -> Particulas de gelo, faiscas, rastro, vacuo
+  scripts/
+    autoload/                -> Singletons (GameManager, AudioManager, TrackRegistry)
+    racer/                   -> Fisica de gelo, drift/boost, camera, input providers
+    ai/                      -> Logica de IA competitiva e perfis de dificuldade
+    race/                    -> RaceManager, checkpoints, cronometro, ghost recorder
+    net/                     -> Reservado para Multiplayer / Servidores Dedicados
+    ui/                      -> Scripts de HUD e telas
+  resources/
+    surfaces/                -> Configuracoes fisicas das 5 superficies (.tres)
+    sled_configs/            -> Parametros de dirigibilidade do sled (.tres)
+    tracks/                  -> Metadados das pistas e tempos de medalha (.tres)
+  assets/
+    models/
+      sleds/                 -> Modelos .glb dos sleds vindos do Sculta
+      tracks/                -> Pecas 3D das pistas vindas do Sculta
+      props/                 -> Props 3D vindos do Sculta
+      environment/           -> Cenario 3D vindo do Sculta
+    textures/                -> Texturas de gelo, neve, metal, decalques
+    materials/               -> Materiais PBR compartilhados (.tres)
+    audio/
+      sfx/                   -> Efeitos sonoros (raspagem, boost, vento, impactos)
+      music/                 -> Trilha sonora eletronica/energetica
+    fonts/                   -> Fontes de interface
+  shaders/                   -> Shaders de gelo, reflexo, rastro e speedlines
+
+Pasta Sculta (C:\sculta_props\zero-grip\):
+  sleds/                     -> Scripts/modelos Sculta dos sleds
+  tracks/                    -> Scripts/modelos Sculta de pecas de pista
+  props/                     -> Scripts/modelos Sculta de props
+  environment/               -> Scripts/modelos Sculta de cenario
+
+
+10. ROADMAP ATE A VERSAO BETA (+ SERVIDORES)
+--------------------------------------------------------------------------------
+  [ETAPA 1 - ATUAL]
+    - GDD completo (GAME_DESIGN.txt) e arvore de pastas organizada (Godot + Sculta).
+
+  [ETAPA 2 - VERTICAL SLICE JOGAVEL]
+    - Modelar o Aero-Sled v1 e elementos basicos no Sculta.
+    - Montar a pista Cryo Test Oval.
+    - Implementar fisica de gelo, Edge Carve, Snap-Boost, Cryo-Boost, Ice-Hop,
+      camera dinamica e HUD basico.
+
+  [ETAPA 3 - NUCLEO COMPETITIVO]
+    - Sistema de checkpoints, voltas, largada perfeita, cronometro e deltas.
+    - Gravacao e reproducao de Ghost (Time Trial).
+    - Implementacao das 5 superficies de gelo com feedback visual e sonoro.
+
+  [ETAPA 4 - CONTEUDO DA BETA]
+    - Modelagem dos packs 3D no Sculta e construcao das 4 pistas oficiais
+      (Glacier Circuit, Frostbite Canyon, Aurora Peak, Subzero Citadel).
+    - Iluminacao, shaders de gelo, particulas e audio completo.
+
+  [ETAPA 5 - IA, MENUS E POLIMENTO BETA]
+    - IA competitiva com 3 dificuldades + Versus AI Cup.
+    - Menus completos, garagem cosmetica, configuracoes e tela de podio.
+    - Balanceamento fino de tempos de medalha e fisica.
+
+  [ETAPA 6 - SERVIDORES E MULTIPLAYER ONLINE]
+    - Servidor dedicado (Godot Headless), criacao de salas, sincronizacao de
+      sleds com predicao/interpolacao, colisao online configuravel e ranking MMR.
+================================================================================
