@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SurfaceProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/race/surface_profile.gd" id="1_sp"]
+
+[resource]
+script = ExtResource("1_sp")
+surface_name = "Packed Snow"
+lateral_grip = 2.20
+forward_drag = 1.15
+top_speed_multiplier = 0.68
+cooling_rate = 1.0
+carve_charge_multiplier = 0.50
+is_boost_pad = false
+hud_color = Color(0.92, 0.95, 1.0, 1.0)

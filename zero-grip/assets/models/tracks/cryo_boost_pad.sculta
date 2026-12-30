@@ -1,0 +1,18 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - CRYO BOOST PAD (Faixa Termica de Impulso)
+# ==============================================================================
+
+# 1. Base metalica fina nivelada ao gelo
+pad_frame = box(3.60, 5.20, 0.06, z0=0.0)
+  | cut(box(3.10, 4.70, 0.05, at=(0.0, 0.0, 0.045)))
+  | mat("pad_titanium", color=(0.14, 0.17, 0.22), metallic=0.80, roughness=0.35)
+
+# 2. Faixas luminosas em chevron (3 barras energizadas ciano-neon)
+pad_glow = box(2.80, 0.55, 0.035, at=(0.0, -1.55, 0.045))
+  | add(box(2.80, 0.55, 0.035, at=(0.0, 0.0, 0.045)))
+  | add(box(2.80, 0.55, 0.035, at=(0.0, 1.55, 0.045)))
+  | add(box(0.14, 4.60, 0.04, at=(-1.55, 0.0, 0.045)))
+  | add(box(0.14, 4.60, 0.04, at=(1.55, 0.0, 0.045)))
+  | mat("cryo_pad_glow", color=(0.10, 0.90, 1.0), metallic=0.0, roughness=0.15, emissive=(0.10, 0.88, 1.0), emissive_strength=2.80)

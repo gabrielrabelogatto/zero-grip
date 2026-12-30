@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SurfaceProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/race/surface_profile.gd" id="1_sp"]
+
+[resource]
+script = ExtResource("1_sp")
+surface_name = "Black Ice"
+lateral_grip = 0.35
+forward_drag = 0.04
+top_speed_multiplier = 1.14
+cooling_rate = 1.5
+carve_charge_multiplier = 1.35
+is_boost_pad = false
+hud_color = Color(0.55, 0.45, 1.0, 1.0)

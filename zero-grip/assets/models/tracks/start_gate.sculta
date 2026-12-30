@@ -1,0 +1,21 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - START / FINISH GATE (Portico de Largada e Chegada)
+# ==============================================================================
+
+# 1. Pilares laterais estruturais (largura util de 18m)
+gate_pillars = box(1.20, 1.80, 7.20, z0=0.0) | move(-9.8, 0.0, 0.0)
+  | add(box(1.20, 1.80, 7.20, z0=0.0), at=(9.8, 0.0, 0.0))
+  | add(box(20.8, 1.60, 1.10, at=(0.0, 0.0, 7.20)))
+  | mat("gate_steel", color=(0.12, 0.15, 0.20), metallic=0.72, roughness=0.36)
+
+# 2. Painel superior branco glacial
+gate_banner = box(18.0, 1.75, 0.65, at=(0.0, 0.0, 7.20))
+  | mat("gate_white", color=(0.90, 0.94, 0.98), metallic=0.20, roughness=0.30)
+
+# 3. Faixas de LED de largada (ciano vibrante)
+gate_leds = box(17.4, 1.82, 0.16, at=(0.0, 0.0, 6.72))
+  | add(box(0.22, 1.86, 6.20, at=(-9.2, 0.0, 3.20)))
+  | add(box(0.22, 1.86, 6.20, at=(9.2, 0.0, 3.20)))
+  | mat("gate_neon", color=(0.12, 0.85, 1.0), metallic=0.0, roughness=0.15, emissive=(0.12, 0.85, 1.0), emissive_strength=2.20)

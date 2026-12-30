@@ -1,0 +1,314 @@
+[gd_scene load_steps=35 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/racers/player_sled.tscn" id="1_sled"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_hud.tscn" id="2_hud"]
+[ext_resource type="Resource" path="res://resources/surfaces/mirror_ice.tres" id="3_mirror"]
+[ext_resource type="Resource" path="res://resources/surfaces/carved_ice.tres" id="4_carved"]
+[ext_resource type="Resource" path="res://resources/surfaces/black_ice.tres" id="5_black"]
+[ext_resource type="Resource" path="res://resources/surfaces/packed_snow.tres" id="6_snow"]
+[ext_resource type="Resource" path="res://resources/surfaces/cryo_pad.tres" id="7_pad"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/cryo_boost_pad.glb" id="8_pad_glb"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/start_gate.glb" id="9_gate_glb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Arctic"]
+sky_top_color = Color(0.14, 0.34, 0.58, 1)
+sky_horizon_color = Color(0.68, 0.84, 0.96, 1)
+ground_bottom_color = Color(0.55, 0.68, 0.8, 1)
+ground_horizon_color = Color(0.72, 0.86, 0.96, 1)
+
+[sub_resource type="Sky" id="Sky_Arctic"]
+sky_material = SubResource("SkyMat_Arctic")
+
+[sub_resource type="Environment" id="Env_Arctic"]
+background_mode = 2
+sky = SubResource("Sky_Arctic")
+ambient_light_source = 3
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.65
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.72, 0.86, 0.96, 1)
+fog_density = 0.0018
+
+[sub_resource type="StandardMaterial3D" id="Mat_MirrorIce"]
+albedo_color = Color(0.64, 0.86, 0.96, 1)
+metallic = 0.15
+roughness = 0.07
+
+[sub_resource type="StandardMaterial3D" id="Mat_CarvedIce"]
+albedo_color = Color(0.78, 0.91, 0.98, 1)
+metallic = 0.05
+roughness = 0.26
+
+[sub_resource type="StandardMaterial3D" id="Mat_BlackIce"]
+albedo_color = Color(0.08, 0.14, 0.24, 1)
+metallic = 0.35
+roughness = 0.04
+
+[sub_resource type="StandardMaterial3D" id="Mat_PackedSnow"]
+albedo_color = Color(0.93, 0.96, 0.99, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_Barrier"]
+albedo_color = Color(0.14, 0.18, 0.26, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_PylonOrange"]
+albedo_color = Color(1, 0.42, 0.12, 1)
+emission_enabled = true
+emission = Color(1, 0.38, 0.1, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(260, 2, 260)
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+material = SubResource("Mat_MirrorIce")
+size = Vector3(260, 2, 260)
+
+[sub_resource type="BoxShape3D" id="Shape_CenterIsland"]
+size = Vector3(84, 3.5, 110)
+
+[sub_resource type="BoxMesh" id="Mesh_CenterIsland"]
+material = SubResource("Mat_PackedSnow")
+size = Vector3(84, 3.5, 110)
+
+[sub_resource type="BoxShape3D" id="Shape_CarvedZone"]
+size = Vector3(110, 0.06, 36)
+
+[sub_resource type="BoxMesh" id="Mesh_CarvedZone"]
+material = SubResource("Mat_CarvedIce")
+size = Vector3(110, 0.06, 36)
+
+[sub_resource type="BoxShape3D" id="Shape_BlackIce"]
+size = Vector3(12, 0.06, 86)
+
+[sub_resource type="BoxMesh" id="Mesh_BlackIce"]
+material = SubResource("Mat_BlackIce")
+size = Vector3(12, 0.06, 86)
+
+[sub_resource type="BoxShape3D" id="Shape_CryoPad"]
+size = Vector3(3.8, 0.12, 5.4)
+
+[sub_resource type="BoxShape3D" id="Shape_SnowStrip"]
+size = Vector3(14, 0.06, 150)
+
+[sub_resource type="BoxMesh" id="Mesh_SnowStrip"]
+material = SubResource("Mat_PackedSnow")
+size = Vector3(14, 0.06, 150)
+
+[sub_resource type="BoxShape3D" id="Shape_JumpRamp"]
+size = Vector3(14, 0.6, 14)
+
+[sub_resource type="BoxMesh" id="Mesh_JumpRamp"]
+material = SubResource("Mat_CarvedIce")
+size = Vector3(14, 0.6, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_WallNS"]
+size = Vector3(260, 5, 4)
+
+[sub_resource type="BoxMesh" id="Mesh_WallNS"]
+material = SubResource("Mat_Barrier")
+size = Vector3(260, 5, 4)
+
+[sub_resource type="BoxShape3D" id="Shape_WallEW"]
+size = Vector3(4, 5, 260)
+
+[sub_resource type="BoxMesh" id="Mesh_WallEW"]
+material = SubResource("Mat_Barrier")
+size = Vector3(4, 5, 260)
+
+[node name="CryoTestOval" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Arctic")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 60, 0)
+light_color = Color(0.95, 0.98, 1, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="TrackGeometry" type="Node3D" parent="."]
+
+[node name="MirrorIceFloor" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+metadata/surface_profile = ExtResource("3_mirror")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/MirrorIceFloor"]
+shape = SubResource("Shape_Floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/MirrorIceFloor"]
+mesh = SubResource("Mesh_Floor")
+
+[node name="CenterIsland" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0)
+metadata/surface_profile = ExtResource("6_snow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CenterIsland"]
+shape = SubResource("Shape_CenterIsland")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CenterIsland"]
+mesh = SubResource("Mesh_CenterIsland")
+
+[node name="CarvedIceNorth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -92)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedIceNorth"]
+shape = SubResource("Shape_CarvedZone")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CarvedIceNorth"]
+mesh = SubResource("Mesh_CarvedZone")
+
+[node name="CarvedIceSouth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 92)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedIceSouth"]
+shape = SubResource("Shape_CarvedZone")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/CarvedIceSouth"]
+mesh = SubResource("Mesh_CarvedZone")
+
+[node name="BlackIceShortcutEast" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0.01, 0)
+metadata/surface_profile = ExtResource("5_black")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/BlackIceShortcutEast"]
+shape = SubResource("Shape_BlackIce")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/BlackIceShortcutEast"]
+mesh = SubResource("Mesh_BlackIce")
+
+[node name="PackedSnowEdgeEast" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118, 0.01, 0)
+metadata/surface_profile = ExtResource("6_snow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/PackedSnowEdgeEast"]
+shape = SubResource("Shape_SnowStrip")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/PackedSnowEdgeEast"]
+mesh = SubResource("Mesh_SnowStrip")
+
+[node name="PackedSnowEdgeWest" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118, 0.01, 0)
+metadata/surface_profile = ExtResource("6_snow")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/PackedSnowEdgeWest"]
+shape = SubResource("Shape_SnowStrip")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/PackedSnowEdgeWest"]
+mesh = SubResource("Mesh_SnowStrip")
+
+[node name="CryoPad_StartStraight" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.02, -32)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_StartStraight"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_StartStraight" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_BackStraight" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 0.02, 24)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_BackStraight"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_BackStraight" instance=ExtResource("8_pad_glb")]
+
+[node name="CryoPad_NorthApex" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.02, -88)
+metadata/surface_profile = ExtResource("7_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_NorthApex"]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="TrackGeometry/CryoPad_NorthApex" instance=ExtResource("8_pad_glb")]
+
+[node name="JumpRampWest" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 0.978148, 0.207912, 0, -0.207912, 0.978148, -78, 1.1, -18)
+metadata/surface_profile = ExtResource("4_carved")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/JumpRampWest"]
+shape = SubResource("Shape_JumpRamp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/JumpRampWest"]
+mesh = SubResource("Mesh_JumpRamp")
+
+[node name="WallNorth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -128)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallNorth"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallNorth"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WallSouth" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 128)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallSouth"]
+shape = SubResource("Shape_WallNS")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallSouth"]
+mesh = SubResource("Mesh_WallNS")
+
+[node name="WallEast" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallEast"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallEast"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="WallWest" type="StaticBody3D" parent="TrackGeometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 2.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/WallWest"]
+shape = SubResource("Shape_WallEW")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TrackGeometry/WallWest"]
+mesh = SubResource("Mesh_WallEW")
+
+[node name="StartGate" parent="TrackGeometry" instance=ExtResource("9_gate_glb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0, 0)
+
+[node name="ApexPylons" type="Node3D" parent="TrackGeometry"]
+
+[node name="PylonNE" type="CSGCylinder3D" parent="TrackGeometry/ApexPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2.2, -57)
+radius = 0.65
+height = 4.4
+material = SubResource("Mat_PylonOrange")
+
+[node name="PylonNW" type="CSGCylinder3D" parent="TrackGeometry/ApexPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 2.2, -57)
+radius = 0.65
+height = 4.4
+material = SubResource("Mat_PylonOrange")
+
+[node name="PylonSW" type="CSGCylinder3D" parent="TrackGeometry/ApexPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, 2.2, 57)
+radius = 0.65
+height = 4.4
+material = SubResource("Mat_PylonOrange")
+
+[node name="PylonSE" type="CSGCylinder3D" parent="TrackGeometry/ApexPylons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 2.2, 57)
+radius = 0.65
+height = 4.4
+material = SubResource("Mat_PylonOrange")
+
+[node name="PlayerSled" parent="." instance=ExtResource("1_sled")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.15, 14)
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="RaceHUD" parent="HUDLayer" instance=ExtResource("2_hud")]
+racer_path = NodePath("../../PlayerSled")

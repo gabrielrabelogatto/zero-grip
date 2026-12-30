@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SledConfig" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/racer/sled_config.gd" id="1_sc"]
+
+[resource]
+script = ExtResource("1_sc")
+base_top_speed = 52.0
+acceleration = 28.0
+brake_force = 26.0
+reverse_top_speed = 14.0
+gravity = 34.0
+turn_rate = 2.05
+carve_turn_bonus = 1.38
+base_lateral_grip = 1.15
+carve_lateral_grip = 3.10
+air_turn_factor = 0.45
+min_carve_speed = 12.0
+tier1_charge_time = 0.65
+tier2_charge_time = 1.50
+tier3_charge_time = 2.45
+tier1_boost_speed = 10.0
+tier2_boost_speed = 18.0
+tier3_boost_speed = 26.0
+tier1_boost_duration = 0.65
+tier2_boost_duration = 1.10
+tier3_boost_duration = 1.65
+carve_meter_gain_per_sec = 14.0
+snap_realign_ratio = 0.78
+max_boost_meter = 100.0
+starting_boost_meter = 40.0
+cryo_boost_speed_bonus = 22.0
+cryo_boost_accel_bonus = 38.0
+cryo_boost_drain_per_sec = 28.0
+heat_gain_per_sec = 34.0
+base_cooling_per_sec = 22.0
+overheat_duration = 1.5
+overheat_speed_factor = 0.78
+hop_impulse = 10.5
+hop_cooldown = 0.40
+coyote_time = 0.12
+landing_snap_bonus = 4.5

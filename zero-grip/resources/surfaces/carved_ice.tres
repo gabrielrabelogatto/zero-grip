@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SurfaceProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/race/surface_profile.gd" id="1_sp"]
+
+[resource]
+script = ExtResource("1_sp")
+surface_name = "Carved Ice"
+lateral_grip = 1.35
+forward_drag = 0.14
+top_speed_multiplier = 1.0
+cooling_rate = 1.25
+carve_charge_multiplier = 1.20
+is_boost_pad = false
+hud_color = Color(0.75, 0.92, 0.98, 1.0)
