@@ -16,6 +16,13 @@ static func default_settings() -> Dictionary:
 	}
 
 
+static func reset_defaults() -> Dictionary:
+	var data: Dictionary = default_settings()
+	apply_settings(data)
+	save_settings(data)
+	return data
+
+
 static func load_settings() -> Dictionary:
 	var data: Dictionary = default_settings()
 	if not FileAccess.file_exists(SAVE_PATH):

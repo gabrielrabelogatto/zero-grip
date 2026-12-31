@@ -108,14 +108,14 @@ func _on_close_settings_pressed() -> void:
 
 func _sync_settings_ui() -> void:
 	_updating_ui = true
-	var vol: float = float(_settings.get("master_volume", 1.0)) * 100.0
+	var vol: float = clampf(float(_settings.get("master_volume", 85.0)), 0.0, 100.0)
 	%SliderVolume.value = vol
 	%LabelVolumeValue.text = "%d%%" % int(round(vol))
 
 	%BtnFullscreen.button_pressed = bool(_settings.get("fullscreen", false))
 	%BtnVSync.button_pressed = bool(_settings.get("vsync", true))
 
-	var fov: float = float(_settings.get("camera_fov", 72.0))
+	var fov: float = clampf(float(_settings.get("camera_fov", 74.0)), 65.0, 95.0)
 	%SliderFov.value = fov
 	%LabelFovValue.text = "%d°" % int(round(fov))
 
@@ -125,7 +125,7 @@ func _sync_settings_ui() -> void:
 func _on_volume_changed(val: float) -> void:
 	if _updating_ui:
 		return
-	_settings["master_volume"] = clampf(val / 100.0, 0.0, 1.0)
+	_settings["master_volume"] = clampf(val, 0.0, 100.0)
 	%LabelVolumeValue.text = "%d%%" % int(round(val))
 	GameSettings.apply_settings(_settings)
 	GameSettings.save_settings(_settings)
