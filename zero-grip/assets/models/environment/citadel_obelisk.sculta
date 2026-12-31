@@ -1,0 +1,26 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - CITADEL OBELISK (Subzero Citadel Monumental Cryo-Monolith)
+# Coordinate system: X/Y = horizontal, Z = up (z0 = 0.0)
+# ==============================================================================
+
+# 1. Pedestal escalonado em obsidiana criogênica
+obelisk_base = box(3.40, 3.40, 0.70, z0=0.0)
+  | add(box(2.70, 2.70, 0.85, z0=0.70))
+  | add(box(2.10, 2.10, 1.00, z0=1.55))
+  | mat("citadel_obsidian", color=(0.09, 0.12, 0.18), metallic=0.62, roughness=0.34)
+
+# 2. Corpo do monolito principal com chanfros geométricos
+obelisk_shaft = box(1.65, 1.65, 11.20, z0=2.55)
+  | add(box(1.15, 1.15, 1.40, z0=13.75))
+  | add(box(0.65, 0.65, 1.10, z0=15.15))
+  | cut(box(0.42, 1.85, 8.80, at=(0.0, 0.0, 8.20)))
+  | cut(box(1.85, 0.42, 8.80, at=(0.0, 0.0, 8.20)))
+  | mat("citadel_slate", color=(0.16, 0.22, 0.32), metallic=0.72, roughness=0.26)
+
+# 3. Núcleo criogênico interno azul-elétrico
+obelisk_core = box(0.32, 0.32, 9.40, z0=3.40)
+  | add(box(2.30, 2.30, 0.26, at=(0.0, 0.0, 6.20)) | cut(box(1.80, 1.80, 0.36, at=(0.0, 0.0, 6.20))))
+  | add(box(2.30, 2.30, 0.26, at=(0.0, 0.0, 10.60)) | cut(box(1.80, 1.80, 0.36, at=(0.0, 0.0, 10.60))))
+  | mat("citadel_neon", color=(0.12, 0.78, 1.0), metallic=0.0, roughness=0.10, emissive=(0.10, 0.76, 1.0), emissive_strength=3.00)

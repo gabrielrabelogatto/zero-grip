@@ -31,6 +31,7 @@ var _race_manager: RaceManager
 @onready var _finish_time_label: Label = %FinishTimeLabel
 @onready var _finish_best_lap_label: Label = %FinishBestLapLabel
 @onready var _finish_medal_label: Label = %FinishMedalLabel
+@onready var _restart_hint_label: Label = %RestartHint
 
 
 func _ready() -> void:
@@ -50,7 +51,11 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		CupState.cancel_cup()
 		get_tree().change_scene_to_file("res://scenes/main/track_select.tscn")
+	elif event.is_action_pressed("ui_accept") and _race_manager != null and _race_manager.state == RaceManager.State.FINISHED and CupState.is_cup_active:
+		var next_scene: String = CupState.advance_to_next_round()
+		get_tree().change_scene_to_file(next_scene)
 
 
 func _process(_delta: float) -> void:
@@ -88,6 +93,9 @@ func _update_racer_telemetry() -> void:
 	elif _racer.is_boosting:
 		_status_label.text = "CRYO-BOOST"
 		_status_label.modulate = Color(0.15, 0.90, 1.0)
+	elif _racer.is_slipstreaming:
+		_status_label.text = "SLIPSTREAM!"
+		_status_label.modulate = Color(0.20, 1.0, 0.72)
 	else:
 		_status_label.text = ""
 
@@ -108,7 +116,10 @@ func _update_racer_telemetry() -> void:
 
 func _update_race_ui() -> void:
 	var is_versus: bool = _race_manager.total_racers > 1
-	_mode_title_label.text = "ZERO GRIP // VERSUS AI" if is_versus else "ZERO GRIP // TIME TRIAL"
+	if CupState.is_cup_active:
+		_mode_title_label.text = "BETA CUP // ROUND %d / %d" % [CupState.current_round + 1, CupState.CUP_TRACKS.size()]
+	else:
+		_mode_title_label.text = "ZERO GRIP // VERSUS AI" if is_versus else "ZERO GRIP // TIME TRIAL"
 	_position_label.visible = is_versus
 	if is_versus:
 		_position_label.text = "POS %s / %d" % [RaceManager.format_ordinal(_race_manager.player_position), _race_manager.total_racers]
@@ -159,6 +170,11 @@ func _update_race_ui() -> void:
 		else:
 			_finish_title_label.text = "RACE FINISHED!"
 		_finish_time_label.text = "TOTAL TIME: %s" % RaceManager.format_time(_race_manager.race_time)
-		_finish_best_lap_label.text = "BEST LAP: %s" % RaceManager.format_time(_race_manager.best_lap_time)
+		if CupState.is_cup_active:
+			_finish_best_lap_label.text = "CUP: %s" % CupState.format_standings_line()
+			_restart_hint_label.text = "PRESS [ENTER] FOR NEXT CUP RACE" if CupState.has_next_round() else "CUP COMPLETE! PRESS [ENTER] FOR MENU"
+		else:
+			_finish_best_lap_label.text = "BEST LAP: %s" % RaceManager.format_time(_race_manager.best_lap_time)
+			_restart_hint_label.text = "PRESS [R] TO RACE AGAIN  |  [ESC] TRACKS"
 		var pb_tag: String = "  |  NEW PERSONAL BEST!" if _race_manager.last_is_new_pb else ""
 		_finish_medal_label.text = "MEDAL: %s%s" % [_race_manager.last_medal, pb_tag]

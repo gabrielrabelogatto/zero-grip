@@ -43,6 +43,8 @@ var thermal_heat: float = 0.0
 var is_overheated: bool = false
 var is_boosting: bool = false
 var is_carving: bool = false
+var is_slipstreaming: bool = false
+var slipstream_charge: float = 0.0
 var carve_charge: float = 0.0
 var carve_tier: int = 0
 var snap_boost_timer: float = 0.0
@@ -75,6 +77,7 @@ func _ready() -> void:
 		default_surface = SurfaceProfile.new()
 	current_surface = default_surface
 	boost_meter = config.starting_boost_meter
+	add_to_group("racers")
 	spawn_transform = global_transform
 	collision_layer = 1
 	collision_mask = 1
@@ -181,6 +184,10 @@ func _physics_process(delta: float) -> void:
 		max_speed *= 0.35
 	if is_overheated:
 		max_speed *= config.overheat_speed_factor
+	_update_slipstream(delta, forward_dir)
+	if is_slipstreaming:
+		max_speed += 7.5 * slipstream_charge
+		boost_meter = minf(config.max_boost_meter, boost_meter + 10.0 * delta)
 	if is_boosting:
 		max_speed += config.cryo_boost_speed_bonus
 	if snap_boost_timer > 0.0:
@@ -289,6 +296,28 @@ func _update_timers(delta: float) -> void:
 		_hop_cooldown_timer = maxf(0.0, _hop_cooldown_timer - delta)
 	if _pad_cooldown_timer > 0.0:
 		_pad_cooldown_timer = maxf(0.0, _pad_cooldown_timer - delta)
+
+
+func _update_slipstream(delta: float, forward_dir: Vector3) -> void:
+	var drafting: bool = false
+	if speed_mps > 20.0 and is_inside_tree():
+		for node in get_tree().get_nodes_in_group("racers"):
+			if node == self or not (node is RacerController):
+				continue
+			var other: RacerController = node as RacerController
+			var diff: Vector3 = other.global_position - global_position
+			diff.y = 0.0
+			var dist: float = diff.length()
+			if dist >= 4.0 and dist <= 26.0:
+				var dir_to_other: Vector3 = diff / dist
+				if forward_dir.dot(dir_to_other) > 0.93:
+					drafting = true
+					break
+	if drafting:
+		slipstream_charge = minf(1.0, slipstream_charge + delta * 1.4)
+	else:
+		slipstream_charge = maxf(0.0, slipstream_charge - delta * 2.2)
+	is_slipstreaming = slipstream_charge > 0.25
 
 
 func _detect_surface() -> void:

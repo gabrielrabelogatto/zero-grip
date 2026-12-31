@@ -67,7 +67,7 @@ func _ready() -> void:
 		_ghost = get_node_or_null(ghost_system_path) as GhostSystem
 
 	var prof: Dictionary = GarageProfile.load_profile()
-	race_mode = str(prof["race_mode"])
+	race_mode = "versus_ai" if CupState.is_cup_active else str(prof["race_mode"])
 	ai_difficulty = str(prof["ai_difficulty"])
 
 	if _racer != null:
@@ -180,6 +180,34 @@ func _build_track_waypoints(use_shortcut: bool) -> Array[Vector3]:
 			Vector3(0, 0, 104),
 			Vector3(95, 0, 104),
 			Vector3(95, 0, 10),
+		]
+	if tid == "aurora_peak":
+		return [
+			Vector3(118, 0, -32),
+			Vector3(118, 0, -56),
+			Vector3(118, 0, -118),
+			Vector3(0, 0, -118),
+			Vector3(-118, 0, -118),
+			Vector3(-118, 0, -16),
+			Vector3(-118, 0, 46),
+			Vector3(-118, 0, 118),
+			Vector3(0, 0, 118),
+			Vector3(118, 0, 118),
+			Vector3(118, 0, 10),
+		]
+	if tid == "subzero_citadel":
+		return [
+			Vector3(116, 0, -26),
+			Vector3(106, 0, -56),
+			Vector3(116, 0, -124),
+			Vector3(0, 0, -124),
+			Vector3(-122, 0, -124),
+			Vector3(-122, 0, -16),
+			Vector3(-122, 0, 64),
+			Vector3(-122, 0, 132),
+			Vector3(0, 0, 132),
+			Vector3(116, 0, 132),
+			Vector3(116, 0, 12),
 		]
 	if tid == "cryo_test_oval":
 		return [
@@ -389,7 +417,22 @@ func _finish_race() -> void:
 		last_is_new_pb = _ghost.finish_run(race_time, _current_splits, _racer)
 	else:
 		last_is_new_pb = false
+	if CupState.is_cup_active:
+		CupState.record_round_results(_get_ordered_racer_names())
 	race_finished.emit(race_time, best_lap_time, last_medal, last_is_new_pb)
+
+
+func _get_ordered_racer_names() -> Array[String]:
+	var list: Array[Dictionary] = []
+	if _racer != null:
+		list.append({"name": "PLAYER", "score": _compute_racer_score(_racer)})
+	for ai in _ai_racers:
+		list.append({"name": ai.racer_name, "score": _compute_racer_score(ai)})
+	list.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["score"]) > float(b["score"]))
+	var names: Array[String] = []
+	for item in list:
+		names.append(str(item["name"]))
+	return names
 
 
 static func format_time(seconds: float) -> String:

@@ -1,8 +1,7 @@
 class_name TrackSelectMenu
 extends Control
 
-## Main Beta Track Selector + Quick Garage for Zero Grip.
-## Displays saved PBs, medal targets, race mode, AI difficulty, sled chassis, and paint.
+## Main Beta Track Selector + Championship Cup + Quick Garage for Zero Grip.
 
 const TRACKS: Array[Dictionary] = [
 	{
@@ -22,6 +21,22 @@ const TRACKS: Array[Dictionary] = [
 		"pb_label": "%PBCanyon",
 	},
 	{
+		"id": "aurora_peak",
+		"name": "AURORA PEAK",
+		"scene": "res://scenes/tracks/aurora_peak.tscn",
+		"data": "res://resources/tracks/aurora_peak.tres",
+		"button": "%BtnAurora",
+		"pb_label": "%PBAurora",
+	},
+	{
+		"id": "subzero_citadel",
+		"name": "SUBZERO CITADEL",
+		"scene": "res://scenes/tracks/subzero_citadel.tscn",
+		"data": "res://resources/tracks/subzero_citadel.tres",
+		"button": "%BtnCitadel",
+		"pb_label": "%PBCitadel",
+	},
+	{
 		"id": "cryo_test_oval",
 		"name": "CRYO TEST OVAL",
 		"scene": "res://scenes/tracks/cryo_test_oval.tscn",
@@ -37,10 +52,12 @@ var _profile: Dictionary = {}
 @onready var _btn_diff: Button = %BtnDifficulty
 @onready var _btn_chassis: Button = %BtnChassis
 @onready var _btn_paint: Button = %BtnPaint
+@onready var _btn_cup: Button = %BtnStartCup
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	CupState.cancel_cup()
 	_profile = GarageProfile.load_profile()
 
 	if _btn_mode != null:
@@ -51,6 +68,8 @@ func _ready() -> void:
 		_btn_chassis.pressed.connect(_on_cycle_chassis)
 	if _btn_paint != null:
 		_btn_paint.pressed.connect(_on_cycle_paint)
+	if _btn_cup != null:
+		_btn_cup.pressed.connect(_on_start_cup)
 	_refresh_garage_buttons()
 
 	for entry in TRACKS:
@@ -59,6 +78,7 @@ func _ready() -> void:
 		var scene_path: String = entry["scene"]
 		if btn != null:
 			btn.pressed.connect(func() -> void:
+				CupState.cancel_cup()
 				GarageProfile.save_profile(_profile)
 				get_tree().change_scene_to_file(scene_path)
 			)
@@ -68,6 +88,12 @@ func _ready() -> void:
 	var quit_btn: Button = get_node_or_null("%BtnQuit") as Button
 	if quit_btn != null:
 		quit_btn.pressed.connect(func() -> void: get_tree().quit())
+
+
+func _on_start_cup() -> void:
+	GarageProfile.save_profile(_profile)
+	var first_scene: String = CupState.start_cup()
+	get_tree().change_scene_to_file(first_scene)
 
 
 func _on_toggle_mode() -> void:

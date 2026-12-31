@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TrackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/race/track_data.gd" id="1_td"]
+
+[resource]
+script = ExtResource("1_td")
+track_id = "aurora_peak"
+track_name = "Aurora Peak"
+total_laps = 3
+bronze_time = 98.0
+silver_time = 84.0
+gold_time = 74.0
+author_time = 65.0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/track_select.gd" id="1_ts"]
 
@@ -13,10 +13,10 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 20.0
-content_margin_top = 14.0
-content_margin_right = 20.0
-content_margin_bottom = 14.0
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_BtnNormal"]
 bg_color = Color(0.1, 0.48, 0.68, 1)
@@ -24,10 +24,10 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 22.0
-content_margin_top = 10.0
-content_margin_right = 22.0
-content_margin_bottom = 10.0
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_BtnHover"]
 bg_color = Color(0.16, 0.74, 0.96, 1)
@@ -35,9 +35,31 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
-content_margin_left = 22.0
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_CupNormal"]
+bg_color = Color(0.76, 0.44, 0.08, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 20.0
 content_margin_top = 10.0
-content_margin_right = 22.0
+content_margin_right = 20.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_CupHover"]
+bg_color = Color(0.95, 0.58, 0.14, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 20.0
+content_margin_top = 10.0
+content_margin_right = 20.0
 content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_QuitNormal"]
@@ -47,9 +69,9 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 content_margin_left = 20.0
-content_margin_top = 8.0
+content_margin_top = 6.0
 content_margin_right = 20.0
-content_margin_bottom = 8.0
+content_margin_bottom = 6.0
 
 [node name="TrackSelect" type="Control"]
 layout_mode = 3
@@ -69,54 +91,63 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03, 0.06, 0.11, 1)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="Scroll" type="ScrollContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = -24.0
+offset_bottom = -16.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MainVBox" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(820, 0)
+[node name="CenterContainer" type="CenterContainer" parent="Scroll"]
 layout_mode = 2
-theme_override_constants/separation = 14
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TitleLabel" type="Label" parent="CenterContainer/MainVBox"]
+[node name="MainVBox" type="VBoxContainer" parent="Scroll/CenterContainer"]
+custom_minimum_size = Vector2(840, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 44
 text = "ZERO GRIP"
 horizontal_alignment = 1
 
-[node name="SubtitleLabel" type="Label" parent="CenterContainer/MainVBox"]
+[node name="SubtitleLabel" type="Label" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.86, 0.96, 1)
-theme_override_font_sizes/font_size = 15
-text = "COMPETITIVE ICE-SLIDING RACER  //  VERSUS AI & TIME TRIAL"
+theme_override_font_sizes/font_size = 14
+text = "BETA EDITION  //  4-TRACK CHAMPIONSHIP CUP  |  VERSUS AI  |  TIME TRIAL"
 horizontal_alignment = 1
 
-[node name="GaragePanel" type="PanelContainer" parent="CenterContainer/MainVBox"]
+[node name="GaragePanel" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_Card")
 
-[node name="GarageVBox" type="VBoxContainer" parent="CenterContainer/MainVBox/GaragePanel"]
+[node name="GarageVBox" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/GaragePanel"]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="GarageTitle" type="Label" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox"]
+[node name="GarageTitle" type="Label" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "RACE SETUP & GARAGE (CLICK TO CYCLE)"
 horizontal_alignment = 1
 
-[node name="GarageRow" type="HBoxContainer" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox"]
+[node name="GarageRow" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox"]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="BtnMode" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+[node name="BtnMode" type="Button" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -125,7 +156,7 @@ theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "MODE: VERSUS AI (4)"
 
-[node name="BtnDifficulty" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+[node name="BtnDifficulty" type="Button" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -134,7 +165,7 @@ theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "AI: PRO"
 
-[node name="BtnChassis" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+[node name="BtnChassis" type="Button" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -143,7 +174,7 @@ theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "SLED: AERO-SLED V1"
 
-[node name="BtnPaint" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+[node name="BtnPaint" type="Button" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -152,136 +183,226 @@ theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "PAINT: ARCTIC CYAN"
 
-[node name="CardGlacier" type="PanelContainer" parent="CenterContainer/MainVBox"]
+[node name="BtnStartCup" type="Button" parent="Scroll/CenterContainer/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_CupNormal")
+theme_override_styles/hover = SubResource("StyleBox_CupHover")
+text = "START 4-TRACK BETA CUP  (GLACIER -> CANYON -> AURORA -> CITADEL)"
+
+[node name="CardGlacier" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_Card")
 
-[node name="HBox" type="HBoxContainer" parent="CenterContainer/MainVBox/CardGlacier"]
+[node name="HBox" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardGlacier"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Info" type="VBoxContainer" parent="CenterContainer/MainVBox/CardGlacier/HBox"]
+[node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
-[node name="Name" type="Label" parent="CenterContainer/MainVBox/CardGlacier/HBox/Info"]
+[node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox/Info"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
 text = "1. GLACIER CIRCUIT"
 
-[node name="Desc" type="Label" parent="CenterContainer/MainVBox/CardGlacier/HBox/Info"]
+[node name="Desc" type="Label" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox/Info"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.88, 1, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "BEGINNER  |  Wide alpine frozen lake, sweeping apexes & Black Ice split-route"
 
-[node name="PBGlacier" type="Label" parent="CenterContainer/MainVBox/CardGlacier/HBox/Info"]
+[node name="PBGlacier" type="Label" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox/Info"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "PB: --:--.---"
 
-[node name="BtnGlacier" type="Button" parent="CenterContainer/MainVBox/CardGlacier/HBox"]
+[node name="BtnGlacier" type="Button" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "RACE"
 
-[node name="CardCanyon" type="PanelContainer" parent="CenterContainer/MainVBox"]
+[node name="CardCanyon" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_Card")
 
-[node name="HBox" type="HBoxContainer" parent="CenterContainer/MainVBox/CardCanyon"]
+[node name="HBox" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardCanyon"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Info" type="VBoxContainer" parent="CenterContainer/MainVBox/CardCanyon/HBox"]
+[node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
-[node name="Name" type="Label" parent="CenterContainer/MainVBox/CardCanyon/HBox/Info"]
+[node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox/Info"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 19
 text = "2. FROSTBITE CANYON"
 
-[node name="Desc" type="Label" parent="CenterContainer/MainVBox/CardCanyon/HBox/Info"]
+[node name="Desc" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox/Info"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.65, 0.35, 1)
-theme_override_font_sizes/font_size = 13
-text = "INTERMEDIATE  |  Narrow glacial gorge, sharp hairpins, jump ramp & Black Ice tunnel"
+theme_override_font_sizes/font_size = 12
+text = "INTERMEDIATE  |  Sunset glacial gorge, sharp hairpins, jump ramp & Black Ice tunnel"
 
-[node name="PBCanyon" type="Label" parent="CenterContainer/MainVBox/CardCanyon/HBox/Info"]
+[node name="PBCanyon" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox/Info"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "PB: --:--.---"
 
-[node name="BtnCanyon" type="Button" parent="CenterContainer/MainVBox/CardCanyon/HBox"]
+[node name="BtnCanyon" type="Button" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "RACE"
 
-[node name="CardOval" type="PanelContainer" parent="CenterContainer/MainVBox"]
+[node name="CardAurora" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_Card")
 
-[node name="HBox" type="HBoxContainer" parent="CenterContainer/MainVBox/CardOval"]
+[node name="HBox" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardAurora"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Info" type="VBoxContainer" parent="CenterContainer/MainVBox/CardOval/HBox"]
+[node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 4
+theme_override_constants/separation = 2
 
-[node name="Name" type="Label" parent="CenterContainer/MainVBox/CardOval/HBox/Info"]
+[node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox/Info"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
-theme_override_font_sizes/font_size = 22
-text = "3. CRYO TEST OVAL"
+theme_override_font_sizes/font_size = 19
+text = "3. AURORA PEAK"
 
-[node name="Desc" type="Label" parent="CenterContainer/MainVBox/CardOval/HBox/Info"]
+[node name="Desc" type="Label" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox/Info"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.95, 0.78, 1)
-theme_override_font_sizes/font_size = 13
-text = "TRAINING  |  Open test oval with all 5 surfaces & jump ramp"
+theme_override_colors/font_color = Color(0.25, 1, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "ADVANCED  |  Polar night aurora beacons, dual jump ramps & high-speed Black Ice ridge"
 
-[node name="PBOval" type="Label" parent="CenterContainer/MainVBox/CardOval/HBox/Info"]
+[node name="PBAurora" type="Label" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox/Info"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "PB: --:--.---"
 
-[node name="BtnOval" type="Button" parent="CenterContainer/MainVBox/CardOval/HBox"]
+[node name="BtnAurora" type="Button" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
 text = "RACE"
 
-[node name="FooterHBox" type="HBoxContainer" parent="CenterContainer/MainVBox"]
+[node name="CardCitadel" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Card")
+
+[node name="HBox" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardCitadel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "4. SUBZERO CITADEL"
+
+[node name="Desc" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.45, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "EXPERT  |  Cryo-monoliths, dual chicanes, covered Black Ice hall & 5 boost pads"
+
+[node name="PBCitadel" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 12
+text = "PB: --:--.---"
+
+[node name="BtnCitadel" type="Button" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "RACE"
+
+[node name="CardOval" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Card")
+
+[node name="HBox" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardOval"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 19
+text = "5. CRYO TEST OVAL"
+
+[node name="Desc" type="Label" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.95, 0.78, 1)
+theme_override_font_sizes/font_size = 12
+text = "TRAINING  |  Open test oval with all 5 surfaces & jump ramp"
+
+[node name="PBOval" type="Label" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox/Info"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 12
+text = "PB: --:--.---"
+
+[node name="BtnOval" type="Button" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "RACE"
+
+[node name="FooterHBox" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 alignment = 1
 
-[node name="BtnQuit" type="Button" parent="CenterContainer/MainVBox/FooterHBox"]
+[node name="BtnQuit" type="Button" parent="Scroll/CenterContainer/MainVBox/FooterHBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBox_QuitNormal")
 text = "QUIT GAME"

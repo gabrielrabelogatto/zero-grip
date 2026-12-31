@@ -1,0 +1,31 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - AURORA BEACON (Polar Night Luminous Track Tower)
+# Coordinate system: X/Y = horizontal, Z = up (z0 = 0.0)
+# ==============================================================================
+
+# 1. Base estrutural hexagonal-octogonal pesada (chumbo/aço ártico)
+beacon_base = box(2.40, 2.40, 0.55, z0=0.0)
+  | add(box(1.85, 1.85, 0.65, z0=0.55))
+  | add(box(1.30, 1.30, 1.10, z0=1.20))
+  | mat("arctic_steel", color=(0.14, 0.18, 0.25), metallic=0.70, roughness=0.32)
+
+# 2. Pilares externos que emolduram o núcleo de aurora
+beacon_pillars = box(0.28, 0.28, 8.60, z0=1.20) | move(-0.68, -0.68, 0.0)
+  | add(box(0.28, 0.28, 8.60, z0=1.20) | move(0.68, -0.68, 0.0))
+  | add(box(0.28, 0.28, 8.60, z0=1.20) | move(-0.68, 0.68, 0.0))
+  | add(box(0.28, 0.28, 8.60, z0=1.20) | move(0.68, 0.68, 0.0))
+  | add(box(1.75, 1.75, 0.35, z0=9.60))
+  | add(box(1.20, 1.20, 0.45, z0=9.95))
+  | mat("beacon_frame", color=(0.24, 0.30, 0.38), metallic=0.75, roughness=0.28)
+
+# 3. Núcleo luminoso vertical (esmeralda aurora)
+aurora_core = cyl(0.42, 8.20, segs=16, axis=z, z0=1.40)
+  | mat("aurora_emerald", color=(0.15, 0.96, 0.68), metallic=0.0, roughness=0.12, emissive=(0.10, 0.95, 0.64), emissive_strength=2.80)
+
+# 4. Anéis flutuantes de energia (violeta polar)
+aurora_rings = box(2.10, 2.10, 0.22, at=(0.0, 0.0, 4.20))
+  | cut(box(1.50, 1.50, 0.30, at=(0.0, 0.0, 4.20)))
+  | add(box(2.10, 2.10, 0.22, at=(0.0, 0.0, 7.20)) | cut(box(1.50, 1.50, 0.30, at=(0.0, 0.0, 7.20))))
+  | mat("aurora_violet", color=(0.68, 0.30, 1.0), metallic=0.1, roughness=0.18, emissive=(0.65, 0.28, 1.0), emissive_strength=2.40)
