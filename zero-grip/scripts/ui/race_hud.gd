@@ -17,6 +17,8 @@ var _race_manager: RaceManager
 @onready var _carve_label: Label = %CarveTierLabel
 @onready var _status_label: Label = %StatusLabel
 
+@onready var _mode_title_label: Label = %ModeTitleLabel
+@onready var _position_label: Label = %PositionLabel
 @onready var _lap_label: Label = %LapLabel
 @onready var _timer_label: Label = %TimerLabel
 @onready var _pb_label: Label = %PBLabel
@@ -25,6 +27,7 @@ var _race_manager: RaceManager
 @onready var _countdown_label: Label = %CountdownLabel
 @onready var _launch_bar: ProgressBar = %LaunchRPMBar
 @onready var _finish_panel: PanelContainer = %FinishPanel
+@onready var _finish_title_label: Label = %FinishTitle
 @onready var _finish_time_label: Label = %FinishTimeLabel
 @onready var _finish_best_lap_label: Label = %FinishBestLapLabel
 @onready var _finish_medal_label: Label = %FinishMedalLabel
@@ -104,6 +107,12 @@ func _update_racer_telemetry() -> void:
 
 
 func _update_race_ui() -> void:
+	var is_versus: bool = _race_manager.total_racers > 1
+	_mode_title_label.text = "ZERO GRIP // VERSUS AI" if is_versus else "ZERO GRIP // TIME TRIAL"
+	_position_label.visible = is_versus
+	if is_versus:
+		_position_label.text = "POS %s / %d" % [RaceManager.format_ordinal(_race_manager.player_position), _race_manager.total_racers]
+
 	var total_laps: int = _race_manager.track_data.total_laps if _race_manager.track_data != null else 3
 	_lap_label.text = "LAP %d / %d" % [_race_manager.current_lap, total_laps]
 	_timer_label.text = RaceManager.format_time(_race_manager.race_time)
@@ -145,6 +154,10 @@ func _update_race_ui() -> void:
 	var finished: bool = _race_manager.state == RaceManager.State.FINISHED
 	_finish_panel.visible = finished
 	if finished:
+		if is_versus:
+			_finish_title_label.text = "%s PLACE!" % RaceManager.format_ordinal(_race_manager.player_position)
+		else:
+			_finish_title_label.text = "RACE FINISHED!"
 		_finish_time_label.text = "TOTAL TIME: %s" % RaceManager.format_time(_race_manager.race_time)
 		_finish_best_lap_label.text = "BEST LAP: %s" % RaceManager.format_time(_race_manager.best_lap_time)
 		var pb_tag: String = "  |  NEW PERSONAL BEST!" if _race_manager.last_is_new_pb else ""

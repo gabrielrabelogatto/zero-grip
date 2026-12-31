@@ -12,6 +12,8 @@ signal reset_requested()
 @export var config: SledConfig
 @export var controls_locked: bool = false
 @export var default_surface: SurfaceProfile
+@export var racer_name: String = "PLAYER"
+@export var is_player: bool = true
 @export var input_provider_path: NodePath = NodePath("LocalInputProvider")
 @export var visual_pivot_path: NodePath = NodePath("SledVisuals")
 @export var boost_pad_ray_path: NodePath = NodePath("BoostPadRay")
@@ -79,6 +81,9 @@ func _ready() -> void:
 	floor_max_angle = deg_to_rad(45.0)
 	floor_snap_length = 0.35
 	wall_min_slide_angle = 0.0
+	if is_player:
+		var prof: Dictionary = GarageProfile.load_profile()
+		GarageProfile.apply_cosmetics(self, str(prof["sled_model"]), str(prof["paint_id"]))
 
 
 func _physics_process(delta: float) -> void:

@@ -69,11 +69,12 @@ theme_override_styles/panel = SubResource("StyleBox_Panel")
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Title" type="Label" parent="ControlsPanel/VBox"]
+[node name="ModeTitleLabel" type="Label" parent="ControlsPanel/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.9, 1, 1)
 theme_override_font_sizes/font_size = 15
-text = "ZERO GRIP // TIME TRIAL"
+text = "ZERO GRIP // VERSUS AI"
 
 [node name="Keys1" type="Label" parent="ControlsPanel/VBox"]
 layout_mode = 2
@@ -98,7 +99,7 @@ anchor_right = 1.0
 offset_left = -280.0
 offset_top = 20.0
 offset_right = -20.0
-offset_bottom = 135.0
+offset_bottom = 165.0
 grow_horizontal = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBox_Panel")
@@ -106,6 +107,14 @@ theme_override_styles/panel = SubResource("StyleBox_Panel")
 [node name="VBox" type="VBoxContainer" parent="RaceTimerPanel"]
 layout_mode = 2
 theme_override_constants/separation = 4
+
+[node name="PositionLabel" type="Label" parent="RaceTimerPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
+theme_override_font_sizes/font_size = 22
+text = "POS 1ST / 4"
+horizontal_alignment = 2
 
 [node name="LapLabel" type="Label" parent="RaceTimerPanel/VBox"]
 unique_name_in_owner = true
@@ -224,6 +233,7 @@ theme_override_constants/separation = 10
 alignment = 1
 
 [node name="FinishTitle" type="Label" parent="FinishPanel/VBox"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.25, 0.95, 1, 1)
 theme_override_font_sizes/font_size = 28

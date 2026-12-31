@@ -78,23 +78,79 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="MainVBox" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(760, 0)
+custom_minimum_size = Vector2(820, 0)
 layout_mode = 2
-theme_override_constants/separation = 16
+theme_override_constants/separation = 14
 
 [node name="TitleLabel" type="Label" parent="CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 54
+theme_override_font_sizes/font_size = 50
 text = "ZERO GRIP"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.86, 0.96, 1)
-theme_override_font_sizes/font_size = 16
-text = "COMPETITIVE ICE-SLIDING TIME TRIAL  //  SELECT A TRACK"
+theme_override_font_sizes/font_size = 15
+text = "COMPETITIVE ICE-SLIDING RACER  //  VERSUS AI & TIME TRIAL"
 horizontal_alignment = 1
+
+[node name="GaragePanel" type="PanelContainer" parent="CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Card")
+
+[node name="GarageVBox" type="VBoxContainer" parent="CenterContainer/MainVBox/GaragePanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GarageTitle" type="Label" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "RACE SETUP & GARAGE (CLICK TO CYCLE)"
+horizontal_alignment = 1
+
+[node name="GarageRow" type="HBoxContainer" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BtnMode" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "MODE: VERSUS AI (4)"
+
+[node name="BtnDifficulty" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "AI: PRO"
+
+[node name="BtnChassis" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "SLED: AERO-SLED V1"
+
+[node name="BtnPaint" type="Button" parent="CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
+theme_override_styles/hover = SubResource("StyleBox_BtnHover")
+text = "PAINT: ARCTIC CYAN"
 
 [node name="CardGlacier" type="PanelContainer" parent="CenterContainer/MainVBox"]
 layout_mode = 2
