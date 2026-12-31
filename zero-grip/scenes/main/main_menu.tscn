@@ -1,283 +1,75 @@
 [gd_scene load_steps=20 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_mm"]
-[ext_resource type="Shader" path="res://shaders/menu_bg_fallguys.gdshader" id="2_bg_shader"]
-
-[sub_resource type="ShaderMaterial" id="Mat_MenuBG"]
-shader = ExtResource("2_bg_shader")
-shader_parameter/color_top = Color(0.36, 0.16, 0.88, 1)
-shader_parameter/color_mid = Color(0.18, 0.42, 0.96, 1)
-shader_parameter/color_bottom = Color(0.05, 0.72, 0.98, 1)
-shader_parameter/stripe_color = Color(1, 0.86, 0.18, 0.15)
-shader_parameter/dot_color = Color(1, 1, 1, 0.14)
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_BadgePill"]
-bg_color = Color(1, 0.84, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.24, 0.08, 0.48, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-content_margin_left = 22.0
-content_margin_top = 6.0
-content_margin_right = 22.0
-content_margin_bottom = 6.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_PlayNormal"]
-bg_color = Color(1, 0.84, 0.08, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 10
-border_color = Color(0.86, 0.56, 0, 1)
-corner_radius_top_left = 26
-corner_radius_top_right = 26
-corner_radius_bottom_right = 26
-corner_radius_bottom_left = 26
-shadow_color = Color(0.14, 0.04, 0.34, 0.38)
-shadow_size = 12
-shadow_offset = Vector2(0, 6)
-content_margin_left = 32.0
-content_margin_top = 18.0
-content_margin_right = 32.0
-content_margin_bottom = 18.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_PlayHover"]
-bg_color = Color(1, 0.91, 0.32, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 10
-border_color = Color(0.95, 0.68, 0.05, 1)
-corner_radius_top_left = 26
-corner_radius_top_right = 26
-corner_radius_bottom_right = 26
-corner_radius_bottom_left = 26
-shadow_color = Color(0.14, 0.04, 0.34, 0.45)
-shadow_size = 16
-shadow_offset = Vector2(0, 8)
-content_margin_left = 32.0
-content_margin_top = 18.0
-content_margin_right = 32.0
-content_margin_bottom = 18.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_PlayPressed"]
-bg_color = Color(0.94, 0.72, 0.02, 1)
-border_width_left = 4
-border_width_top = 6
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(0.75, 0.48, 0, 1)
-corner_radius_top_left = 26
-corner_radius_top_right = 26
-corner_radius_bottom_right = 26
-corner_radius_bottom_left = 26
-content_margin_left = 32.0
-content_margin_top = 20.0
-content_margin_right = 32.0
-content_margin_bottom = 16.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_PurpleNormal"]
-bg_color = Color(0.56, 0.24, 0.98, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 9
-border_color = Color(0.35, 0.1, 0.68, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-shadow_color = Color(0.12, 0.04, 0.3, 0.35)
-shadow_size = 10
-shadow_offset = Vector2(0, 5)
-content_margin_left = 28.0
-content_margin_top = 15.0
-content_margin_right = 28.0
-content_margin_bottom = 15.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_PurpleHover"]
-bg_color = Color(0.67, 0.38, 1, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 9
-border_color = Color(0.45, 0.18, 0.8, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-shadow_color = Color(0.12, 0.04, 0.3, 0.42)
-shadow_size = 14
-shadow_offset = Vector2(0, 7)
-content_margin_left = 28.0
-content_margin_top = 15.0
-content_margin_right = 28.0
-content_margin_bottom = 15.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_BlueNormal"]
-bg_color = Color(0.05, 0.66, 1, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 9
-border_color = Color(0.02, 0.42, 0.76, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-shadow_color = Color(0.05, 0.14, 0.38, 0.35)
-shadow_size = 10
-shadow_offset = Vector2(0, 5)
-content_margin_left = 28.0
-content_margin_top = 15.0
-content_margin_right = 28.0
-content_margin_bottom = 15.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_BlueHover"]
-bg_color = Color(0.24, 0.78, 1, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 9
-border_color = Color(0.06, 0.52, 0.86, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
-shadow_color = Color(0.05, 0.14, 0.38, 0.42)
-shadow_size = 14
-shadow_offset = Vector2(0, 7)
-content_margin_left = 28.0
-content_margin_top = 15.0
-content_margin_right = 28.0
-content_margin_bottom = 15.0
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/bg_main_menu.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo_zero_grip.png" id="3_logo"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_play.png" id="4_btn_play"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_customize.png" id="5_btn_custom"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_settings.png" id="6_btn_settings"]
+[ext_resource type="Texture2D" path="res://assets/ui/panel_settings.png" id="7_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_done.png" id="8_btn_done"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_reset.png" id="9_btn_reset"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_volume.png" id="10_ico_vol"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_display.png" id="11_ico_disp"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_camera.png" id="12_ico_cam"]
+[ext_resource type="Texture2D" path="res://assets/ui/icon_fps.png" id="13_ico_fps"]
+[ext_resource type="Texture2D" path="res://assets/ui/toggle_on.png" id="14_tog_on"]
+[ext_resource type="Texture2D" path="res://assets/ui/toggle_off.png" id="15_tog_off"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_Toast"]
-bg_color = Color(0.18, 0.08, 0.44, 0.94)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 5
-border_color = Color(1, 0.84, 0.08, 1)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
+bg_color = Color(0.24, 0.1, 0.48, 0.94)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 6
+border_color = Color(1, 0.86, 0.18, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 content_margin_left = 22.0
 content_margin_top = 10.0
 content_margin_right = 22.0
 content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_SettingsCard"]
-bg_color = Color(0.17, 0.09, 0.44, 0.97)
-border_width_left = 5
-border_width_top = 5
-border_width_right = 5
-border_width_bottom = 12
-border_color = Color(1, 0.86, 0.14, 1)
-corner_radius_top_left = 30
-corner_radius_top_right = 30
-corner_radius_bottom_right = 30
-corner_radius_bottom_left = 30
-shadow_color = Color(0.06, 0.02, 0.18, 0.55)
-shadow_size = 24
-shadow_offset = Vector2(0, 10)
-content_margin_left = 34.0
-content_margin_top = 28.0
-content_margin_right = 34.0
-content_margin_bottom = 28.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_RowBg"]
-bg_color = Color(0.24, 0.14, 0.56, 0.9)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 4
-border_color = Color(0.38, 0.62, 1, 0.65)
-corner_radius_top_left = 18
-corner_radius_top_right = 18
-corner_radius_bottom_right = 18
-corner_radius_bottom_left = 18
-content_margin_left = 18.0
-content_margin_top = 12.0
-content_margin_right = 18.0
-content_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_SliderBg"]
-bg_color = Color(0.1, 0.06, 0.28, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.45, 0.72, 1, 0.8)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_SliderFill"]
-bg_color = Color(1, 0.84, 0.08, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_ToggleOn"]
-bg_color = Color(1, 0.84, 0.08, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.84, 0.56, 0, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_ToggleOff"]
-bg_color = Color(0.32, 0.22, 0.62, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 6
-border_color = Color(0.2, 0.12, 0.44, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-content_margin_left = 18.0
-content_margin_top = 8.0
-content_margin_right = 18.0
-content_margin_bottom = 8.0
-
 [sub_resource type="StyleBoxFlat" id="StyleBox_FpsPill"]
-bg_color = Color(0.14, 0.06, 0.36, 0.85)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
+bg_color = Color(0.16, 0.08, 0.36, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
 border_width_bottom = 4
-border_color = Color(1, 0.84, 0.08, 1)
+border_color = Color(0.2, 0.86, 1, 1)
 corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SliderBg"]
+bg_color = Color(0.12, 0.05, 0.28, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.35, 0.95, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SliderFill"]
+bg_color = Color(1, 0.84, 0.16, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_top = 7.0
+content_margin_bottom = 7.0
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -286,10 +78,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_mm")
+script = ExtResource("1_script")
 
-[node name="AnimatedBG" type="ColorRect" parent="."]
-material = SubResource("Mat_MenuBG")
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,120 +99,94 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="MenuVBox" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LogoPivot" type="CenterContainer" parent="CenterContainer/MenuVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="LogoTexture" type="TextureRect" parent="CenterContainer/MenuVBox/LogoPivot"]
+custom_minimum_size = Vector2(480, 260)
+layout_mode = 2
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="CenterContainer/MenuVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="BtnPlay" type="TextureButton" parent="CenterContainer/MenuVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 92)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_btn_play")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnCustomize" type="TextureButton" parent="CenterContainer/MenuVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 90)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_btn_custom")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnSettings" type="TextureButton" parent="CenterContainer/MenuVBox/ButtonsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 94)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_btn_settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ToastPill" type="PanelContainer" parent="CenterContainer/MenuVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBox_Toast")
+
+[node name="ToastLabel" type="Label" parent="CenterContainer/MenuVBox/ToastPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.04, 0.38, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+text = "CUSTOMIZE SLED — COMING SOON!"
+horizontal_alignment = 1
+
 [node name="FpsPill" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 120.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -132.0
+offset_top = 16.0
+offset_right = -16.0
 offset_bottom = 54.0
+grow_horizontal = 0
 theme_override_styles/panel = SubResource("StyleBox_FpsPill")
 
 [node name="FpsLabel" type="Label" parent="FpsPill"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.2, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.55, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 16
 text = "60 FPS"
-horizontal_alignment = 1
-
-[node name="CenterRoot" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="MenuVBox" type="VBoxContainer" parent="CenterRoot"]
-custom_minimum_size = Vector2(460, 0)
-layout_mode = 2
-theme_override_constants/separation = 18
-alignment = 1
-
-[node name="BadgeWrap" type="HBoxContainer" parent="CenterRoot/MenuVBox"]
-layout_mode = 2
-alignment = 1
-
-[node name="SubtitleBadge" type="PanelContainer" parent="CenterRoot/MenuVBox/BadgeWrap"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_BadgePill")
-
-[node name="BadgeText" type="Label" parent="CenterRoot/MenuVBox/BadgeWrap/SubtitleBadge"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.22, 0.06, 0.46, 1)
-theme_override_font_sizes/font_size = 14
-text = "ICE ARCADE RACING"
-horizontal_alignment = 1
-
-[node name="LogoTitle" type="Label" parent="CenterRoot/MenuVBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(1, 0.82, 0.05, 1)
-theme_override_colors/font_outline_color = Color(0.22, 0.06, 0.48, 1)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 8
-theme_override_constants/outline_size = 18
-theme_override_font_sizes/font_size = 82
-text = "ZERO GRIP"
-horizontal_alignment = 1
-
-[node name="Spacer" type="Control" parent="CenterRoot/MenuVBox"]
-custom_minimum_size = Vector2(0, 8)
-layout_mode = 2
-
-[node name="BtnPlay" type="Button" parent="CenterRoot/MenuVBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.05, 0.44, 1)
-theme_override_colors/font_hover_color = Color(0.2, 0.05, 0.44, 1)
-theme_override_colors/font_pressed_color = Color(0.2, 0.05, 0.44, 1)
-theme_override_font_sizes/font_size = 30
-theme_override_styles/normal = SubResource("StyleBox_PlayNormal")
-theme_override_styles/hover = SubResource("StyleBox_PlayHover")
-theme_override_styles/pressed = SubResource("StyleBox_PlayPressed")
-text = "PLAY"
-
-[node name="BtnCustomize" type="Button" parent="CenterRoot/MenuVBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBox_PurpleNormal")
-theme_override_styles/hover = SubResource("StyleBox_PurpleHover")
-theme_override_styles/pressed = SubResource("StyleBox_PurpleNormal")
-text = "CUSTOMIZE SLED"
-
-[node name="BtnSettings" type="Button" parent="CenterRoot/MenuVBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 22
-theme_override_styles/normal = SubResource("StyleBox_BlueNormal")
-theme_override_styles/hover = SubResource("StyleBox_BlueHover")
-theme_override_styles/pressed = SubResource("StyleBox_BlueNormal")
-text = "SETTINGS"
-
-[node name="ToastWrap" type="HBoxContainer" parent="CenterRoot/MenuVBox"]
-layout_mode = 2
-alignment = 1
-
-[node name="ToastPanel" type="PanelContainer" parent="CenterRoot/MenuVBox/ToastWrap"]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_Toast")
-
-[node name="ToastLabel" type="Label" parent="CenterRoot/MenuVBox/ToastWrap/ToastPanel"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9, 0.25, 1)
-theme_override_font_sizes/font_size = 15
-text = "SLED EDITOR — COMING SOON!"
 horizontal_alignment = 1
 
 [node name="SettingsOverlay" type="ColorRect" parent="."]
@@ -422,9 +198,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.08, 0.03, 0.22, 0.68)
+color = Color(0.08, 0.03, 0.2, 0.72)
 
-[node name="SettingsCenter" type="CenterContainer" parent="SettingsOverlay"]
+[node name="OverlayCenter" type="CenterContainer" parent="SettingsOverlay"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -432,191 +208,252 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SettingsCard" type="PanelContainer" parent="SettingsOverlay/SettingsCenter"]
+[node name="SettingsCard" type="Control" parent="SettingsOverlay/OverlayCenter"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(580, 0)
+custom_minimum_size = Vector2(760, 580)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_SettingsCard")
 
-[node name="VBox" type="VBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard"]
+[node name="PanelFrame" type="TextureRect" parent="SettingsOverlay/OverlayCenter/SettingsCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_panel")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ContentMargin" type="MarginContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 92
+theme_override_constants/margin_top = 66
+theme_override_constants/margin_right = 92
+theme_override_constants/margin_bottom = 66
+
+[node name="SettingsVBox" type="VBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin"]
 layout_mode = 2
 theme_override_constants/separation = 14
+alignment = 1
 
-[node name="SettingsTitle" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
+[node name="SettingsTitle" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.14, 1)
-theme_override_colors/font_outline_color = Color(0.14, 0.04, 0.34, 1)
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(1, 0.9, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.05, 0.48, 1)
+theme_override_constants/outline_size = 9
+theme_override_font_sizes/font_size = 34
 text = "SETTINGS"
 horizontal_alignment = 1
 
-[node name="RowVolume" type="PanelContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_RowBg")
-
-[node name="HBox" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVolume"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Lbl" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVolume/HBox"]
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "MASTER VOLUME"
-
-[node name="SliderVolume" type="HSlider" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVolume/HBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_override_styles/slider = SubResource("StyleBox_SliderBg")
-theme_override_styles/grabber_area = SubResource("StyleBox_SliderFill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBox_SliderFill")
-value = 85.0
-
-[node name="ValVolume" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVolume/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(62, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.18, 1)
-theme_override_font_sizes/font_size = 16
-text = "85%"
-horizontal_alignment = 2
-
-[node name="RowDisplay" type="PanelContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_RowBg")
-
-[node name="HBox" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowDisplay"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Lbl" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowDisplay/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "DISPLAY MODE"
-
-[node name="BtnFullscreen" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowDisplay/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 15
-theme_override_styles/normal = SubResource("StyleBox_ToggleOff")
-theme_override_styles/hover = SubResource("StyleBox_ToggleOn")
-text = "WINDOWED"
-
-[node name="RowVsync" type="PanelContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_RowBg")
-
-[node name="HBox" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVsync"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Lbl" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVsync/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "V-SYNC"
-
-[node name="BtnVsync" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowVsync/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.2, 0.05, 0.44, 1)
-theme_override_font_sizes/font_size = 15
-theme_override_styles/normal = SubResource("StyleBox_ToggleOn")
-theme_override_styles/hover = SubResource("StyleBox_ToggleOn")
-text = "ON"
-
-[node name="RowFov" type="PanelContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_RowBg")
-
-[node name="HBox" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFov"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Lbl" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFov/HBox"]
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "CAMERA FOV"
-
-[node name="SliderFov" type="HSlider" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFov/HBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-theme_override_styles/slider = SubResource("StyleBox_SliderBg")
-theme_override_styles/grabber_area = SubResource("StyleBox_SliderFill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBox_SliderFill")
-min_value = 65.0
-max_value = 95.0
-value = 74.0
-
-[node name="ValFov" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFov/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(62, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.88, 0.18, 1)
-theme_override_font_sizes/font_size = 16
-text = "74 DEG"
-horizontal_alignment = 2
-
-[node name="RowFps" type="PanelContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_RowBg")
-
-[node name="HBox" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFps"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Lbl" type="Label" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFps/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 16
-text = "SHOW FPS"
-
-[node name="BtnShowFps" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/RowFps/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 15
-theme_override_styles/normal = SubResource("StyleBox_ToggleOff")
-theme_override_styles/hover = SubResource("StyleBox_ToggleOn")
-text = "OFF"
-
-[node name="ActionsRow" type="HBoxContainer" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox"]
+[node name="RowVolume" type="HBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="BtnResetSettings" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/ActionsRow"]
+[node name="IconVol" type="TextureRect" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVolume"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("10_ico_vol")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblVol" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVolume"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 19
+text = "MASTER VOLUME"
+
+[node name="SliderVolume" type="HSlider" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVolume"]
 unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBox_SliderBg")
+theme_override_styles/grabber_area = SubResource("StyleBox_SliderFill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBox_SliderFill")
+max_value = 100.0
+step = 5.0
+value = 100.0
+
+[node name="LabelVolumeValue" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVolume"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 19
+text = "100%"
+horizontal_alignment = 2
+
+[node name="RowFullscreen" type="HBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IconDisp" type="TextureRect" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFullscreen"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("11_ico_disp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblDisp" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFullscreen"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 17
-theme_override_styles/normal = SubResource("StyleBox_PurpleNormal")
-theme_override_styles/hover = SubResource("StyleBox_PurpleHover")
-text = "RESET DEFAULTS"
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 19
+text = "FULLSCREEN"
 
-[node name="BtnCloseSettings" type="Button" parent="SettingsOverlay/SettingsCenter/SettingsCard/VBox/ActionsRow"]
+[node name="BtnFullscreen" type="TextureButton" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFullscreen"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("15_tog_off")
+texture_pressed = ExtResource("14_tog_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RowVSync" type="HBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IconVSync" type="TextureRect" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVSync"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("11_ico_disp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblVSync" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVSync"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 19
+text = "V-SYNC"
+
+[node name="BtnVSync" type="TextureButton" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowVSync"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("15_tog_off")
+texture_pressed = ExtResource("14_tog_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="RowFov" type="HBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IconCam" type="TextureRect" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFov"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("12_ico_cam")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblFov" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFov"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 19
+text = "CAMERA FOV"
+
+[node name="SliderFov" type="HSlider" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFov"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.2, 0.05, 0.44, 1)
-theme_override_colors/font_hover_color = Color(0.2, 0.05, 0.44, 1)
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StyleBox_PlayNormal")
-theme_override_styles/hover = SubResource("StyleBox_PlayHover")
-text = "DONE"
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("StyleBox_SliderBg")
+theme_override_styles/grabber_area = SubResource("StyleBox_SliderFill")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBox_SliderFill")
+min_value = 60.0
+max_value = 95.0
+step = 1.0
+value = 72.0
+
+[node name="LabelFovValue" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowFov"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(62, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 19
+text = "72°"
+horizontal_alignment = 2
+
+[node name="RowShowFps" type="HBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IconFps" type="TextureRect" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowShowFps"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+texture = ExtResource("13_ico_fps")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LblFps" type="Label" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowShowFps"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 19
+text = "SHOW FPS"
+
+[node name="BtnShowFps" type="TextureButton" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/RowShowFps"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("15_tog_off")
+texture_pressed = ExtResource("14_tog_on")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="FooterSpacer" type="Control" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+
+[node name="FooterRow" type="HBoxContainer" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BtnResetDefaults" type="TextureButton" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 62)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("9_btn_reset")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnCloseSettings" type="TextureButton" parent="SettingsOverlay/OverlayCenter/SettingsCard/ContentMargin/SettingsVBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(210, 62)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("8_btn_done")
+ignore_texture_size = true
+stretch_mode = 5
