@@ -121,8 +121,8 @@ func _spawn_ai_rivals() -> void:
 		var offset: Vector3 = info["grid"]
 		var xform: Transform3D = _racer.global_transform
 		xform.origin += xform.basis * offset
-		ai_racer.global_transform = xform
 		parent_node.add_child(ai_racer)
+		ai_racer.global_transform = xform
 		ai_racer.spawn_transform = xform
 
 		GarageProfile.apply_cosmetics(ai_racer, "rival", str(info["paint"]))

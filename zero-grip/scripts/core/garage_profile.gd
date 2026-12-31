@@ -106,13 +106,15 @@ static func apply_cosmetics(racer: Node3D, model_id: String, paint_id: String) -
 	var target_scene_path: String = MODELS[model_key]["scene"]
 	if existing_model == null or existing_model.scene_file_path != target_scene_path:
 		if existing_model != null:
+			visuals.remove_child(existing_model)
 			existing_model.queue_free()
 		var packed: PackedScene = load(target_scene_path) as PackedScene
 		if packed != null:
 			var inst: Node3D = packed.instantiate() as Node3D
 			if inst != null:
 				inst.name = "AeroSledModel"
-				inst.transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+				inst.position = Vector3.ZERO
+				inst.rotation = Vector3(0.0, PI, 0.0)
 				visuals.add_child(inst)
 				existing_model = inst
 
