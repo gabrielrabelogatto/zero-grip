@@ -22,6 +22,9 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	set_as_top_level(true)
 	_rng.randomize()
+	var cfg: Dictionary = GameSettings.load_settings()
+	base_fov = float(cfg["camera_fov"])
+	max_fov = base_fov + 20.0
 	_camera = get_node_or_null("Camera3D") as Camera3D
 	_target = get_node_or_null(target_path) as RacerController
 	if _target != null:

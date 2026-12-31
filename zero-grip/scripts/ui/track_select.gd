@@ -87,7 +87,12 @@ func _ready() -> void:
 
 	var quit_btn: Button = get_node_or_null("%BtnQuit") as Button
 	if quit_btn != null:
-		quit_btn.pressed.connect(func() -> void: get_tree().quit())
+		quit_btn.pressed.connect(func() -> void: get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn"))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")
 
 
 func _on_start_cup() -> void:
