@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_v1.glb" id="6_sled_glb"]
 [ext_resource type="Script" path="res://scripts/racer/racer_audio.gd" id="7_audio"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_body"]
-size = Vector3(1.26, 0.72, 2.55)
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.48
+height = 2.4
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleMat_Sparks"]
 direction = Vector3(0, 0.45, 1)
@@ -30,17 +31,33 @@ material = SubResource("Mat_SparkMesh")
 size = Vector3(0.06, 0.06, 0.16)
 
 [node name="PlayerSled" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
 script = ExtResource("1_ctrl")
 config = ExtResource("2_cfg")
 default_surface = ExtResource("3_surf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
-shape = SubResource("BoxShape3D_body")
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.48, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="BoostPadRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+target_position = Vector3(0, -1.4, 0)
+collision_mask = 4
+hit_from_inside = true
+
+[node name="SurfaceOverlayRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+target_position = Vector3(0, -1.4, 0)
+collision_mask = 2
+hit_from_inside = true
 
 [node name="SurfaceRay" type="RayCast3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
-target_position = Vector3(0, -0.95, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+target_position = Vector3(0, -1.4, 0)
+collision_mask = 1
+hit_from_inside = true
 
 [node name="LocalInputProvider" type="Node" parent="."]
 script = ExtResource("4_in")

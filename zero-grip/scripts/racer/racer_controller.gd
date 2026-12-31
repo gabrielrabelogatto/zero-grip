@@ -14,6 +14,8 @@ signal reset_requested()
 @export var default_surface: SurfaceProfile
 @export var input_provider_path: NodePath = NodePath("LocalInputProvider")
 @export var visual_pivot_path: NodePath = NodePath("SledVisuals")
+@export var boost_pad_ray_path: NodePath = NodePath("BoostPadRay")
+@export var overlay_ray_path: NodePath = NodePath("SurfaceOverlayRay")
 @export var surface_ray_path: NodePath = NodePath("SurfaceRay")
 @export var sparks_left_path: NodePath = NodePath("SledVisuals/CarveSparksLeft")
 @export var sparks_right_path: NodePath = NodePath("SledVisuals/CarveSparksRight")
@@ -56,6 +58,8 @@ var _visual_slip_yaw: float = 0.0
 
 @onready var _input_provider: Node = get_node_or_null(input_provider_path)
 @onready var _visual_pivot: Node3D = get_node_or_null(visual_pivot_path)
+@onready var _boost_pad_ray: RayCast3D = get_node_or_null(boost_pad_ray_path)
+@onready var _overlay_ray: RayCast3D = get_node_or_null(overlay_ray_path)
 @onready var _surface_ray: RayCast3D = get_node_or_null(surface_ray_path)
 @onready var _sparks_left: GPUParticles3D = get_node_or_null(sparks_left_path)
 @onready var _sparks_right: GPUParticles3D = get_node_or_null(sparks_right_path)
@@ -70,8 +74,11 @@ func _ready() -> void:
 	current_surface = default_surface
 	boost_meter = config.starting_boost_meter
 	spawn_transform = global_transform
-	floor_max_angle = deg_to_rad(42.0)
+	collision_layer = 1
+	collision_mask = 1
+	floor_max_angle = deg_to_rad(45.0)
 	floor_snap_length = 0.35
+	wall_min_slide_angle = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -280,17 +287,17 @@ func _update_timers(delta: float) -> void:
 
 
 func _detect_surface() -> void:
-	if _surface_ray == null:
-		current_surface = default_surface
-		return
-	_surface_ray.force_raycast_update()
-	if _surface_ray.is_colliding():
-		var collider: Object = _surface_ray.get_collider()
-		if collider != null and collider.has_meta("surface_profile"):
-			var prof: Variant = collider.get_meta("surface_profile")
-			if prof is SurfaceProfile:
-				current_surface = prof
-				return
+	for ray in [_boost_pad_ray, _overlay_ray, _surface_ray]:
+		if ray == null:
+			continue
+		ray.force_raycast_update()
+		if ray.is_colliding():
+			var collider: Object = ray.get_collider()
+			if collider != null and collider.has_meta("surface_profile"):
+				var prof: Variant = collider.get_meta("surface_profile")
+				if prof is SurfaceProfile:
+					current_surface = prof
+					return
 	current_surface = default_surface
 
 

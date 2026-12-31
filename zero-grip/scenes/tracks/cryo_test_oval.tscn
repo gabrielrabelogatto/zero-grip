@@ -96,7 +96,7 @@ material = SubResource("Mat_BlackIce")
 size = Vector3(12, 0.06, 86)
 
 [sub_resource type="BoxShape3D" id="Shape_CryoPad"]
-size = Vector3(3.8, 0.12, 5.4)
+size = Vector3(4.6, 0.5, 6.2)
 
 [sub_resource type="BoxShape3D" id="Shape_SnowStrip"]
 size = Vector3(14, 0.06, 150)
@@ -164,6 +164,8 @@ mesh = SubResource("Mesh_CenterIsland")
 
 [node name="CarvedIceNorth" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -92)
+collision_layer = 2
+collision_mask = 0
 metadata/surface_profile = ExtResource("4_carved")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedIceNorth"]
@@ -174,6 +176,8 @@ mesh = SubResource("Mesh_CarvedZone")
 
 [node name="CarvedIceSouth" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 92)
+collision_layer = 2
+collision_mask = 0
 metadata/surface_profile = ExtResource("4_carved")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CarvedIceSouth"]
@@ -184,6 +188,8 @@ mesh = SubResource("Mesh_CarvedZone")
 
 [node name="BlackIceShortcutEast" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52, 0.01, 0)
+collision_layer = 2
+collision_mask = 0
 metadata/surface_profile = ExtResource("5_black")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/BlackIceShortcutEast"]
@@ -194,6 +200,8 @@ mesh = SubResource("Mesh_BlackIce")
 
 [node name="PackedSnowEdgeEast" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 118, 0.01, 0)
+collision_layer = 2
+collision_mask = 0
 metadata/surface_profile = ExtResource("6_snow")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/PackedSnowEdgeEast"]
@@ -204,6 +212,8 @@ mesh = SubResource("Mesh_SnowStrip")
 
 [node name="PackedSnowEdgeWest" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -118, 0.01, 0)
+collision_layer = 2
+collision_mask = 0
 metadata/surface_profile = ExtResource("6_snow")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/PackedSnowEdgeWest"]
@@ -214,6 +224,8 @@ mesh = SubResource("Mesh_SnowStrip")
 
 [node name="CryoPad_StartStraight" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 0.02, -32)
+collision_layer = 4
+collision_mask = 0
 metadata/surface_profile = ExtResource("7_pad")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_StartStraight"]
@@ -223,6 +235,8 @@ shape = SubResource("Shape_CryoPad")
 
 [node name="CryoPad_BackStraight" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78, 0.02, 24)
+collision_layer = 4
+collision_mask = 0
 metadata/surface_profile = ExtResource("7_pad")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_BackStraight"]
@@ -232,6 +246,8 @@ shape = SubResource("Shape_CryoPad")
 
 [node name="CryoPad_NorthApex" type="StaticBody3D" parent="TrackGeometry"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0.02, -88)
+collision_layer = 4
+collision_mask = 0
 metadata/surface_profile = ExtResource("7_pad")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrackGeometry/CryoPad_NorthApex"]
