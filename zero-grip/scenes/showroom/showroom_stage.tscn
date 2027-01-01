@@ -1,0 +1,78 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/props/showcase_podium.glb" id="1_podium"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/aurora_beacon.glb" id="2_beacon"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="3_crystal"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Showroom"]
+sky_top_color = Color(0.15, 0.07, 0.42, 1)
+sky_horizon_color = Color(0.15, 0.54, 0.9, 1)
+ground_bottom_color = Color(0.07, 0.04, 0.2, 1)
+ground_horizon_color = Color(0.95, 0.78, 0.32, 1)
+sun_angle_max = 26.0
+
+[sub_resource type="Sky" id="Sky_Showroom"]
+sky_material = SubResource("SkyMat_Showroom")
+
+[sub_resource type="Environment" id="Env_Showroom"]
+background_mode = 2
+sky = SubResource("Sky_Showroom")
+ambient_light_source = 3
+ambient_light_color = Color(0.78, 0.86, 1, 1)
+ambient_light_energy = 0.85
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.48
+glow_bloom = 0.1
+fog_enabled = true
+fog_light_color = Color(0.22, 0.42, 0.84, 1)
+fog_density = 0.012
+
+[sub_resource type="PlaneMesh" id="Mesh_Floor"]
+size = Vector2(120, 120)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.12, 0.22, 0.48, 1)
+metallic = 0.25
+roughness = 0.14
+
+[node name="ShowroomStage" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Showroom")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.84, -0.38, 0.39, 0, 0.72, 0.7, -0.54, -0.59, 0.6, 8, 14, 10)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 1.45
+shadow_enabled = true
+
+[node name="KeyLightCyan" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 3.0, 2.5)
+light_color = Color(0.18, 0.86, 1, 1)
+light_energy = 4.2
+omni_range = 16.0
+
+[node name="RimLightGold" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.8, -2.5)
+light_color = Color(1, 0.85, 0.24, 1)
+light_energy = 3.8
+omni_range = 15.0
+
+[node name="IceGround" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_Floor")
+
+[node name="ShowcasePodium" parent="." instance=ExtResource("1_podium")]
+
+[node name="BeaconLeft" parent="." instance=ExtResource("2_beacon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -11.0)
+
+[node name="BeaconRight" parent="." instance=ExtResource("2_beacon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -11.0)
+
+[node name="CrystalLeft" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -6.5, 0, -6.5)
+
+[node name="CrystalRight" parent="." instance=ExtResource("3_crystal")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 6.5, 0, -7.0)

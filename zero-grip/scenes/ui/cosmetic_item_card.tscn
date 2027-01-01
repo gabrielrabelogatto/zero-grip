@@ -1,0 +1,112 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/cosmetic_item_card.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_lock.svg" id="2_lock"]
+
+[node name="CosmeticItemCard" type="Button"]
+custom_minimum_size = Vector2(0, 136)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+script = ExtResource("1_script")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = -8.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="PreviewFrame" type="PanelContainer" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PreviewOverlay" type="Control" parent="VBox/PreviewFrame"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ThumbRect" type="TextureRect" parent="VBox/PreviewFrame/PreviewOverlay"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = -6.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CategoryLabel" type="Label" parent="VBox/PreviewFrame/PreviewOverlay"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = 6.0
+offset_top = 4.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.68, 0.84, 1, 0.85)
+theme_override_font_sizes/font_size = 9
+text = "HAT"
+
+[node name="BadgePanel" type="PanelContainer" parent="VBox/PreviewFrame/PreviewOverlay"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 22.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="BadgeRow" type="HBoxContainer" parent="VBox/PreviewFrame/PreviewOverlay/BadgePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="LockIcon" type="TextureRect" parent="VBox/PreviewFrame/PreviewOverlay/BadgePanel/BadgeRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(11, 11)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_lock")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BadgeLabel" type="Label" parent="VBox/PreviewFrame/PreviewOverlay/BadgePanel/BadgeRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 9
+text = "EQUIPPED"
+horizontal_alignment = 1
+
+[node name="NameLabel" type="Label" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "ITEM NAME"
+horizontal_alignment = 1
+text_overrun_behavior = 3

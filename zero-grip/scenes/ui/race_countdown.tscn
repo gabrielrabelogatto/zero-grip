@@ -1,0 +1,56 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/race_countdown.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BarBg"]
+bg_color = Color(0.08, 0.11, 0.16, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_LaunchFill"]
+bg_color = Color(0.95, 0.98, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="RaceCountdown" type="VBoxContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -120.0
+offset_right = 170.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_script")
+
+[node name="CountdownLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 68
+text = "3"
+horizontal_alignment = 1
+
+[node name="LaunchHint" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "HOLD [W] IN GREEN ZONE (68%-88%) FOR PERFECT START!"
+horizontal_alignment = 1
+
+[node name="LaunchRPMBar" type="ProgressBar" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBox_BarBg")
+theme_override_styles/fill = SubResource("StyleBox_LaunchFill")
+show_percentage = false

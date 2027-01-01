@@ -1,10 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/racer/racer_controller.gd" id="1_ctrl"]
 [ext_resource type="Resource" path="res://resources/sled_configs/aero_sled_default.tres" id="2_cfg"]
 [ext_resource type="Resource" path="res://resources/surfaces/mirror_ice.tres" id="3_surf"]
 [ext_resource type="Script" path="res://scripts/racer/ai_input_provider.gd" id="4_ai"]
 [ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_rival.glb" id="5_rival_glb"]
+[ext_resource type="PackedScene" path="res://scenes/vfx/boost_vfx.tscn" id="6_boost_vfx"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.48
@@ -88,6 +89,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 1.55)
 light_color = Color(1, 0.5, 0.14, 1)
 light_energy = 1.8
 omni_range = 6.0
+
+[node name="BoostVfx" parent="SledVisuals" instance=ExtResource("6_boost_vfx")]
 
 [node name="NameTag" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)

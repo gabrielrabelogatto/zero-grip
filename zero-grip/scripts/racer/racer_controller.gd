@@ -99,11 +99,15 @@ func _ready() -> void:
 				_boost_vfx.enable_player_screen_fx()
 	else:
 		if _visual_pivot != null:
-			_boost_vfx = BoostVfx.new()
-			_boost_vfx.name = "BoostVfx"
-			_visual_pivot.add_child(_boost_vfx)
+			_boost_vfx = _visual_pivot.find_child("BoostVfx", true, false) as BoostVfx
+			if _boost_vfx == null:
+				var vfx_scene: PackedScene = load("res://scenes/vfx/boost_vfx.tscn") as PackedScene
+				if vfx_scene != null:
+					_boost_vfx = vfx_scene.instantiate() as BoostVfx
+					_visual_pivot.add_child(_boost_vfx)
 			_equipped_boost_color = Color(1.0, 0.48, 0.16)
-			_boost_vfx.set_boost_color(_equipped_boost_color)
+			if _boost_vfx != null:
+				_boost_vfx.set_boost_color(_equipped_boost_color)
 
 
 func _physics_process(delta: float) -> void:

@@ -1,53 +1,16 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_script"]
 [ext_resource type="Theme" path="res://resources/zero_grip_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_v1.glb" id="3_sled"]
-[ext_resource type="PackedScene" path="res://assets/models/props/showcase_podium.glb" id="4_podium"]
+[ext_resource type="PackedScene" path="res://scenes/showroom/showroom_stage.tscn" id="4_showroom"]
 [ext_resource type="PackedScene" path="res://assets/models/tracks/start_gate.glb" id="5_gate"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/aurora_beacon.glb" id="6_beacon"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="7_crystal"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/snow_pine.glb" id="8_pine"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_play.svg" id="9_ic_play"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_garage.svg" id="10_ic_garage"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_shop.svg" id="11_ic_lock"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_settings.svg" id="12_ic_settings"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_volume.png" id="13_ico_vol"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_display.png" id="14_ico_disp"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_camera.png" id="15_ico_cam"]
-[ext_resource type="Texture2D" path="res://assets/ui/icon_fps.png" id="16_ico_fps"]
-
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Lobby"]
-sky_top_color = Color(0.16, 0.08, 0.44, 1)
-sky_horizon_color = Color(0.16, 0.56, 0.92, 1)
-ground_bottom_color = Color(0.08, 0.05, 0.22, 1)
-ground_horizon_color = Color(0.95, 0.78, 0.34, 1)
-sun_angle_max = 26.0
-
-[sub_resource type="Sky" id="Sky_Lobby"]
-sky_material = SubResource("SkyMat_Lobby")
-
-[sub_resource type="Environment" id="Env_Lobby"]
-background_mode = 2
-sky = SubResource("Sky_Lobby")
-ambient_light_source = 3
-ambient_light_color = Color(0.76, 0.84, 1, 1)
-ambient_light_energy = 0.8
-tonemap_mode = 3
-glow_enabled = true
-glow_intensity = 0.45
-glow_bloom = 0.1
-fog_enabled = true
-fog_light_color = Color(0.24, 0.44, 0.86, 1)
-fog_density = 0.012
-
-[sub_resource type="PlaneMesh" id="Mesh_IceGround"]
-size = Vector2(120, 120)
-
-[sub_resource type="StandardMaterial3D" id="Mat_IceGround"]
-albedo_color = Color(0.14, 0.24, 0.52, 1)
-metallic = 0.25
-roughness = 0.14
+[ext_resource type="PackedScene" path="res://assets/models/environment/snow_pine.glb" id="6_pine"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_play.svg" id="7_ic_play"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_garage.svg" id="8_ic_garage"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_shop.svg" id="9_ic_shop"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_settings.svg" id="10_ic_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_overlay.tscn" id="11_settings"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_TopBar"]
 bg_color = Color(0.06, 0.05, 0.16, 0.78)
@@ -144,83 +107,10 @@ shadow_color = Color(1, 0.84, 0.2, 0.38)
 shadow_size = 18
 shadow_offset = Vector2(0, 4)
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_Modal"]
-bg_color = Color(0.07, 0.06, 0.18, 0.96)
-border_width_left = 1
-border_width_top = 3
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.16, 0.86, 1, 0.85)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
-content_margin_left = 24.0
-content_margin_top = 20.0
-content_margin_right = 24.0
-content_margin_bottom = 22.0
-shadow_color = Color(0, 0, 0, 0.65)
-shadow_size = 28
-shadow_offset = Vector2(0, 12)
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_SettingRow"]
-bg_color = Color(1, 1, 1, 0.05)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.09)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_ToggleOff"]
-bg_color = Color(1, 1, 1, 0.08)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(1, 1, 1, 0.18)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_ToggleOn"]
-bg_color = Color(0.14, 0.84, 1, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [node name="MainMenu" type="Node3D"]
 script = ExtResource("1_script")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_Lobby")
-
-[node name="SunLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.84, -0.38, 0.39, 0, 0.72, 0.7, -0.54, -0.59, 0.6, 8, 14, 10)
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 1.4
-shadow_enabled = true
-
-[node name="KeyLightCyan" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 3.0, 2.5)
-light_color = Color(0.16, 0.84, 1, 1)
-light_energy = 4.0
-omni_range = 16.0
-
-[node name="RimLightGold" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 2.8, -2.5)
-light_color = Color(1, 0.84, 0.24, 1)
-light_energy = 3.5
-omni_range = 15.0
+[node name="ShowroomStage" parent="." instance=ExtResource("4_showroom")]
 
 [node name="CameraPivot" type="Node3D" parent="."]
 unique_name_in_owner = true
@@ -232,12 +122,6 @@ transform = Transform3D(0.955, -0.075, 0.287, 0, 0.967, 0.254, -0.296, -0.243, 0
 fov = 46.0
 
 [node name="LobbyStage" type="Node3D" parent="."]
-
-[node name="IceGround" type="MeshInstance3D" parent="LobbyStage"]
-mesh = SubResource("Mesh_IceGround")
-surface_material_override/0 = SubResource("Mat_IceGround")
-
-[node name="ShowcasePodium" parent="LobbyStage" instance=ExtResource("4_podium")]
 
 [node name="SledTurntable" type="Node3D" parent="LobbyStage"]
 unique_name_in_owner = true
@@ -257,22 +141,10 @@ omni_range = 4.2
 [node name="BackdropGate" parent="LobbyStage" instance=ExtResource("5_gate")]
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, -12.5)
 
-[node name="BeaconLeft" parent="LobbyStage" instance=ExtResource("6_beacon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0, 0, -11.5)
-
-[node name="BeaconRight" parent="LobbyStage" instance=ExtResource("6_beacon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 0, -11.5)
-
-[node name="CrystalLeft" parent="LobbyStage" instance=ExtResource("7_crystal")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -6.5, 0, -6.5)
-
-[node name="CrystalRight" parent="LobbyStage" instance=ExtResource("7_crystal")]
-transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 6.8, 0, -7.5)
-
-[node name="PineLeft" parent="LobbyStage" instance=ExtResource("8_pine")]
+[node name="PineLeft" parent="LobbyStage" instance=ExtResource("6_pine")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -12.0, 0, -14.5)
 
-[node name="PineRight" parent="LobbyStage" instance=ExtResource("8_pine")]
+[node name="PineRight" parent="LobbyStage" instance=ExtResource("6_pine")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 12.2, 0, -14.0)
 
 [node name="MenuUI" type="CanvasLayer" parent="."]
@@ -352,7 +224,7 @@ theme_override_styles/normal = SubResource("StyleBox_NavBtn")
 theme_override_styles/hover = SubResource("StyleBox_NavBtnHover")
 theme_override_styles/pressed = SubResource("StyleBox_NavBtn")
 text = "GARAGE"
-icon = ExtResource("10_ic_garage")
+icon = ExtResource("8_ic_garage")
 expand_icon = true
 
 [node name="BtnShop" type="Button" parent="MenuUI/HUDRoot/TopNavBar/NavHBox"]
@@ -367,7 +239,7 @@ theme_override_styles/normal = SubResource("StyleBox_ShopBtn")
 theme_override_styles/hover = SubResource("StyleBox_ShopBtn")
 theme_override_styles/pressed = SubResource("StyleBox_ShopBtn")
 text = "SHOP"
-icon = ExtResource("11_ic_lock")
+icon = ExtResource("9_ic_shop")
 expand_icon = true
 
 [node name="BtnSettings" type="Button" parent="MenuUI/HUDRoot/TopNavBar/NavHBox"]
@@ -382,7 +254,7 @@ theme_override_styles/normal = SubResource("StyleBox_NavBtn")
 theme_override_styles/hover = SubResource("StyleBox_NavBtnHover")
 theme_override_styles/pressed = SubResource("StyleBox_NavBtn")
 text = "SETTINGS"
-icon = ExtResource("12_ic_settings")
+icon = ExtResource("10_ic_settings")
 expand_icon = true
 
 [node name="BottomLeftCard" type="PanelContainer" parent="MenuUI/HUDRoot"]
@@ -466,272 +338,8 @@ theme_override_styles/hover = SubResource("StyleBox_BtnPlayHover")
 theme_override_styles/pressed = SubResource("StyleBox_BtnPlay")
 theme_override_styles/focus = SubResource("StyleBox_BtnPlayHover")
 text = "PLAY"
-icon = ExtResource("9_ic_play")
+icon = ExtResource("7_ic_play")
 expand_icon = true
 
-[node name="SettingsOverlay" type="ColorRect" parent="MenuUI/HUDRoot"]
+[node name="SettingsOverlay" parent="MenuUI/HUDRoot" instance=ExtResource("11_settings")]
 unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.03, 0.02, 0.1, 0.72)
-
-[node name="OverlayCenter" type="CenterContainer" parent="MenuUI/HUDRoot/SettingsOverlay"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="SettingsCard" type="PanelContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_Modal")
-
-[node name="SettingsVBox" type="VBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="HeaderRow" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-
-[node name="SettingsTitle" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/HeaderRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 22
-text = "SETTINGS"
-
-[node name="BtnCloseX" type="Button" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/HeaderRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(36, 34)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.85, 0.88, 1, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBox_NavBtn")
-theme_override_styles/hover = SubResource("StyleBox_NavBtnHover")
-text = "✕"
-
-[node name="RowVolume" type="PanelContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_SettingRow")
-
-[node name="HBox" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVolume"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="IconVol" type="TextureRect" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVolume/HBox"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-texture = ExtResource("13_ico_vol")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LblVol" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVolume/HBox"]
-custom_minimum_size = Vector2(140, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "MASTER VOLUME"
-
-[node name="SliderVolume" type="HSlider" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVolume/HBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-max_value = 100.0
-step = 5.0
-value = 85.0
-
-[node name="LabelVolumeValue" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVolume/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(46, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.24, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "85%"
-horizontal_alignment = 2
-
-[node name="RowFullscreen" type="PanelContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_SettingRow")
-
-[node name="HBox" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFullscreen"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="IconDisp" type="TextureRect" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFullscreen/HBox"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-texture = ExtResource("14_ico_disp")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LblDisp" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFullscreen/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "FULLSCREEN"
-
-[node name="BtnFullscreen" type="Button" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFullscreen/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(84, 32)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-toggle_mode = true
-theme_override_colors/font_color = Color(0.84, 0.88, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.06, 0.04, 0.16, 1)
-theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("StyleBox_ToggleOff")
-theme_override_styles/hover = SubResource("StyleBox_ToggleOff")
-theme_override_styles/pressed = SubResource("StyleBox_ToggleOn")
-text = "OFF"
-
-[node name="RowVSync" type="PanelContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_SettingRow")
-
-[node name="HBox" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVSync"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="IconVSync" type="TextureRect" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVSync/HBox"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-texture = ExtResource("14_ico_disp")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LblVSync" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVSync/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "V-SYNC"
-
-[node name="BtnVSync" type="Button" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowVSync/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(84, 32)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-toggle_mode = true
-button_pressed = true
-theme_override_colors/font_color = Color(0.84, 0.88, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.06, 0.04, 0.16, 1)
-theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("StyleBox_ToggleOff")
-theme_override_styles/hover = SubResource("StyleBox_ToggleOff")
-theme_override_styles/pressed = SubResource("StyleBox_ToggleOn")
-text = "ON"
-
-[node name="RowFov" type="PanelContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_SettingRow")
-
-[node name="HBox" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFov"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="IconCam" type="TextureRect" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFov/HBox"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-texture = ExtResource("15_ico_cam")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LblFov" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFov/HBox"]
-custom_minimum_size = Vector2(140, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "CAMERA FOV"
-
-[node name="SliderFov" type="HSlider" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFov/HBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-min_value = 65.0
-max_value = 95.0
-step = 1.0
-value = 74.0
-
-[node name="LabelFovValue" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowFov/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(46, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.24, 0.9, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "74°"
-horizontal_alignment = 2
-
-[node name="RowShowFps" type="PanelContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_SettingRow")
-
-[node name="HBox" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowShowFps"]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="IconFps" type="TextureRect" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowShowFps/HBox"]
-custom_minimum_size = Vector2(26, 26)
-layout_mode = 2
-texture = ExtResource("16_ico_fps")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="LblFps" type="Label" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowShowFps/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.92, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 14
-text = "SHOW FPS"
-
-[node name="BtnShowFps" type="Button" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/RowShowFps/HBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(84, 32)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-toggle_mode = true
-theme_override_colors/font_color = Color(0.84, 0.88, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.06, 0.04, 0.16, 1)
-theme_override_font_sizes/font_size = 13
-theme_override_styles/normal = SubResource("StyleBox_ToggleOff")
-theme_override_styles/hover = SubResource("StyleBox_ToggleOff")
-theme_override_styles/pressed = SubResource("StyleBox_ToggleOn")
-text = "OFF"
-
-[node name="FooterRow" type="HBoxContainer" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox"]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 2
-
-[node name="BtnResetDefaults" type="Button" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/FooterRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 40)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 14
-theme_override_styles/normal = SubResource("StyleBox_NavBtn")
-theme_override_styles/hover = SubResource("StyleBox_NavBtnHover")
-text = "RESET"
-
-[node name="BtnCloseSettings" type="Button" parent="MenuUI/HUDRoot/SettingsOverlay/OverlayCenter/SettingsCard/SettingsVBox/FooterRow"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 40)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.08, 0.04, 0.2, 1)
-theme_override_font_sizes/font_size = 15
-theme_override_styles/normal = SubResource("StyleBox_BtnPlay")
-theme_override_styles/hover = SubResource("StyleBox_BtnPlayHover")
-text = "DONE"

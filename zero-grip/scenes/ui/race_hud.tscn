@@ -1,6 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/race_hud.gd" id="1_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_countdown.tscn" id="2_countdown"]
+[ext_resource type="PackedScene" path="res://scenes/ui/race_finish_panel.tscn" id="3_finish"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_Panel"]
 bg_color = Color(0.05, 0.08, 0.14, 0.78)
@@ -34,13 +36,6 @@ corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_HeatFill"]
 bg_color = Color(1, 0.42, 0.14, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_LaunchFill"]
-bg_color = Color(0.95, 0.98, 1, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -170,105 +165,11 @@ theme_override_font_sizes/font_size = 26
 text = "-0.240s"
 horizontal_alignment = 1
 
-[node name="CountdownBox" type="VBoxContainer" parent="."]
+[node name="RaceCountdown" parent="." instance=ExtResource("2_countdown")]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -170.0
-offset_top = -120.0
-offset_right = 170.0
-offset_bottom = 60.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_constants/separation = 8
 
-[node name="CountdownLabel" type="Label" parent="CountdownBox"]
+[node name="RaceFinishPanel" parent="." instance=ExtResource("3_finish")]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.25, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 68
-text = "3"
-horizontal_alignment = 1
-
-[node name="LaunchHint" type="Label" parent="CountdownBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 14
-text = "HOLD [W] IN GREEN ZONE (68%-88%) FOR PERFECT START!"
-horizontal_alignment = 1
-
-[node name="LaunchRPMBar" type="ProgressBar" parent="CountdownBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 18)
-layout_mode = 2
-theme_override_styles/background = SubResource("StyleBox_BarBg")
-theme_override_styles/fill = SubResource("StyleBox_LaunchFill")
-show_percentage = false
-
-[node name="FinishPanel" type="PanelContainer" parent="."]
-unique_name_in_owner = true
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -240.0
-offset_top = -110.0
-offset_right = 240.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBox_Panel")
-
-[node name="VBox" type="VBoxContainer" parent="FinishPanel"]
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="FinishTitle" type="Label" parent="FinishPanel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.25, 0.95, 1, 1)
-theme_override_font_sizes/font_size = 28
-text = "RACE FINISHED!"
-horizontal_alignment = 1
-
-[node name="FinishTimeLabel" type="Label" parent="FinishPanel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "TOTAL TIME: 00:00.000"
-horizontal_alignment = 1
-
-[node name="FinishBestLapLabel" type="Label" parent="FinishPanel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 16
-text = "BEST LAP: 00:00.000"
-horizontal_alignment = 1
-
-[node name="FinishMedalLabel" type="Label" parent="FinishPanel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.84, 0.25, 1)
-theme_override_font_sizes/font_size = 18
-text = "MEDAL: GOLD"
-horizontal_alignment = 1
-
-[node name="RestartHint" type="Label" parent="FinishPanel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.88, 0.98, 1)
-theme_override_font_sizes/font_size = 14
-text = "PRESS [R] TO RACE AGAIN  |  [ESC] TRACKS"
-horizontal_alignment = 1
 
 [node name="TelemetryPanel" type="PanelContainer" parent="."]
 layout_mode = 1

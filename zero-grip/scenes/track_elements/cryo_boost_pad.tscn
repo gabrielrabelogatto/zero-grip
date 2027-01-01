@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Resource" path="res://resources/surfaces/cryo_pad.tres" id="1_pad_surf"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/cryo_boost_pad.glb" id="2_pad_glb"]
+
+[sub_resource type="BoxShape3D" id="Shape_CryoPad"]
+size = Vector3(4.6, 0.5, 6.2)
+
+[node name="CryoBoostPad" type="StaticBody3D"]
+collision_layer = 4
+collision_mask = 0
+metadata/surface_profile = ExtResource("1_pad_surf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_CryoPad")
+
+[node name="PadModel" parent="." instance=ExtResource("2_pad_glb")]

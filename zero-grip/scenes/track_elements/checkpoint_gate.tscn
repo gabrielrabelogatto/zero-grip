@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/race/checkpoint_zone.gd" id="1_cp_script"]
+[ext_resource type="PackedScene" path="res://assets/models/tracks/checkpoint_arch.glb" id="2_cp_glb"]
+
+[sub_resource type="BoxShape3D" id="Shape_CheckpointWide"]
+size = Vector3(72, 10, 6)
+
+[node name="CheckpointGate" type="Area3D"]
+script = ExtResource("1_cp_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Shape_CheckpointWide")
+
+[node name="ArchModel" parent="." instance=ExtResource("2_cp_glb")]

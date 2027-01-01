@@ -585,7 +585,8 @@ static func _mount_sculta_antenna(root: Node3D, antenna_id: String) -> void:
 
 
 static func _mount_sculta_boost_plume(root: Node3D, boost_col: Color) -> void:
-	var vfx: BoostVfx = BoostVfx.new()
+	var packed: PackedScene = load("res://scenes/vfx/boost_vfx.tscn") as PackedScene
+	var vfx: BoostVfx = packed.instantiate() as BoostVfx if packed != null else BoostVfx.new()
 	vfx.name = "BoostVfx"
 	root.add_child(vfx)
 	vfx.set_boost_color(boost_col)

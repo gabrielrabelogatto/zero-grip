@@ -3,6 +3,7 @@ class_name ItemShopScreen
 
 const MAIN_MENU_SCENE := "res://scenes/main/main_menu.tscn"
 const GARAGE_SCENE := "res://scenes/main/garage.tscn"
+const ITEM_CARD_SCENE: PackedScene = preload("res://scenes/ui/cosmetic_item_card.tscn")
 
 var _profile: Dictionary = {}
 var _all_items: Array[Dictionary] = []
@@ -173,14 +174,24 @@ func _rebuild_grid(items: Array[Dictionary]) -> void:
 	var sel_uid: String = _item_uid(_selected_item)
 	for item in items:
 		var is_sel: bool = (_item_uid(item) == sel_uid)
-		var card: Button = _create_shop_card(item, is_sel)
+		var card: CosmeticItemCard = ITEM_CARD_SCENE.instantiate() as CosmeticItemCard
+		grid.add_child(card)
+		card.configure_shop(
+			str(item.get("label", "")),
+			str(item.get("cat_label", "")),
+			item.get("swatch", Color(0.24, 0.88, 1.0)) as Color,
+			str(item.get("thumb", "")),
+			int(item.get("price", 350)),
+			_is_owned(item),
+			_is_equipped(item),
+			is_sel
+		)
 		card.pressed.connect(func() -> void:
 			_selected_item = item
 			_rebuild_grid(_get_filtered_items())
 			_apply_live_preview()
 			_update_inspector()
 		)
-		grid.add_child(card)
 
 
 func _is_owned(item: Dictionary) -> bool:
@@ -195,149 +206,7 @@ func _is_equipped(item: Dictionary) -> bool:
 	return str(_profile.get(pkey, "")) == iid
 
 
-func _load_thumb(path: String) -> Texture2D:
-	if path.is_empty():
-		return null
-	if ResourceLoader.exists(path):
-		return load(path) as Texture2D
-	return null
 
-
-func _create_shop_card(item: Dictionary, selected: bool) -> Button:
-	var owned: bool = _is_owned(item)
-	var equipped: bool = _is_equipped(item)
-	var swatch_col: Color = item.get("swatch", Color(0.24, 0.88, 1.0)) as Color
-	var label_txt: String = str(item.get("label", ""))
-	var cat_txt: String = str(item.get("cat_label", ""))
-	var price: int = int(item.get("price", 350))
-	var thumb_path: String = str(item.get("thumb", ""))
-
-	var btn: Button = Button.new()
-	btn.custom_minimum_size = Vector2(0, 152)
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-
-	var normal_sb: StyleBoxFlat = StyleBoxFlat.new()
-	normal_sb.set_corner_radius_all(10)
-	normal_sb.border_width_left = 2
-	normal_sb.border_width_top = 2
-	normal_sb.border_width_right = 2
-	normal_sb.border_width_bottom = 3
-
-	if selected:
-		normal_sb.bg_color = Color(0.14, 0.22, 0.36, 0.88)
-		normal_sb.border_color = Color(1.0, 0.85, 0.18, 1.0)
-	elif owned:
-		normal_sb.bg_color = Color(0.08, 0.16, 0.22, 0.82)
-		normal_sb.border_color = Color(0.18, 0.86, 0.62, 0.65)
-	else:
-		normal_sb.bg_color = Color(0.08, 0.09, 0.20, 0.84)
-		normal_sb.border_color = Color(0.24, 0.78, 1.0, 0.42)
-
-	var hover_sb: StyleBoxFlat = normal_sb.duplicate() as StyleBoxFlat
-	hover_sb.bg_color = normal_sb.bg_color.lightened(0.12)
-	hover_sb.border_color = Color(1.0, 0.88, 0.28, 1.0)
-	btn.add_theme_stylebox_override("normal", normal_sb)
-	btn.add_theme_stylebox_override("hover", hover_sb)
-	btn.add_theme_stylebox_override("pressed", normal_sb)
-
-	var vbox: VBoxContainer = VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vbox.offset_left = 8.0
-	vbox.offset_right = -8.0
-	vbox.offset_top = 7.0
-	vbox.offset_bottom = -7.0
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 4)
-	btn.add_child(vbox)
-
-	var preview_frame: PanelContainer = PanelContainer.new()
-	preview_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	preview_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	preview_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var pf_sb: StyleBoxFlat = StyleBoxFlat.new()
-	pf_sb.bg_color = Color(0.04, 0.05, 0.12, 0.90)
-	pf_sb.set_corner_radius_all(7)
-	pf_sb.border_width_bottom = 2
-	pf_sb.border_color = swatch_col
-	preview_frame.add_theme_stylebox_override("panel", pf_sb)
-	vbox.add_child(preview_frame)
-
-	var overlay: Control = Control.new()
-	overlay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	overlay.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	preview_frame.add_child(overlay)
-
-	var thumb_tex: Texture2D = _load_thumb(thumb_path)
-	if thumb_tex != null:
-		var tr: TextureRect = TextureRect.new()
-		tr.texture = thumb_tex
-		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
-		tr.offset_left = 6.0
-		tr.offset_right = -6.0
-		tr.offset_top = 4.0
-		tr.offset_bottom = -4.0
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		overlay.add_child(tr)
-
-	# Top-left category pill
-	var cat_lbl: Label = Label.new()
-	cat_lbl.text = cat_txt
-	cat_lbl.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	cat_lbl.offset_left = 6.0
-	cat_lbl.offset_top = 4.0
-	cat_lbl.add_theme_font_size_override("font_size", 9)
-	cat_lbl.add_theme_color_override("font_color", Color(0.68, 0.84, 1.0, 0.85))
-	cat_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.add_child(cat_lbl)
-
-	# Top-right price / OWNED / EQUIPPED badge
-	var badge: PanelContainer = PanelContainer.new()
-	badge.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	badge.offset_left = -74.0
-	badge.offset_right = -4.0
-	badge.offset_top = 4.0
-	badge.offset_bottom = 22.0
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var b_sb: StyleBoxFlat = StyleBoxFlat.new()
-	b_sb.set_corner_radius_all(4)
-	b_sb.content_margin_left = 4.0
-	b_sb.content_margin_right = 4.0
-	var b_lbl: Label = Label.new()
-	b_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b_lbl.add_theme_font_size_override("font_size", 9)
-	b_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-
-	if equipped:
-		b_sb.bg_color = Color(0.16, 0.88, 1.0, 0.95)
-		b_lbl.text = "EQUIPPED"
-		b_lbl.add_theme_color_override("font_color", Color(0.05, 0.08, 0.14, 1.0))
-	elif owned:
-		b_sb.bg_color = Color(0.16, 0.84, 0.56, 0.92)
-		b_lbl.text = "OWNED"
-		b_lbl.add_theme_color_override("font_color", Color(0.04, 0.12, 0.08, 1.0))
-	else:
-		b_sb.bg_color = Color(1.0, 0.82, 0.16, 0.95)
-		b_lbl.text = "%d CRYO" % price
-		b_lbl.add_theme_color_override("font_color", Color(0.08, 0.05, 0.16, 1.0))
-
-	badge.add_theme_stylebox_override("panel", b_sb)
-	badge.add_child(b_lbl)
-	overlay.add_child(badge)
-
-	var name_lbl: Label = Label.new()
-	name_lbl.text = label_txt
-	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_lbl.clip_text = true
-	name_lbl.add_theme_font_size_override("font_size", 11)
-	name_lbl.add_theme_color_override("font_color", Color(0.98, 0.99, 1.0, 1.0))
-	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_child(name_lbl)
-
-	return btn
 
 
 func _apply_live_preview() -> void:

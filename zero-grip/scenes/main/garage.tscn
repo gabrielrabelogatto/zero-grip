@@ -1,45 +1,12 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/garage.gd" id="1_script"]
 [ext_resource type="Theme" path="res://resources/zero_grip_theme.tres" id="2_theme"]
 [ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_v1.glb" id="3_sled"]
-[ext_resource type="PackedScene" path="res://assets/models/props/showcase_podium.glb" id="4_podium"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/aurora_beacon.glb" id="5_beacon"]
-[ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="6_crystal"]
+[ext_resource type="PackedScene" path="res://scenes/showroom/showroom_stage.tscn" id="4_showroom"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_back.svg" id="7_ic_back"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_shop.svg" id="8_ic_lock"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_play.svg" id="9_ic_play"]
-
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Garage"]
-sky_top_color = Color(0.14, 0.07, 0.4, 1)
-sky_horizon_color = Color(0.14, 0.54, 0.9, 1)
-ground_bottom_color = Color(0.07, 0.04, 0.2, 1)
-ground_horizon_color = Color(0.94, 0.76, 0.3, 1)
-
-[sub_resource type="Sky" id="Sky_Garage"]
-sky_material = SubResource("SkyMat_Garage")
-
-[sub_resource type="Environment" id="Env_Garage"]
-background_mode = 2
-sky = SubResource("Sky_Garage")
-ambient_light_source = 3
-ambient_light_color = Color(0.78, 0.86, 1, 1)
-ambient_light_energy = 0.85
-tonemap_mode = 3
-glow_enabled = true
-glow_intensity = 0.48
-glow_bloom = 0.1
-fog_enabled = true
-fog_light_color = Color(0.22, 0.42, 0.84, 1)
-fog_density = 0.013
-
-[sub_resource type="PlaneMesh" id="Mesh_Floor"]
-size = Vector2(120, 120)
-
-[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
-albedo_color = Color(0.12, 0.22, 0.48, 1)
-metallic = 0.25
-roughness = 0.14
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_TopBar"]
 bg_color = Color(0.06, 0.05, 0.16, 0.84)
@@ -142,26 +109,7 @@ content_margin_bottom = 8.0
 [node name="Garage" type="Node3D"]
 script = ExtResource("1_script")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_Garage")
-
-[node name="SunLight" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.84, -0.38, 0.39, 0, 0.72, 0.7, -0.54, -0.59, 0.6, 8, 14, 10)
-light_color = Color(1, 0.97, 0.92, 1)
-light_energy = 1.45
-shadow_enabled = true
-
-[node name="KeyLightCyan" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3.0, 2.5)
-light_color = Color(0.18, 0.86, 1, 1)
-light_energy = 4.2
-omni_range = 16.0
-
-[node name="RimLightGold" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.8, -2.5)
-light_color = Color(1, 0.85, 0.24, 1)
-light_energy = 3.8
-omni_range = 15.0
+[node name="ShowroomStage" parent="." instance=ExtResource("4_showroom")]
 
 [node name="CameraRig" type="Node3D" parent="."]
 unique_name_in_owner = true
@@ -173,12 +121,6 @@ transform = Transform3D(1, 0, 0, 0, 0.955, 0.295, 0, -0.295, 0.955, 0, 1.35, 4.9
 fov = 45.0
 
 [node name="Stage" type="Node3D" parent="."]
-
-[node name="Floor" type="MeshInstance3D" parent="Stage"]
-mesh = SubResource("Mesh_Floor")
-surface_material_override/0 = SubResource("Mat_Floor")
-
-[node name="ShowcasePodium" parent="Stage" instance=ExtResource("4_podium")]
 
 [node name="SledTurntable" type="Node3D" parent="Stage"]
 unique_name_in_owner = true
@@ -194,15 +136,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 1.5)
 light_color = Color(0.15, 0.88, 1, 1)
 light_energy = 2.8
 omni_range = 4.5
-
-[node name="BeaconLeft" parent="Stage" instance=ExtResource("5_beacon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.0, 0, -10.5)
-
-[node name="BeaconRight" parent="Stage" instance=ExtResource("5_beacon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, -10.5)
-
-[node name="CrystalBG" parent="Stage" instance=ExtResource("6_crystal")]
-transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 6.2, 0, -6.8)
 
 [node name="GarageUI" type="CanvasLayer" parent="."]
 
