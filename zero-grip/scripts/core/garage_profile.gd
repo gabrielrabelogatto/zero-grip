@@ -460,12 +460,12 @@ static func reset_basic_cosmetics(profile: Dictionary) -> Dictionary:
 
 static func get_difficulty_scale(difficulty: String) -> float:
 	match difficulty:
-		"rookie":
-			return 0.84
-		"ace":
-			return 1.04
+		"rookie", "easy":
+			return 0.80
+		"ace", "hard":
+			return 1.05
 		_:
-			return 0.95
+			return 0.94
 
 
 static func apply_cosmetics(

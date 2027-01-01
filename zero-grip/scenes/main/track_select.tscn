@@ -1,6 +1,12 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/track_select.gd" id="1_ts"]
+[ext_resource type="PackedScene" path="res://scenes/ui/map_roulette_overlay.tscn" id="2_roulette"]
+[ext_resource type="Texture2D" path="res://assets/ui/maps/glacier_circuit.png" id="3_map_glacier"]
+[ext_resource type="Texture2D" path="res://assets/ui/maps/frostbite_canyon.png" id="4_map_canyon"]
+[ext_resource type="Texture2D" path="res://assets/ui/maps/aurora_peak.png" id="5_map_aurora"]
+[ext_resource type="Texture2D" path="res://assets/ui/maps/subzero_citadel.png" id="6_map_citadel"]
+[ext_resource type="Texture2D" path="res://assets/ui/maps/cryo_test_oval.png" id="7_map_oval"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_Card"]
 bg_color = Color(0.06, 0.1, 0.17, 0.92)
@@ -13,9 +19,103 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 18.0
+content_margin_left = 16.0
 content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BotsPanel"]
+bg_color = Color(0.06, 0.08, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.18, 0.85)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 18.0
+content_margin_top = 12.0
 content_margin_right = 18.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_EasyBtn"]
+bg_color = Color(0.08, 0.44, 0.28, 1)
+border_width_bottom = 3
+border_color = Color(0.22, 0.95, 0.56, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_EasyHover"]
+bg_color = Color(0.12, 0.6, 0.38, 1)
+border_width_bottom = 3
+border_color = Color(0.4, 1, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_MedBtn"]
+bg_color = Color(0.08, 0.42, 0.64, 1)
+border_width_bottom = 3
+border_color = Color(0.2, 0.88, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_MedHover"]
+bg_color = Color(0.14, 0.58, 0.84, 1)
+border_width_bottom = 3
+border_color = Color(0.45, 0.96, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_HardBtn"]
+bg_color = Color(0.56, 0.14, 0.18, 1)
+border_width_bottom = 3
+border_color = Color(1, 0.34, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_HardHover"]
+bg_color = Color(0.76, 0.2, 0.22, 1)
+border_width_bottom = 3
+border_color = Color(1, 0.56, 0.34, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
 content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_BtnNormal"]
@@ -97,9 +197,9 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
-offset_top = 16.0
+offset_top = 14.0
 offset_right = -24.0
-offset_bottom = -16.0
+offset_bottom = -14.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -109,23 +209,78 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="MainVBox" type="VBoxContainer" parent="Scroll/CenterContainer"]
-custom_minimum_size = Vector2(840, 0)
+custom_minimum_size = Vector2(920, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="TitleLabel" type="Label" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.22, 0.92, 1, 1)
-theme_override_font_sizes/font_size = 44
+theme_override_font_sizes/font_size = 40
 text = "ZERO GRIP"
 horizontal_alignment = 1
 
 [node name="SubtitleLabel" type="Label" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.74, 0.86, 0.96, 1)
-theme_override_font_sizes/font_size = 14
-text = "BETA EDITION  //  4-TRACK CHAMPIONSHIP CUP  |  VERSUS AI  |  TIME TRIAL"
+theme_override_font_sizes/font_size = 13
+text = "QUICK MATCH VS BOTS (MAP ROULETTE)  |  4-TRACK CUP  |  CUSTOM TRACKS"
 horizontal_alignment = 1
+
+[node name="PlayBotsPanel" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_BotsPanel")
+
+[node name="BotsVBox" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/PlayBotsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BotsTitle" type="Label" parent="Scroll/CenterContainer/MainVBox/PlayBotsPanel/BotsVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.22, 1)
+theme_override_font_sizes/font_size = 15
+text = "PLAY VS BOTS  •  SPIN RANDOM MAP ROULETTE"
+horizontal_alignment = 1
+
+[node name="BotsRow" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/PlayBotsPanel/BotsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnBotsEasy" type="Button" parent="Scroll/CenterContainer/MainVBox/PlayBotsPanel/BotsVBox/BotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 1, 0.98, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_EasyBtn")
+theme_override_styles/hover = SubResource("StyleBox_EasyHover")
+text = "EASY BOTS\nRELAXED AI • RANDOM MAP"
+
+[node name="BtnBotsMedium" type="Button" parent="Scroll/CenterContainer/MainVBox/PlayBotsPanel/BotsVBox/BotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_MedBtn")
+theme_override_styles/hover = SubResource("StyleBox_MedHover")
+text = "MEDIUM BOTS\nBALANCED AI • RANDOM MAP"
+
+[node name="BtnBotsHard" type="Button" parent="Scroll/CenterContainer/MainVBox/PlayBotsPanel/BotsVBox/BotsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_HardBtn")
+theme_override_styles/hover = SubResource("StyleBox_HardHover")
+text = "HARD BOTS\nPRO AI • RANDOM MAP"
 
 [node name="GaragePanel" type="PanelContainer" parent="Scroll/CenterContainer/MainVBox"]
 layout_mode = 2
@@ -139,7 +294,7 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.92, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "RACE SETUP & GARAGE (CLICK TO CYCLE)"
+text = "CUSTOM RACE SETUP & QUICK GARAGE (CLICK TO CYCLE)"
 horizontal_alignment = 1
 
 [node name="GarageRow" type="HBoxContainer" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox"]
@@ -163,7 +318,7 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBox_BtnNormal")
 theme_override_styles/hover = SubResource("StyleBox_BtnHover")
-text = "AI: PRO"
+text = "AI: MEDIUM"
 
 [node name="BtnChassis" type="Button" parent="Scroll/CenterContainer/MainVBox/GaragePanel/GarageVBox/GarageRow"]
 unique_name_in_owner = true
@@ -186,7 +341,7 @@ text = "PAINT: ARCTIC CYAN"
 [node name="BtnStartCup" type="Button" parent="Scroll/CenterContainer/MainVBox"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 17
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBox_CupNormal")
 theme_override_styles/hover = SubResource("StyleBox_CupHover")
 text = "START 4-TRACK BETA CUP  (GLACIER -> CANYON -> AURORA -> CITADEL)"
@@ -199,10 +354,18 @@ theme_override_styles/panel = SubResource("StyleBox_Card")
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="MapThumb" type="TextureRect" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox"]
+custom_minimum_size = Vector2(144, 81)
+layout_mode = 2
+texture = ExtResource("3_map_glacier")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardGlacier/HBox/Info"]
 layout_mode = 2
@@ -240,10 +403,18 @@ theme_override_styles/panel = SubResource("StyleBox_Card")
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="MapThumb" type="TextureRect" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox"]
+custom_minimum_size = Vector2(144, 81)
+layout_mode = 2
+texture = ExtResource("4_map_canyon")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCanyon/HBox/Info"]
 layout_mode = 2
@@ -281,10 +452,18 @@ theme_override_styles/panel = SubResource("StyleBox_Card")
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="MapThumb" type="TextureRect" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox"]
+custom_minimum_size = Vector2(144, 81)
+layout_mode = 2
+texture = ExtResource("5_map_aurora")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardAurora/HBox/Info"]
 layout_mode = 2
@@ -322,10 +501,18 @@ theme_override_styles/panel = SubResource("StyleBox_Card")
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="MapThumb" type="TextureRect" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox"]
+custom_minimum_size = Vector2(144, 81)
+layout_mode = 2
+texture = ExtResource("6_map_citadel")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardCitadel/HBox/Info"]
 layout_mode = 2
@@ -363,10 +550,18 @@ theme_override_styles/panel = SubResource("StyleBox_Card")
 layout_mode = 2
 theme_override_constants/separation = 16
 
+[node name="MapThumb" type="TextureRect" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox"]
+custom_minimum_size = Vector2(144, 81)
+layout_mode = 2
+texture = ExtResource("7_map_oval")
+expand_mode = 1
+stretch_mode = 6
+
 [node name="Info" type="VBoxContainer" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 2
+alignment = 1
 
 [node name="Name" type="Label" parent="Scroll/CenterContainer/MainVBox/CardOval/HBox/Info"]
 layout_mode = 2
@@ -406,3 +601,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("StyleBox_QuitNormal")
 text = "BACK TO MAIN MENU"
+
+[node name="MapRouletteOverlay" parent="." instance=ExtResource("2_roulette")]
+unique_name_in_owner = true

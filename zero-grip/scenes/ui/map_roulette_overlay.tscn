@@ -1,0 +1,218 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/map_roulette_overlay.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Modal"]
+bg_color = Color(0.05, 0.06, 0.16, 0.96)
+border_width_left = 2
+border_width_top = 3
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.86, 1, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 26.0
+content_margin_top = 20.0
+content_margin_right = 26.0
+content_margin_bottom = 20.0
+shadow_color = Color(0, 0, 0, 0.72)
+shadow_size = 32
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ReelBg"]
+bg_color = Color(0.02, 0.03, 0.08, 0.95)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.2, 0.4)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnGold"]
+bg_color = Color(1, 0.83, 0.16, 1)
+border_width_bottom = 3
+border_color = Color(0.76, 0.54, 0.04, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_right = 18.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnGoldHover"]
+bg_color = Color(1, 0.9, 0.36, 1)
+border_width_bottom = 3
+border_color = Color(0.86, 0.64, 0.08, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_right = 18.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnMuted"]
+bg_color = Color(1, 1, 1, 0.07)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.18)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 18.0
+content_margin_right = 18.0
+
+[node name="MapRouletteOverlay" type="ColorRect"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.09, 0.86)
+script = ExtResource("1_script")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RouletteCard" type="PanelContainer" parent="Center"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(880, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Modal")
+
+[node name="VBox" type="VBoxContainer" parent="Center/RouletteCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/RouletteCard/VBox"]
+layout_mode = 2
+
+[node name="TitleLbl" type="Label" parent="Center/RouletteCard/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "MAP ROULETTE"
+
+[node name="DiffBadgeLabel" type="Label" parent="Center/RouletteCard/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "VS MEDIUM BOTS"
+horizontal_alignment = 2
+
+[node name="ReelFrame" type="PanelContainer" parent="Center/RouletteCard/VBox"]
+custom_minimum_size = Vector2(828, 214)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_ReelBg")
+
+[node name="ReelViewport" type="Control" parent="Center/RouletteCard/VBox/ReelFrame"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+
+[node name="ReelHBox" type="HBoxContainer" parent="Center/RouletteCard/VBox/ReelFrame/ReelViewport"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_top = 12.0
+offset_bottom = 198.0
+theme_override_constants/separation = 14
+
+[node name="CenterNeedle" type="ColorRect" parent="Center/RouletteCard/VBox/ReelFrame/ReelViewport"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.85, 0.18, 0.95)
+
+[node name="TopMarker" type="Label" parent="Center/RouletteCard/VBox/ReelFrame/ReelViewport"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_top = -4.0
+offset_right = 16.0
+offset_bottom = 18.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.18, 1)
+theme_override_font_sizes/font_size = 16
+text = "▼"
+horizontal_alignment = 1
+
+[node name="BottomMarker" type="Label" parent="Center/RouletteCard/VBox/ReelFrame/ReelViewport"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 16.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.18, 1)
+theme_override_font_sizes/font_size = 16
+text = "▲"
+horizontal_alignment = 1
+
+[node name="RouletteStatusLabel" type="Label" parent="Center/RouletteCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "ROLLING RANDOM ARENA..."
+horizontal_alignment = 1
+
+[node name="FooterRow" type="HBoxContainer" parent="Center/RouletteCard/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="BtnCancelRoulette" type="Button" parent="Center/RouletteCard/VBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.88, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_BtnMuted")
+theme_override_styles/hover = SubResource("StyleBox_BtnMuted")
+text = "CANCEL"
+
+[node name="BtnSkipRoulette" type="Button" parent="Center/RouletteCard/VBox/FooterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.08, 0.04, 0.2, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_BtnGold")
+theme_override_styles/hover = SubResource("StyleBox_BtnGoldHover")
+text = "SKIP & LAUNCH"

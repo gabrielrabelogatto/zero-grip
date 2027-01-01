@@ -1,12 +1,15 @@
 class_name TrackSelectMenu
 extends Control
 
-## Main Beta Track Selector + Championship Cup + Quick Garage for Zero Grip.
+## Play Menu: VS BOTS (Easy / Medium / Hard) with Animated Map Roulette, Beta Cup & Track Picker.
 
 const TRACKS: Array[Dictionary] = [
 	{
 		"id": "glacier_circuit",
 		"name": "GLACIER CIRCUIT",
+		"tier": "BEGINNER",
+		"accent": Color(0.28, 0.88, 1.0),
+		"image": "res://assets/ui/maps/glacier_circuit.png",
 		"scene": "res://scenes/tracks/glacier_circuit.tscn",
 		"data": "res://resources/tracks/glacier_circuit.tres",
 		"button": "%BtnGlacier",
@@ -15,6 +18,9 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"id": "frostbite_canyon",
 		"name": "FROSTBITE CANYON",
+		"tier": "INTERMEDIATE",
+		"accent": Color(1.0, 0.60, 0.28),
+		"image": "res://assets/ui/maps/frostbite_canyon.png",
 		"scene": "res://scenes/tracks/frostbite_canyon.tscn",
 		"data": "res://resources/tracks/frostbite_canyon.tres",
 		"button": "%BtnCanyon",
@@ -23,6 +29,9 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"id": "aurora_peak",
 		"name": "AURORA PEAK",
+		"tier": "ADVANCED",
+		"accent": Color(0.28, 1.0, 0.70),
+		"image": "res://assets/ui/maps/aurora_peak.png",
 		"scene": "res://scenes/tracks/aurora_peak.tscn",
 		"data": "res://resources/tracks/aurora_peak.tres",
 		"button": "%BtnAurora",
@@ -31,6 +40,9 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"id": "subzero_citadel",
 		"name": "SUBZERO CITADEL",
+		"tier": "EXPERT",
+		"accent": Color(0.82, 0.36, 1.0),
+		"image": "res://assets/ui/maps/subzero_citadel.png",
 		"scene": "res://scenes/tracks/subzero_citadel.tscn",
 		"data": "res://resources/tracks/subzero_citadel.tres",
 		"button": "%BtnCitadel",
@@ -39,6 +51,9 @@ const TRACKS: Array[Dictionary] = [
 	{
 		"id": "cryo_test_oval",
 		"name": "CRYO TEST OVAL",
+		"tier": "TRAINING",
+		"accent": Color(0.24, 0.90, 1.0),
+		"image": "res://assets/ui/maps/cryo_test_oval.png",
 		"scene": "res://scenes/tracks/cryo_test_oval.tscn",
 		"data": "res://resources/tracks/cryo_test_oval.tres",
 		"button": "%BtnOval",
@@ -47,6 +62,11 @@ const TRACKS: Array[Dictionary] = [
 ]
 
 var _profile: Dictionary = {}
+
+@onready var _btn_bots_easy: Button = %BtnBotsEasy
+@onready var _btn_bots_medium: Button = %BtnBotsMedium
+@onready var _btn_bots_hard: Button = %BtnBotsHard
+@onready var _roulette: MapRouletteOverlay = %MapRouletteOverlay
 
 @onready var _btn_mode: Button = %BtnMode
 @onready var _btn_diff: Button = %BtnDifficulty
@@ -59,6 +79,15 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	CupState.cancel_cup()
 	_profile = GarageProfile.load_profile()
+
+	if _btn_bots_easy != null:
+		_btn_bots_easy.pressed.connect(func() -> void: _start_bot_roulette("rookie"))
+	if _btn_bots_medium != null:
+		_btn_bots_medium.pressed.connect(func() -> void: _start_bot_roulette("pro"))
+	if _btn_bots_hard != null:
+		_btn_bots_hard.pressed.connect(func() -> void: _start_bot_roulette("ace"))
+	if _roulette != null:
+		_roulette.roulette_finished.connect(_on_roulette_finished)
 
 	if _btn_mode != null:
 		_btn_mode.pressed.connect(_on_toggle_mode)
@@ -92,7 +121,25 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		if _roulette != null and _roulette.visible:
+			_roulette.visible = false
+			get_viewport().set_input_as_handled()
+			return
 		get_tree().change_scene_to_file("res://scenes/main/main_menu.tscn")
+
+
+func _start_bot_roulette(difficulty_id: String) -> void:
+	CupState.cancel_cup()
+	_profile["race_mode"] = "versus_ai"
+	_profile["ai_difficulty"] = difficulty_id
+	GarageProfile.save_profile(_profile)
+	_refresh_garage_buttons()
+	if _roulette != null:
+		_roulette.start_roulette(TRACKS, difficulty_id)
+
+
+func _on_roulette_finished(scene_path: String) -> void:
+	get_tree().change_scene_to_file(scene_path)
 
 
 func _on_start_cup() -> void:
@@ -137,7 +184,9 @@ func _refresh_garage_buttons() -> void:
 		_btn_mode.text = "MODE: VERSUS AI (4)" if is_vs else "MODE: TIME TRIAL"
 	if _btn_diff != null:
 		_btn_diff.disabled = not is_vs
-		_btn_diff.text = "AI: %s" % str(_profile["ai_difficulty"]).to_upper()
+		var d_key: String = str(_profile["ai_difficulty"])
+		var d_lbl: String = "EASY" if d_key == "rookie" else ("HARD" if d_key == "ace" else "MEDIUM")
+		_btn_diff.text = "AI: %s" % d_lbl
 	if _btn_chassis != null:
 		var m_key: String = str(_profile["sled_model"])
 		var m_lbl: String = GarageProfile.MODELS[m_key]["label"] if GarageProfile.MODELS.has(m_key) else "AERO-SLED V1"

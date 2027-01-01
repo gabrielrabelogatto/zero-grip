@@ -88,14 +88,17 @@ func poll_input(out_input: RacerInput) -> void:
 	out_input.steer = clampf(-angle / 0.52, -1.0, 1.0)
 
 	var abs_angle: float = absf(angle)
-	# Edge Carve on medium/sharp turns to charge & release Snap-Boost
-	if abs_angle > 0.28 and racer.speed_mps > 16.0:
+	# Edge Carve on medium/sharp turns (harder bots carve tighter & charge higher Snap-Boosts)
+	var carve_angle_thresh: float = 0.24 if skill_scale >= 1.0 else (0.30 if skill_scale >= 0.90 else 0.42)
+	if abs_angle > carve_angle_thresh and racer.speed_mps > 16.0:
 		out_input.carve = true
 
 	# Throttle scaling based on skill and turn sharpness
 	var corner_throttle: float = 0.78 if abs_angle > 0.85 else 1.0
-	out_input.throttle = clampf(corner_throttle * skill_scale, 0.65, 1.0)
+	out_input.throttle = clampf(corner_throttle * skill_scale, 0.62, 1.0)
 
-	# Smart Cryo-Boost on straightaways
-	if abs_angle < 0.16 and not racer.is_overheated and racer.boost_meter > 40.0 and racer.thermal_heat < 68.0:
+	# Smart Cryo-Boost on straightaways scaled by bot difficulty
+	var boost_min_meter: float = 28.0 if skill_scale >= 1.0 else (42.0 if skill_scale >= 0.90 else 65.0)
+	var boost_max_heat: float = 76.0 if skill_scale >= 1.0 else (66.0 if skill_scale >= 0.90 else 52.0)
+	if abs_angle < 0.16 and not racer.is_overheated and racer.boost_meter > boost_min_meter and racer.thermal_heat < boost_max_heat:
 		out_input.boost = true
