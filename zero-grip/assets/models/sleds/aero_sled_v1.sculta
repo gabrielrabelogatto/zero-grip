@@ -1,63 +1,174 @@
 units("m")
 
 # ==============================================================================
-# ZERO GRIP - AERO-SLED v1 (Competitive Ice-Racing Kinetic Sled)
+# ZERO GRIP - AERO-SLED V1 (Sculpted F1 / Wipeout Speedster)
 # Coordinate system: X = width, -Y = nose/forward, +Y = rear, Z = up (z0 = 0.0)
 # ==============================================================================
 
-# 1. Fuselagem principal aerodinamica (branco glacial metalico)
-hull_body = box(0.76, 2.10, 0.28, at=(0.0, 0.05, 0.34))
-  | add(box(0.56, 0.65, 0.20, at=(0.0, -1.10, 0.28)))
-  | add(box(0.32, 0.42, 0.14, at=(0.0, -1.48, 0.23)))
-  | add(box(0.24, 1.35, 0.22, at=(-0.48, 0.22, 0.30)))
-  | add(box(0.24, 1.35, 0.22, at=(0.48, 0.22, 0.30)))
-  | cut(box(0.46, 0.88, 0.22, at=(0.0, -0.05, 0.44)))
-  | mat("glacial_white", color=(0.88, 0.93, 0.98), metallic=0.25, roughness=0.28)
+# 1. Sculpted aerodynamic main fuselage (smooth multi-station loft along Y)
+_nose_to_tail = loft([
+    (-1.24, [(-0.30, 0.20), (0.30, 0.20), (0.36, 0.36), (0.22, 0.42), (-0.22, 0.42), (-0.36, 0.36)]),
+    (-0.98, [(-0.36, 0.17), (0.36, 0.17), (0.44, 0.38), (0.28, 0.46), (-0.28, 0.46), (-0.44, 0.38)]),
+    (-0.25, [(-0.38, 0.15), (0.38, 0.15), (0.48, 0.35), (0.32, 0.48), (-0.32, 0.48), (-0.48, 0.35)]),
+    ( 0.55, [(-0.34, 0.14), (0.34, 0.14), (0.42, 0.32), (0.26, 0.46), (-0.26, 0.46), (-0.42, 0.32)]),
+    ( 1.25, [(-0.22, 0.15), (0.22, 0.15), (0.28, 0.26), (0.16, 0.35), (-0.16, 0.35), (-0.28, 0.26)]),
+    ( 1.68, [(-0.08, 0.16), (0.08, 0.16), (0.11, 0.21), (0.05, 0.25), (-0.05, 0.25), (-0.11, 0.21)])
+]) | rot(90, 0, 0)
 
-# 2. Chassi inferior em fibra de carbono e estrutura traseira
-carbon_chassis = box(0.68, 2.15, 0.12, at=(0.0, 0.05, 0.16))
-  | add(box(0.86, 0.45, 0.26, at=(0.0, 0.95, 0.32)))
-  | add(box(0.18, 0.14, 0.12, at=(-0.46, -0.35, 0.16)))
-  | add(box(0.18, 0.14, 0.12, at=(0.46, -0.35, 0.16)))
-  | add(box(0.18, 0.14, 0.12, at=(-0.46, 0.65, 0.16)))
-  | add(box(0.18, 0.14, 0.12, at=(0.46, 0.65, 0.16)))
-  | mat("carbon_dark", color=(0.08, 0.10, 0.13), metallic=0.40, roughness=0.48)
+# Sculpted sidepods flanking the main fuselage
+_sidepod_r = loft([
+    (-1.05, [(0.34, 0.20), (0.48, 0.22), (0.50, 0.34), (0.40, 0.40), (0.34, 0.39)]),
+    (-0.45, [(0.36, 0.17), (0.60, 0.20), (0.64, 0.32), (0.50, 0.42), (0.36, 0.42)]),
+    ( 0.35, [(0.36, 0.16), (0.58, 0.18), (0.64, 0.30), (0.52, 0.40), (0.36, 0.40)]),
+    ( 0.72, [(0.36, 0.18), (0.46, 0.18), (0.50, 0.28), (0.42, 0.36), (0.36, 0.34)])
+]) | rot(90, 0, 0)
 
-# 3. Canopy / viseira do cockpit (azul escuro reflexivo)
-cockpit_canopy = box(0.44, 0.82, 0.18, at=(0.0, -0.06, 0.46))
-  | add(box(0.36, 0.38, 0.12, at=(0.0, -0.52, 0.40)))
-  | mat("cockpit_glass", color=(0.04, 0.14, 0.24), metallic=0.20, roughness=0.08, emissive=(0.02, 0.10, 0.18), emissive_strength=0.45)
+# Sculpted front nose splitter wings
+_front_wing_pts = [
+    (-0.52, -1.42),
+    (-0.18, -1.58),
+    ( 0.18, -1.58),
+    ( 0.52, -1.42),
+    ( 0.46, -1.24),
+    ( 0.16, -1.34),
+    (-0.16, -1.34),
+    (-0.46, -1.24)
+]
 
-# 4. Laminas criogenicas duplas (contato direto com o gelo em z0=0.0)
-cryo_blades = box(0.045, 2.25, 0.09, z0=0.0) | move(-0.56, 0.02, 0.0)
-  | add(box(0.045, 2.25, 0.09, z0=0.0), at=(0.56, 0.02, 0.0))
-  | add(box(0.045, 0.32, 0.08) | rot(-24, 0, 0) | move(-0.56, -1.20, 0.09))
-  | add(box(0.045, 0.32, 0.08) | rot(-24, 0, 0) | move(0.56, -1.20, 0.09))
-  | add(box(0.06, 0.14, 0.16, at=(-0.56, -0.35, 0.14)))
-  | add(box(0.06, 0.14, 0.16, at=(0.56, -0.35, 0.14)))
-  | add(box(0.06, 0.14, 0.16, at=(-0.56, 0.65, 0.14)))
-  | add(box(0.06, 0.14, 0.16, at=(0.56, 0.65, 0.14)))
-  | mat("cryo_steel", color=(0.82, 0.88, 0.94), metallic=0.95, roughness=0.14)
+hull_body = (
+    _nose_to_tail
+    | add(_sidepod_r)
+    | add(_sidepod_r | mirror(x))
+    | add(extrude2d(_front_wing_pts, 0.15, 0.20, plane="xy"))
+    | smooth(35)
+    | mat("glacial_white", color=(0.90, 0.94, 0.99), metallic=0.35, roughness=0.22)
+)
 
-# 5. Aerofolio traseiro esportivo + suportes
-rear_wing = box(1.24, 0.24, 0.045, at=(0.0, 1.05, 0.64))
-  | add(box(0.04, 0.28, 0.22, at=(-0.62, 1.05, 0.62)))
-  | add(box(0.04, 0.28, 0.22, at=(0.62, 1.05, 0.62)))
-  | add(box(0.05, 0.18, 0.24, at=(-0.30, 1.00, 0.50)))
-  | add(box(0.05, 0.18, 0.24, at=(0.30, 1.00, 0.50)))
-  | mat("wing_accent", color=(0.10, 0.15, 0.22), metallic=0.55, roughness=0.32)
+# 2. Dark carbon undertray, rear diffuser, intake ducts & suspension struts
+_strut_pair = (
+    box(0.28, 0.11, 0.055) | rot(0, -14, 0) | move(0.46, -0.45, 0.14)
+    | add(box(0.28, 0.11, 0.055) | rot(0, -14, 0) | move(0.46, 0.52, 0.14))
+)
 
-# 6. Propulsores traseiros duplos (carcaca metalica)
-thruster_housings = cyl(0.14, 0.26, segs=20, axis=y, at=(-0.22, 1.18, 0.30))
-  | add(cyl(0.14, 0.26, segs=20, axis=y, at=(0.22, 1.18, 0.30)))
-  | cut(cyl(0.105, 0.14, segs=20, axis=y, at=(-0.22, 1.26, 0.30)))
-  | cut(cyl(0.105, 0.14, segs=20, axis=y, at=(0.22, 1.26, 0.30)))
-  | mat("thruster_metal", color=(0.22, 0.25, 0.30), metallic=0.88, roughness=0.25)
+carbon_chassis = (
+    box(0.62, 2.20, 0.07, at=(0.0, 0.05, 0.13))
+    | add(box(0.76, 0.30, 0.14, at=(0.0, 1.04, 0.21)))
+    | add(_strut_pair)
+    | add(_strut_pair | mirror(x))
+    | add(box(0.14, 0.18, 0.14, at=(0.48, -0.42, 0.28)))
+    | add(box(0.14, 0.18, 0.14, at=(-0.48, -0.42, 0.28)))
+    | smooth(25)
+    | mat("carbon_dark", color=(0.09, 0.11, 0.16), metallic=0.45, roughness=0.42)
+)
 
-# 7. Nucleos luminosos dos propulsores e faixas de energia laterais (ciano neon)
-thruster_glow = cyl(0.095, 0.06, segs=20, axis=y, at=(-0.22, 1.23, 0.30))
-  | add(cyl(0.095, 0.06, segs=20, axis=y, at=(0.22, 1.23, 0.30)))
-  | add(box(0.025, 1.18, 0.04, at=(-0.605, 0.22, 0.32)))
-  | add(box(0.025, 1.18, 0.04, at=(0.605, 0.22, 0.32)))
-  | add(box(0.26, 0.03, 0.035, at=(0.0, -1.68, 0.23)))
-  | mat("cryo_neon", color=(0.15, 0.85, 1.0), metallic=0.0, roughness=0.15, emissive=(0.10, 0.82, 1.0), emissive_strength=2.40)
+# 3. Sculpted teardrop fighter-jet canopy glass (roof apex at z ~ 0.55)
+cockpit_canopy = (
+    ellipsoid(0.24, 0.62, 0.17, segs=32, rings=18)
+    | move(0.0, -0.08, 0.39)
+    | cut(box(0.8, 1.6, 0.4, at=(0.0, -0.08, 0.16)))
+    | smooth(42)
+    | mat("cockpit_glass", color=(0.04, 0.12, 0.24), metallic=0.35, roughness=0.06, emissive=(0.02, 0.10, 0.22), emissive_strength=0.45)
+)
+
+# 4. Sculpted curved cryogenic ice-runner skate blades (contact at z0 = 0.0)
+_blade_profile = [
+    (-1.34, 0.18),
+    (-1.14, 0.02),
+    (-0.98, 0.00),
+    ( 1.08, 0.00),
+    ( 1.16, 0.06),
+    ( 1.02, 0.11),
+    (-0.96, 0.11),
+    (-1.24, 0.23)
+]
+
+_blade_r = (
+    extrude2d(_blade_profile, -0.024, 0.024, plane="yz")
+    | add(box(0.055, 0.14, 0.09, at=(0.0, -0.45, 0.13)))
+    | add(box(0.055, 0.14, 0.09, at=(0.0,  0.52, 0.13)))
+    | move(0.58, 0.0, 0.0)
+)
+
+cryo_blades = (
+    _blade_r
+    | add(_blade_r | mirror(x))
+    | smooth(25)
+    | mat("cryo_steel", color=(0.84, 0.90, 0.96), metallic=0.95, roughness=0.14)
+)
+
+# 5. Swept high-downforce rear airfoil spoiler + angled endplates
+_wing_foil = [
+    (0.86, 0.66),
+    (1.16, 0.72),
+    (1.18, 0.68),
+    (0.88, 0.61)
+]
+
+_endplate_r = (
+    extrude2d([(0.82, 0.54), (1.20, 0.60), (1.22, 0.78), (0.86, 0.72)], -0.018, 0.018, plane="yz")
+    | move(0.64, 0.0, 0.0)
+)
+
+_pylon_r = (
+    extrude2d([(0.88, 0.42), (1.06, 0.42), (1.02, 0.66), (0.90, 0.64)], -0.022, 0.022, plane="yz")
+    | move(0.28, 0.0, 0.0)
+)
+
+wing_accent = (
+    extrude2d(_wing_foil, -0.64, 0.64, plane="yz")
+    | add(_endplate_r)
+    | add(_endplate_r | mirror(x))
+    | add(_pylon_r)
+    | add(_pylon_r | mirror(x))
+    | smooth(25)
+    | mat("wing_accent", color=(0.12, 0.16, 0.24), metallic=0.60, roughness=0.26)
+)
+
+# 6. Machined twin afterburner thruster bells (centered at x = +-0.22, y = 1.18, z = 0.30)
+_bell_one = (
+    revolve([
+        (0.115, 0.00),
+        (0.145, 0.04),
+        (0.135, 0.20),
+        (0.122, 0.26),
+        (0.098, 0.26),
+        (0.105, 0.08),
+        (0.085, 0.02),
+        (0.115, 0.00)
+    ], segs=28)
+    | rot(-90, 0, 0)
+    | move(0.22, 1.04, 0.30)
+)
+
+thruster_housings = (
+    _bell_one
+    | add(_bell_one | mirror(x))
+    | smooth(35)
+    | mat("thruster_metal", color=(0.24, 0.27, 0.34), metallic=0.92, roughness=0.20)
+)
+
+# 7. Glowing neon accent strips + thruster inner plasma rings
+_glow_strip_r = (
+    tube([
+        (0.46, -0.68, 0.30),
+        (0.62, -0.32, 0.31),
+        (0.63,  0.42, 0.33),
+        (0.49,  1.02, 0.34)
+    ], r=0.018, segs=12)
+)
+
+_nozzle_ring_r = (
+    torus(0.092, 0.016, segs=24, rings=10)
+    | rot(90, 0, 0)
+    | move(0.22, 1.24, 0.30)
+)
+
+thruster_glow = (
+    _glow_strip_r
+    | add(_glow_strip_r | mirror(x))
+    | add(_nozzle_ring_r)
+    | add(_nozzle_ring_r | mirror(x))
+    | add(tube([(-0.18, -1.59, 0.18), (0.0, -1.69, 0.20), (0.18, -1.59, 0.18)], r=0.016, segs=10))
+    | smooth(30)
+    | mat("cryo_neon", color=(0.15, 0.88, 1.0), metallic=0.0, roughness=0.12, emissive=(0.12, 0.86, 1.0), emissive_strength=2.5)
+)

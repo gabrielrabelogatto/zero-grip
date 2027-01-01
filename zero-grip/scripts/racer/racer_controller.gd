@@ -245,7 +245,7 @@ func _physics_process(delta: float) -> void:
 		_pad_cooldown_timer = 0.60
 		_last_snap_tier = 1
 		if _boost_vfx != null:
-			_boost_vfx.trigger_burst(Color(0.20, 0.94, 1.0))
+			_boost_vfx.trigger_burst(_equipped_boost_color)
 		cryo_pad_hit.emit()
 
 	# 6. Vertical physics & Ice-Hop
@@ -379,7 +379,7 @@ func _trigger_snap_boost(horiz_vel: Vector3, forward_dir: Vector3, tier: int) ->
 	snap_boost_bonus = maxf(snap_boost_bonus, boost_spd)
 	snap_boost_timer = maxf(snap_boost_timer, boost_dur)
 	if _boost_vfx != null:
-		_boost_vfx.trigger_burst(TIER_COLORS[_last_snap_tier])
+		_boost_vfx.trigger_burst(_equipped_boost_color)
 	snap_boost_triggered.emit(tier)
 
 	# Redirect momentum cleanly into nose direction + inject Snap speed
@@ -413,7 +413,7 @@ func _update_visuals(delta: float, grounded: bool) -> void:
 				(spark_node.process_material as ParticleProcessMaterial).color = tier_color
 
 	var boost_active: bool = (is_boosting or snap_boost_timer > 0.0) and not is_overheated
-	var active_boost_col: Color = TIER_COLORS[_last_snap_tier] if snap_boost_timer > 0.0 else _equipped_boost_color
+	var active_boost_col: Color = _equipped_boost_color
 	if _boost_vfx != null:
 		var power: float = 0.0
 		if boost_active:

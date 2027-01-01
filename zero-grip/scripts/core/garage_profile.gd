@@ -25,7 +25,7 @@ const MODELS: Dictionary = {
 	},
 	"hyperion": {
 		"label": "HYPERION MK.III",
-		"scene": "res://assets/models/sleds/aero_sled_rival.glb",
+		"scene": "res://assets/models/sleds/aero_sled_hyperion.glb",
 		"thumb": "res://assets/ui/thumbs/sled_hyperion.png",
 		"rarity": "SHOP",
 		"unlocked": false,
