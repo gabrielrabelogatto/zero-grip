@@ -44,10 +44,13 @@ func _process(delta: float) -> void:
 	turntable.rotation.y = lerpf(turntable.rotation.y, _turntable_yaw, minf(1.0, delta * 10.0))
 	turntable.position.y = 0.34 + sin(_time * 2.2) * 0.032
 
-	# Spin Sculta propeller blades if Propeller Cap is equipped
+	# Spin Sculta propeller blades + tips if Propeller Cap is equipped
 	var prop: Node3D = turntable.find_child("prop_blades", true, false) as Node3D
 	if prop != null:
 		prop.rotation.y += delta * 10.0
+	var prop_tips: Node3D = turntable.find_child("prop_tips", true, false) as Node3D
+	if prop_tips != null:
+		prop_tips.rotation.y += delta * 10.0
 
 	# Pulse Sculta boost exhaust plume when viewing BOOST tab
 	var flame: Node3D = turntable.find_child("BoostPreviewFlame", true, false) as Node3D
@@ -195,7 +198,8 @@ func _rebuild_items_grid() -> void:
 		var equipped: bool = (id == current_id)
 		var label_txt: String = str(item.get("label", id.to_upper()))
 		var swatch_col: Color = _get_item_swatch(item)
-		var card: Button = _create_item_card(label_txt, swatch_col, unlocked, equipped)
+		var thumb_path: String = str(item.get("thumb", ""))
+		var card: Button = _create_item_card(label_txt, swatch_col, thumb_path, unlocked, equipped)
 		card.pressed.connect(func() -> void:
 			_on_item_clicked(profile_key, id, label_txt, unlocked)
 		)
@@ -210,92 +214,136 @@ func _get_item_swatch(item: Dictionary) -> Color:
 		return item["swatch"] as Color
 	return Color(0.24, 0.88, 1.0)
 
-func _create_item_card(label_txt: String, swatch_col: Color, unlocked: bool, equipped: bool) -> Button:
+func _load_thumb(path: String) -> Texture2D:
+	if path.is_empty():
+		return null
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
+
+func _create_item_card(label_txt: String, swatch_col: Color, thumb_path: String, unlocked: bool, equipped: bool) -> Button:
 	var btn: Button = Button.new()
-	btn.custom_minimum_size = Vector2(0, 66)
+	btn.custom_minimum_size = Vector2(0, 136)
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 	var normal_sb: StyleBoxFlat = StyleBoxFlat.new()
-	normal_sb.set_corner_radius_all(8)
-	normal_sb.border_width_left = 3
-	normal_sb.border_width_top = 1
-	normal_sb.border_width_right = 1
-	normal_sb.border_width_bottom = 1
+	normal_sb.set_corner_radius_all(10)
+	normal_sb.border_width_left = 2
+	normal_sb.border_width_top = 2
+	normal_sb.border_width_right = 2
+	normal_sb.border_width_bottom = 3
 
 	if equipped:
-		normal_sb.bg_color = Color(0.16, 0.82, 1.0, 0.16)
+		normal_sb.bg_color = Color(0.10, 0.24, 0.36, 0.82)
 		normal_sb.border_color = Color(1.0, 0.84, 0.18, 1.0)
 	elif unlocked:
-		normal_sb.bg_color = Color(1.0, 1.0, 1.0, 0.05)
-		normal_sb.border_color = Color(0.18, 0.84, 1.0, 0.65)
+		normal_sb.bg_color = Color(0.08, 0.10, 0.20, 0.82)
+		normal_sb.border_color = Color(0.22, 0.78, 1.0, 0.45)
 	else:
-		normal_sb.bg_color = Color(1.0, 1.0, 1.0, 0.025)
-		normal_sb.border_color = Color(1.0, 0.78, 0.22, 0.35)
+		normal_sb.bg_color = Color(0.06, 0.07, 0.14, 0.72)
+		normal_sb.border_color = Color(1.0, 0.76, 0.20, 0.28)
 
 	var hover_sb: StyleBoxFlat = normal_sb.duplicate() as StyleBoxFlat
 	hover_sb.bg_color = normal_sb.bg_color.lightened(0.12)
+	hover_sb.border_color = Color(1.0, 0.88, 0.28, 1.0) if equipped else Color(0.28, 0.92, 1.0, 0.92)
 	btn.add_theme_stylebox_override("normal", normal_sb)
 	btn.add_theme_stylebox_override("hover", hover_sb)
 	btn.add_theme_stylebox_override("pressed", normal_sb)
 
-	var row: HBoxContainer = HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 10.0
-	row.offset_right = -8.0
-	row.offset_top = 6.0
-	row.offset_bottom = -6.0
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 8)
-	btn.add_child(row)
+	var vbox: VBoxContainer = VBoxContainer.new()
+	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vbox.offset_left = 8.0
+	vbox.offset_right = -8.0
+	vbox.offset_top = 7.0
+	vbox.offset_bottom = -7.0
+	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vbox.add_theme_constant_override("separation", 5)
+	btn.add_child(vbox)
 
-	var swatch_panel: PanelContainer = PanelContainer.new()
-	swatch_panel.custom_minimum_size = Vector2(22, 22)
-	swatch_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	swatch_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sw_sb: StyleBoxFlat = StyleBoxFlat.new()
-	sw_sb.bg_color = swatch_col if unlocked else swatch_col.darkened(0.6)
-	sw_sb.set_corner_radius_all(5)
-	swatch_panel.add_theme_stylebox_override("panel", sw_sb)
-	row.add_child(swatch_panel)
+	# Studio preview frame holding the 3D render thumbnail + corner badge
+	var preview_frame: PanelContainer = PanelContainer.new()
+	preview_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	preview_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var pf_sb: StyleBoxFlat = StyleBoxFlat.new()
+	pf_sb.bg_color = Color(0.04, 0.05, 0.12, 0.88)
+	pf_sb.set_corner_radius_all(7)
+	pf_sb.border_width_bottom = 2
+	pf_sb.border_color = swatch_col if unlocked else swatch_col.darkened(0.55)
+	preview_frame.add_theme_stylebox_override("panel", pf_sb)
+	vbox.add_child(preview_frame)
 
-	var info: VBoxContainer = VBoxContainer.new()
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	info.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.add_theme_constant_override("separation", 1)
-	row.add_child(info)
+	var preview_overlay: Control = Control.new()
+	preview_overlay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	preview_overlay.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	preview_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	preview_frame.add_child(preview_overlay)
 
+	var thumb_tex: Texture2D = _load_thumb(thumb_path)
+	if thumb_tex != null:
+		var tr: TextureRect = TextureRect.new()
+		tr.texture = thumb_tex
+		tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+		tr.offset_left = 6.0
+		tr.offset_right = -6.0
+		tr.offset_top = 4.0
+		tr.offset_bottom = -4.0
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.modulate = Color(1.0, 1.0, 1.0, 1.0) if unlocked else Color(0.55, 0.58, 0.72, 0.78)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		preview_overlay.add_child(tr)
+
+	# Top-right status badge (EQUIPPED or LOCKED SHOP)
+	if equipped or not unlocked:
+		var badge: PanelContainer = PanelContainer.new()
+		badge.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		badge.offset_left = -64.0
+		badge.offset_right = -4.0
+		badge.offset_top = 4.0
+		badge.offset_bottom = 22.0
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var b_sb: StyleBoxFlat = StyleBoxFlat.new()
+		b_sb.set_corner_radius_all(4)
+		b_sb.bg_color = Color(1.0, 0.82, 0.14, 0.95) if equipped else Color(0.16, 0.14, 0.28, 0.92)
+		b_sb.content_margin_left = 4.0
+		b_sb.content_margin_right = 4.0
+		badge.add_theme_stylebox_override("panel", b_sb)
+		preview_overlay.add_child(badge)
+
+		var b_row: HBoxContainer = HBoxContainer.new()
+		b_row.alignment = BoxContainer.ALIGNMENT_CENTER
+		b_row.add_theme_constant_override("separation", 3)
+		b_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		badge.add_child(b_row)
+
+		if not unlocked:
+			var lock_tex: TextureRect = TextureRect.new()
+			lock_tex.texture = LOCK_ICON
+			lock_tex.custom_minimum_size = Vector2(11, 11)
+			lock_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			lock_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			lock_tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			lock_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b_row.add_child(lock_tex)
+
+		var b_lbl: Label = Label.new()
+		b_lbl.text = "EQUIPPED" if equipped else "SHOP"
+		b_lbl.add_theme_font_size_override("font_size", 9)
+		b_lbl.add_theme_color_override("font_color", Color(0.06, 0.07, 0.14, 1.0) if equipped else Color(1.0, 0.82, 0.24, 1.0))
+		b_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b_row.add_child(b_lbl)
+
+	# Bottom label row (Item Name)
 	var name_lbl: Label = Label.new()
 	name_lbl.text = label_txt
-	name_lbl.add_theme_font_size_override("font_size", 12)
-	name_lbl.add_theme_color_override("font_color", Color(0.96, 0.98, 1, 1) if unlocked else Color(0.62, 0.65, 0.78, 0.85))
+	name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_lbl.clip_text = true
+	name_lbl.add_theme_font_size_override("font_size", 11)
+	name_lbl.add_theme_color_override("font_color", Color(0.98, 0.99, 1.0, 1.0) if unlocked else Color(0.64, 0.68, 0.80, 0.85))
 	name_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.add_child(name_lbl)
-
-	var tag_lbl: Label = Label.new()
-	if equipped:
-		tag_lbl.text = "EQUIPPED"
-		tag_lbl.add_theme_color_override("font_color", Color(1.0, 0.86, 0.2, 1.0))
-	elif unlocked:
-		tag_lbl.text = "BASIC"
-		tag_lbl.add_theme_color_override("font_color", Color(0.24, 0.88, 1.0, 0.85))
-	else:
-		tag_lbl.text = "SHOP"
-		tag_lbl.add_theme_color_override("font_color", Color(1.0, 0.8, 0.3, 0.75))
-	tag_lbl.add_theme_font_size_override("font_size", 10)
-	tag_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	info.add_child(tag_lbl)
-
-	if not unlocked:
-		var lock_tex: TextureRect = TextureRect.new()
-		lock_tex.texture = LOCK_ICON
-		lock_tex.custom_minimum_size = Vector2(15, 15)
-		lock_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		lock_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		lock_tex.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		lock_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(lock_tex)
+	vbox.add_child(name_lbl)
 
 	return btn
 

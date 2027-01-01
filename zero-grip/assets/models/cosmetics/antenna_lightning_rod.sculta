@@ -1,0 +1,41 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - COSMETIC ANTENNA: BOLT BEACON (Tesla Coil + Electric Bolt)
+# ==============================================================================
+
+# 1. Industrial dark-steel mast + 3 stacked Tesla capacitor rings
+mast = (
+    revolve([
+        (0.050, 0.000),
+        (0.052, 0.025),
+        (0.032, 0.060),
+        (0.015, 0.090),
+        (0.012, 0.740),
+        (0.030, 0.765),
+        (0.005, 0.775)
+    ], segs=22)
+    | add(torus(0.052, 0.010, segs=24, rings=10) | move(0.0, 0.0, 0.62))
+    | add(torus(0.044, 0.009, segs=24, rings=10) | move(0.0, 0.0, 0.68))
+    | add(torus(0.036, 0.008, segs=24, rings=10) | move(0.0, 0.0, 0.74))
+    | smooth(35)
+    | mat("tesla_steel", color=(0.24, 0.28, 0.38), metallic=0.90, roughness=0.20)
+)
+
+# 2. Crisp sculpted 3D thunderbolt extruded in XZ plane
+bolt_pts = [
+    (0.025, 0.240),
+    (-0.075, 0.095),
+    (-0.010, 0.095),
+    (-0.055, -0.025),
+    (0.080, 0.130),
+    (0.012, 0.130),
+    (0.062, 0.240)
+]
+
+bolt_glow = (
+    extrude2d(bolt_pts, -0.018, 0.018, plane="xz")
+    | move(0.0, 0.0, 0.780)
+    | smooth(15)
+    | mat("bolt_electric", color=(1.0, 0.88, 0.18), metallic=0.30, roughness=0.12, emissive=(1.0, 0.82, 0.12), emissive_strength=2.4)
+)

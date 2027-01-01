@@ -10,6 +10,7 @@ const MODELS: Dictionary = {
 	"v1": {
 		"label": "AERO-SLED V1",
 		"scene": "res://assets/models/sleds/aero_sled_v1.glb",
+		"thumb": "res://assets/ui/thumbs/sled_v1.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.24, 0.88, 1.0),
@@ -17,6 +18,7 @@ const MODELS: Dictionary = {
 	"rival": {
 		"label": "VALKYRIE RIVAL",
 		"scene": "res://assets/models/sleds/aero_sled_rival.glb",
+		"thumb": "res://assets/ui/thumbs/sled_rival.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.62, 0.32, 1.0),
@@ -24,6 +26,7 @@ const MODELS: Dictionary = {
 	"hyperion": {
 		"label": "HYPERION MK.III",
 		"scene": "res://assets/models/sleds/aero_sled_rival.glb",
+		"thumb": "res://assets/ui/thumbs/sled_hyperion.png",
 		"rarity": "SHOP",
 		"unlocked": false,
 		"swatch": Color(1.0, 0.82, 0.18),
@@ -35,6 +38,7 @@ const PAINTS: Dictionary = {
 		"label": "ARCTIC CYAN",
 		"hull": Color(0.88, 0.94, 1.0),
 		"neon": Color(0.15, 0.88, 1.0),
+		"thumb": "res://assets/ui/thumbs/paint_arctic_cyan.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
@@ -42,6 +46,7 @@ const PAINTS: Dictionary = {
 		"label": "SUNNY GOLD",
 		"hull": Color(1.0, 0.84, 0.2),
 		"neon": Color(0.22, 0.88, 1.0),
+		"thumb": "res://assets/ui/thumbs/paint_fall_gold.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
@@ -49,6 +54,7 @@ const PAINTS: Dictionary = {
 		"label": "ROYAL PURPLE",
 		"hull": Color(0.56, 0.26, 0.96),
 		"neon": Color(1.0, 0.84, 0.2),
+		"thumb": "res://assets/ui/thumbs/paint_zero_violet.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
@@ -56,6 +62,7 @@ const PAINTS: Dictionary = {
 		"label": "SOLAR FLARE",
 		"hull": Color(0.98, 0.56, 0.14),
 		"neon": Color(1.0, 0.86, 0.28),
+		"thumb": "res://assets/ui/thumbs/paint_solar_flare.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
@@ -63,6 +70,7 @@ const PAINTS: Dictionary = {
 		"label": "EMERALD FROST",
 		"hull": Color(0.18, 0.86, 0.62),
 		"neon": Color(0.15, 1.0, 0.72),
+		"thumb": "res://assets/ui/thumbs/paint_emerald_frost.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
@@ -70,6 +78,7 @@ const PAINTS: Dictionary = {
 		"label": "CRIMSON ICE",
 		"hull": Color(0.92, 0.18, 0.28),
 		"neon": Color(1.0, 0.35, 0.45),
+		"thumb": "res://assets/ui/thumbs/paint_crimson_ice.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
@@ -77,6 +86,7 @@ const PAINTS: Dictionary = {
 		"label": "CYBER MAGENTA",
 		"hull": Color(0.96, 0.22, 0.74),
 		"neon": Color(0.28, 0.94, 1.0),
+		"thumb": "res://assets/ui/thumbs/paint_cyber_magenta.png",
 		"rarity": "SHOP",
 		"unlocked": false,
 	},
@@ -84,6 +94,7 @@ const PAINTS: Dictionary = {
 		"label": "TITANIUM WHITE",
 		"hull": Color(0.97, 0.98, 1.0),
 		"neon": Color(1.0, 0.88, 0.24),
+		"thumb": "res://assets/ui/thumbs/paint_titanium_ice.png",
 		"rarity": "SHOP",
 		"unlocked": false,
 	},
@@ -93,6 +104,7 @@ const TOPPERS: Dictionary = {
 	"none": {
 		"label": "NO HAT",
 		"scene": "",
+		"thumb": "res://assets/ui/thumbs/thumb_none.png",
 		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -101,6 +113,7 @@ const TOPPERS: Dictionary = {
 	"royal_crown": {
 		"label": "ROYAL CROWN",
 		"scene": "res://assets/models/cosmetics/hat_royal_crown.glb",
+		"thumb": "res://assets/ui/thumbs/hat_royal_crown.png",
 		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -109,6 +122,7 @@ const TOPPERS: Dictionary = {
 	"propeller_cap": {
 		"label": "PROPELLER CAP",
 		"scene": "res://assets/models/cosmetics/hat_propeller_cap.glb",
+		"thumb": "res://assets/ui/thumbs/hat_propeller_cap.png",
 		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -117,6 +131,7 @@ const TOPPERS: Dictionary = {
 	"party_cone": {
 		"label": "PARTY HAT",
 		"scene": "res://assets/models/cosmetics/hat_party_cone.glb",
+		"thumb": "res://assets/ui/thumbs/hat_party_cone.png",
 		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -125,6 +140,7 @@ const TOPPERS: Dictionary = {
 	"ice_crystal": {
 		"label": "CRYO CRYSTAL",
 		"scene": "res://assets/models/environment/ice_crystal.glb",
+		"thumb": "res://assets/ui/thumbs/hat_ice_crystal.png",
 		"scale": 0.22,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -132,7 +148,8 @@ const TOPPERS: Dictionary = {
 	},
 	"traffic_cone": {
 		"label": "TRAFFIC CONE",
-		"scene": "",
+		"scene": "res://assets/models/cosmetics/hat_traffic_cone.glb",
+		"thumb": "res://assets/ui/thumbs/hat_traffic_cone.png",
 		"scale": 1.0,
 		"rarity": "SHOP",
 		"unlocked": false,
@@ -140,7 +157,8 @@ const TOPPERS: Dictionary = {
 	},
 	"angel_halo": {
 		"label": "GOLDEN HALO",
-		"scene": "",
+		"scene": "res://assets/models/cosmetics/hat_golden_halo.glb",
+		"thumb": "res://assets/ui/thumbs/hat_golden_halo.png",
 		"scale": 1.0,
 		"rarity": "SHOP",
 		"unlocked": false,
@@ -152,6 +170,7 @@ const ANTENNAS: Dictionary = {
 	"none": {
 		"label": "NO ANTENNA",
 		"scene": "",
+		"thumb": "res://assets/ui/thumbs/thumb_none.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.42, 0.34, 0.62),
@@ -159,6 +178,7 @@ const ANTENNAS: Dictionary = {
 	"star_wand": {
 		"label": "STAR WAND",
 		"scene": "res://assets/models/cosmetics/antenna_star_wand.glb",
+		"thumb": "res://assets/ui/thumbs/antenna_star_wand.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(1.0, 0.86, 0.18),
@@ -166,6 +186,7 @@ const ANTENNAS: Dictionary = {
 	"cryo_orb": {
 		"label": "CRYO ORB",
 		"scene": "res://assets/models/cosmetics/antenna_cryo_orb.glb",
+		"thumb": "res://assets/ui/thumbs/antenna_cryo_orb.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.16, 0.88, 1.0),
@@ -173,13 +194,15 @@ const ANTENNAS: Dictionary = {
 	"flag_banner": {
 		"label": "RACING PENNANT",
 		"scene": "res://assets/models/cosmetics/antenna_pennant.glb",
+		"thumb": "res://assets/ui/thumbs/antenna_pennant.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.62, 0.26, 1.0),
 	},
 	"bolt_beacon": {
 		"label": "LIGHTNING ROD",
-		"scene": "",
+		"scene": "res://assets/models/cosmetics/antenna_lightning_rod.glb",
+		"thumb": "res://assets/ui/thumbs/antenna_lightning_rod.png",
 		"rarity": "SHOP",
 		"unlocked": false,
 		"swatch": Color(1.0, 0.78, 0.16),
@@ -190,24 +213,28 @@ const BOOSTS: Dictionary = {
 	"cryo_cyan": {
 		"label": "CRYO CYAN",
 		"color": Color(0.15, 0.88, 1.0),
+		"thumb": "res://assets/ui/thumbs/boost_cryo_cyan.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
 	"solar_gold": {
 		"label": "SOLAR GOLD",
 		"color": Color(1.0, 0.82, 0.16),
+		"thumb": "res://assets/ui/thumbs/boost_solar_gold.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
 	"hyper_violet": {
 		"label": "HYPER VIOLET",
 		"color": Color(0.72, 0.28, 1.0),
+		"thumb": "res://assets/ui/thumbs/boost_hyper_violet.png",
 		"rarity": "BASIC",
 		"unlocked": true,
 	},
 	"plasma_pink": {
 		"label": "PLASMA PINK",
 		"color": Color(1.0, 0.26, 0.72),
+		"thumb": "res://assets/ui/thumbs/boost_plasma_pink.png",
 		"rarity": "SHOP",
 		"unlocked": false,
 	},
@@ -217,6 +244,7 @@ const BLADES: Dictionary = {
 	"frost_steel": {
 		"label": "FROST STEEL",
 		"color": Color(0.82, 0.92, 1.0),
+		"thumb": "res://assets/ui/thumbs/blade_frost_steel.png",
 		"emissive": false,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -224,6 +252,7 @@ const BLADES: Dictionary = {
 	"neon_cyan": {
 		"label": "NEON CYAN",
 		"color": Color(0.18, 0.92, 1.0),
+		"thumb": "res://assets/ui/thumbs/blade_neon_cyan.png",
 		"emissive": true,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -231,6 +260,7 @@ const BLADES: Dictionary = {
 	"gold_edge": {
 		"label": "GOLD EDGE",
 		"color": Color(1.0, 0.84, 0.18),
+		"thumb": "res://assets/ui/thumbs/blade_gold_edge.png",
 		"emissive": true,
 		"rarity": "BASIC",
 		"unlocked": true,
@@ -238,6 +268,7 @@ const BLADES: Dictionary = {
 	"obsidian_violet": {
 		"label": "OBSIDIAN VIOLET",
 		"color": Color(0.58, 0.2, 0.96),
+		"thumb": "res://assets/ui/thumbs/blade_obsidian_violet.png",
 		"emissive": true,
 		"rarity": "SHOP",
 		"unlocked": false,

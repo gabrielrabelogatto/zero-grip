@@ -1,0 +1,40 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - COSMETIC HAT: GOLDEN HALO (Floating Luminous Ring)
+# ==============================================================================
+
+# 1. Subtle low-profile emitter disc on cockpit roof
+halo_emitter = (
+    revolve([
+        (0.085, 0.000),
+        (0.092, 0.010),
+        (0.074, 0.024),
+        (0.042, 0.028),
+        (0.002, 0.024)
+    ], segs=32)
+    | smooth(35)
+    | mat("halo_emitter", color=(0.24, 0.26, 0.36), metallic=0.88, roughness=0.22)
+)
+
+# 2. Floating tilted radiant golden halo ring
+halo_ring = (
+    torus(0.235, 0.028, segs=48, rings=20)
+    | rot(-8, 0, 0)
+    | move(0.0, 0.0, 0.225)
+    | smooth(45)
+    | mat("halo_gold", color=(1.0, 0.88, 0.28), metallic=0.55, roughness=0.10, emissive=(1.0, 0.82, 0.22), emissive_strength=2.2)
+)
+
+# 3. Inner bright white-gold energy filament + 4 floating diamond pips
+_pip_one = (
+    icosphere(0.022, subdiv=1)
+    | move(0.235, 0.0, 0.0)
+)
+
+halo_accents = (
+    torus(0.188, 0.008, segs=48, rings=12) | rot(-8, 0, 0) | move(0.0, 0.0, 0.225)
+    | add((_pip_one | radial(4, axis=z)) | rot(-8, 0, 0) | move(0.0, 0.0, 0.265))
+    | smooth(30)
+    | mat("halo_core", color=(1.0, 0.98, 0.82), metallic=0.10, roughness=0.05, emissive=(1.0, 0.95, 0.72), emissive_strength=3.0)
+)

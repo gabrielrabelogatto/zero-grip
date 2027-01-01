@@ -1,37 +1,78 @@
 units("m")
 
 # ==============================================================================
-# ZERO GRIP - COSMETIC HAT: ROYAL CROWN
+# ZERO GRIP - COSMETIC HAT: ROYAL CROWN (Sculpted AAA Multi-Part)
 # ==============================================================================
 
-# 1. Aro dourado esculpido + 6 pontas da coroa
-crown_gold = cyl(0.22, 0.10, segs=24, z0=0.0)
-  | cut(cyl(0.175, 0.14, segs=24, z0=-0.02))
-  | add(cyl(0.235, 0.03, segs=24, z0=0.0))
-  | add(cyl(0.230, 0.025, segs=24, z0=0.085))
-  | add(box(0.085, 0.045, 0.16, z0=0.08) | move(0.0, 0.20, 0.0) | rot(0, 0, 0))
-  | add(box(0.085, 0.045, 0.16, z0=0.08) | move(0.0, 0.20, 0.0) | rot(0, 0, 60))
-  | add(box(0.085, 0.045, 0.16, z0=0.08) | move(0.0, 0.20, 0.0) | rot(0, 0, 120))
-  | add(box(0.085, 0.045, 0.16, z0=0.08) | move(0.0, 0.20, 0.0) | rot(0, 0, 180))
-  | add(box(0.085, 0.045, 0.16, z0=0.08) | move(0.0, 0.20, 0.0) | rot(0, 0, 240))
-  | add(box(0.085, 0.045, 0.16, z0=0.08) | move(0.0, 0.20, 0.0) | rot(0, 0, 300))
-  | add(sphere(0.034, at=(0.0, 0.20, 0.255)))
-  | add(sphere(0.034, at=(0.0, 0.20, 0.255)) | rot(0, 0, 60))
-  | add(sphere(0.034, at=(0.0, 0.20, 0.255)) | rot(0, 0, 120))
-  | add(sphere(0.034, at=(0.0, 0.20, 0.255)) | rot(0, 0, 180))
-  | add(sphere(0.034, at=(0.0, 0.20, 0.255)) | rot(0, 0, 240))
-  | add(sphere(0.034, at=(0.0, 0.20, 0.255)) | rot(0, 0, 300))
-  | mat("royal_gold", color=(1.0, 0.82, 0.16), metallic=0.88, roughness=0.18, emissive=(0.45, 0.34, 0.04), emissive_strength=0.25)
+# 1. Flared sculpted gold crown body + rolled rim beads + 8 flared crown spikes with pearls
+_crown_base = revolve([
+    (0.185, 0.000),
+    (0.205, 0.008),
+    (0.208, 0.026),
+    (0.194, 0.036),
+    (0.204, 0.095),
+    (0.224, 0.132),
+    (0.232, 0.146),
+    (0.214, 0.154),
+    (0.196, 0.135),
+    (0.172, 0.045),
+    (0.170, 0.008),
+    (0.185, 0.000)
+], segs=40)
 
-# 2. Almofada interna de veludo roxo real
-velvet_cap = sphere(0.175, at=(0.0, 0.0, 0.07))
-  | cut(box(0.5, 0.5, 0.2, at=(0.0, 0.0, -0.09)))
-  | mat("royal_velvet", color=(0.44, 0.12, 0.82), metallic=0.05, roughness=0.72)
+_spike_single = (
+    cone(0.042, 0.012, 0.115, segs=16, z0=0.0)
+    | add(sphere(0.024, segs=18, at=(0.0, 0.0, 0.122)))
+    | rot(-14, 0, 0)
+    | move(0.0, 0.214, 0.132)
+)
 
-# 3. Joias luminosas ciano ao redor da coroa
-gems_cyan = box(0.042, 0.03, 0.042, at=(0.0, 0.228, 0.052)) | rot(0, 45, 0)
-  | add(box(0.042, 0.03, 0.042, at=(0.0, 0.228, 0.052)) | rot(0, 45, 0) | rot(0, 0, 90))
-  | add(box(0.042, 0.03, 0.042, at=(0.0, 0.228, 0.052)) | rot(0, 45, 0) | rot(0, 0, 180))
-  | add(box(0.042, 0.03, 0.042, at=(0.0, 0.228, 0.052)) | rot(0, 45, 0) | rot(0, 0, 270))
-  | mat("crown_gems", color=(0.16, 0.90, 1.0), metallic=0.15, roughness=0.08, emissive=(0.14, 0.88, 1.0), emissive_strength=1.9)
+_arch_single = arc_tube(center=(0.0, 0.0, 0.125), rx=0.205, rz=0.155, start=8, end=172, r=0.015, segs=24)
 
+crown_gold = (
+    _crown_base
+    | add(torus(0.204, 0.014, segs=40, rings=14) | move(0.0, 0.0, 0.016))
+    | add(torus(0.226, 0.012, segs=40, rings=14) | move(0.0, 0.0, 0.142))
+    | add(_spike_single | radial(8, axis=z))
+    | add(_arch_single)
+    | add(_arch_single | rot(0, 0, 90))
+    | add(sphere(0.036, segs=20, at=(0.0, 0.0, 0.295)))
+    | add(box(0.016, 0.016, 0.068, at=(0.0, 0.0, 0.352)))
+    | add(box(0.048, 0.016, 0.016, at=(0.0, 0.0, 0.360)))
+    | smooth(35)
+    | mat("royal_gold", color=(1.0, 0.80, 0.16), metallic=0.92, roughness=0.16, emissive=(0.35, 0.25, 0.03), emissive_strength=0.20)
+)
+
+# 2. Plush royal purple velvet cushion dome inside the crown
+velvet_cap = (
+    ellipsoid(0.188, 0.188, 0.165, segs=32, rings=18)
+    | move(0.0, 0.0, 0.085)
+    | cut(box(0.6, 0.6, 0.25, at=(0.0, 0.0, -0.11)))
+    | smooth(40)
+    | mat("royal_velvet", color=(0.44, 0.10, 0.84), metallic=0.04, roughness=0.72)
+)
+
+# 3. Recessed gold bezel frames + glowing cyan jewels around the circlet
+_gem_bezel_one = (
+    torus(0.028, 0.008, segs=20, rings=10)
+    | rot(82, 0, 0)
+    | move(0.0, 0.206, 0.082)
+)
+
+gem_bezels = (
+    _gem_bezel_one | radial(8, axis=z)
+    | smooth(35)
+    | mat("bezel_gold", color=(0.95, 0.72, 0.14), metallic=0.94, roughness=0.18)
+)
+
+_gem_one = (
+    ellipsoid(0.024, 0.016, 0.030, segs=18, rings=12)
+    | rot(-8, 0, 0)
+    | move(0.0, 0.210, 0.082)
+)
+
+gems_cyan = (
+    _gem_one | radial(8, axis=z)
+    | smooth(25)
+    | mat("crown_gems", color=(0.14, 0.92, 1.0), metallic=0.12, roughness=0.06, emissive=(0.12, 0.88, 1.0), emissive_strength=2.0)
+)

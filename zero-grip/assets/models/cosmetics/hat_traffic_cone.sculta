@@ -1,0 +1,31 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - COSMETIC HAT: TRAFFIC CONE (Sculpted Safety Cone)
+# ==============================================================================
+
+# 1. Heavy chamfered rubber/orange octagonal base plate
+base_plate = (
+    rect2d(0.38, 0.38, r=0.045, segs=8)
+    | extrude2d(0.0, 0.042)
+    | bevel("top_rim", 0.012, segs=2)
+    | smooth(25)
+    | mat("cone_base", color=(0.14, 0.15, 0.20), metallic=0.18, roughness=0.65)
+)
+
+# 2. Smooth tapered safety-orange cone + rounded top rim
+cone_orange = (
+    cone(0.158, 0.036, 0.41, segs=36, z0=0.038)
+    | add(torus(0.034, 0.008, segs=24, rings=10) | move(0.0, 0.0, 0.446))
+    | add(cyl(0.166, 0.022, segs=36, z0=0.038))
+    | smooth(38)
+    | mat("safety_orange", color=(1.0, 0.38, 0.04), metallic=0.08, roughness=0.28, emissive=(0.45, 0.14, 0.01), emissive_strength=0.25)
+)
+
+# 3. Dual high-visibility white reflective bands flush with cone slope
+reflective_bands = (
+    cone(0.132, 0.108, 0.082, segs=36, z0=0.135)
+    | add(cone(0.092, 0.072, 0.068, segs=36, z0=0.272))
+    | smooth(38)
+    | mat("reflective_white", color=(0.96, 0.98, 1.0), metallic=0.20, roughness=0.12, emissive=(0.75, 0.84, 0.95), emissive_strength=0.60)
+)

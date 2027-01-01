@@ -1,30 +1,79 @@
 units("m")
 
 # ==============================================================================
-# ZERO GRIP - COSMETIC HAT: PROPELLER CAP
+# ZERO GRIP - COSMETIC HAT: PROPELLER CAP (Sculpted Baseball Cap + Spinner)
 # ==============================================================================
 
-# 1. Cupula principal do bone (roxo vibrante)
-cap_dome = sphere(0.22, at=(0.0, 0.0, 0.02))
-  | cut(box(0.6, 0.6, 0.3, at=(0.0, 0.0, -0.15)))
-  | mat("cap_purple", color=(0.48, 0.16, 0.92), metallic=0.08, roughness=0.45)
+# 1. Sculpted rounded cap crown dome (vibrant purple)
+cap_dome = (
+    ellipsoid(0.215, 0.230, 0.205, segs=36, rings=20)
+    | move(0.0, 0.015, 0.020)
+    | cut(box(0.7, 0.7, 0.30, at=(0.0, 0.0, -0.15)))
+    | smooth(40)
+    | mat("cap_purple", color=(0.46, 0.14, 0.92), metallic=0.06, roughness=0.46)
+)
 
-# 2. Faixa lateral e costura amarela
-cap_band = cyl(0.224, 0.045, segs=24, z0=0.0)
-  | cut(cyl(0.20, 0.08, segs=24, z0=-0.02))
-  | mat("cap_yellow", color=(1.0, 0.84, 0.16), metallic=0.12, roughness=0.35)
+# 2. Snug lower sweatband + 6 panel seam ribs curving cleanly over +Z dome (sunny gold)
+_seam_rib = arc_tube(center=(0.0, 0.015, 0.020), rx=0.217, rz=0.206, start=4, end=176, r=0.006, segs=24)
 
-# 3. Aba frontal esportiva (ciano eletrico)
-cap_brim = box(0.32, 0.22, 0.032, at=(0.0, -0.22, 0.025))
-  | add(cyl(0.16, 0.032, segs=20, at=(0.0, -0.28, 0.025)))
-  | mat("cap_cyan", color=(0.14, 0.82, 1.0), metallic=0.10, roughness=0.32)
+cap_band = (
+    torus(0.218, 0.018, segs=36, rings=14) | scale(1.0, 1.06, 0.9) | move(0.0, 0.015, 0.016)
+    | add(_seam_rib)
+    | add(_seam_rib | rot(0, 0, 60))
+    | add(_seam_rib | rot(0, 0, 120))
+    | smooth(35)
+    | mat("cap_yellow", color=(1.0, 0.84, 0.14), metallic=0.14, roughness=0.32)
+)
 
-# 4. Eixo central + helice superior estilizada
-prop_hub = cyl(0.026, 0.075, segs=16, z0=0.21)
-  | add(sphere(0.034, at=(0.0, 0.0, 0.285)))
-  | mat("prop_metal", color=(0.92, 0.94, 0.98), metallic=0.85, roughness=0.20)
+# 3. Curved sporty front baseball visor/bill along -Y (electric cyan)
+cap_brim = (
+    ellipsoid(0.195, 0.185, 0.022, segs=32, rings=14)
+    | rot(8, 0, 0)
+    | move(0.0, -0.205, 0.028)
+    | cut(ellipsoid(0.205, 0.215, 0.20, segs=32, rings=14) | move(0.0, 0.015, 0.020))
+    | smooth(40)
+    | mat("cap_cyan", color=(0.12, 0.84, 1.0), metallic=0.10, roughness=0.28)
+)
 
-prop_blades = box(0.46, 0.075, 0.018, at=(0.0, 0.0, 0.275)) | rot(10, 0, 0)
-  | add(box(0.075, 0.46, 0.018, at=(0.0, 0.0, 0.275)) | rot(0, -10, 0))
-  | mat("prop_gold", color=(1.0, 0.86, 0.18), metallic=0.35, roughness=0.22, emissive=(0.8, 0.65, 0.1), emissive_strength=0.35)
+# 4. Chrome spinner button + axle hub on top of dome
+prop_hub = (
+    revolve([
+        (0.044, 0.212),
+        (0.044, 0.226),
+        (0.018, 0.232),
+        (0.016, 0.292),
+        (0.032, 0.302),
+        (0.028, 0.322),
+        (0.002, 0.332)
+    ], segs=24)
+    | smooth(35)
+    | mat("prop_metal", color=(0.92, 0.95, 0.99), metallic=0.90, roughness=0.16)
+)
 
+# 5. Aerodynamic pitched 4-blade propeller (centered at origin before move!)
+_blade_one = (
+    ellipsoid(0.125, 0.036, 0.010, segs=20, rings=10)
+    | rot(18, 0, 0)
+    | move(0.135, 0.0, 0.0)
+)
+
+prop_blades = (
+    (_blade_one | radial(4, axis=z))
+    | move(0.0, 0.0, 0.292)
+    | smooth(35)
+    | mat("prop_gold", color=(1.0, 0.86, 0.16), metallic=0.38, roughness=0.20, emissive=(0.75, 0.60, 0.08), emissive_strength=0.30)
+)
+
+# 6. Bright tip accents on propeller blades
+_tip_one = (
+    ellipsoid(0.032, 0.032, 0.012, segs=14, rings=8)
+    | rot(18, 0, 0)
+    | move(0.242, 0.0, 0.0)
+)
+
+prop_tips = (
+    (_tip_one | radial(4, axis=z))
+    | move(0.0, 0.0, 0.292)
+    | smooth(35)
+    | mat("prop_tips", color=(1.0, 0.26, 0.42), metallic=0.15, roughness=0.22, emissive=(0.95, 0.22, 0.38), emissive_strength=0.45)
+)

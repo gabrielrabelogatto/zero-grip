@@ -1,13 +1,29 @@
 units("m")
 
 # ==============================================================================
-# ZERO GRIP - COSMETIC BOOST EXHAUST PLUME (Dual Jet Energy Cones)
+# ZERO GRIP - COSMETIC BOOST EXHAUST PLUME (Dual Sleek Plasma Cones + Mach Rings)
 # ==============================================================================
 
-outer_plume = cyl(0.11, 0.24, segs=20, axis=y, at=(-0.22, 0.14, 0.0))
-  | add(cyl(0.08, 0.26, segs=20, axis=y, at=(-0.22, 0.36, 0.0)))
-  | add(cyl(0.045, 0.24, segs=20, axis=y, at=(-0.22, 0.58, 0.0)))
-  | add(cyl(0.11, 0.24, segs=20, axis=y, at=(0.22, 0.14, 0.0)))
-  | add(cyl(0.08, 0.26, segs=20, axis=y, at=(0.22, 0.36, 0.0)))
-  | add(cyl(0.045, 0.24, segs=20, axis=y, at=(0.22, 0.58, 0.0)))
-  | mat("boost_glow", color=(0.15, 0.88, 1.0), metallic=0.0, roughness=0.1, emissive=(0.15, 0.88, 1.0), emissive_strength=2.6)
+# 1. Outer sleek tapered plasma flame cones along +Y (rot -90 around X maps +Z to +Y)
+_jet_outer_one = cone(0.112, 0.008, 0.82, segs=32, z0=0.0) | rot(-90, 0, 0)
+
+outer_plume = (
+    (_jet_outer_one | move(-0.22, 0.02, 0.0))
+    | add(_jet_outer_one | move(0.22, 0.02, 0.0))
+    | smooth(40)
+    | mat("boost_glow", color=(0.15, 0.88, 1.0), metallic=0.0, roughness=0.10, emissive=(0.15, 0.88, 1.0), emissive_strength=2.4)
+)
+
+# 2. Inner high-energy shock rings (Mach diamonds) around each thruster jet
+_ring_set = (
+    (torus(0.108, 0.014, segs=28, rings=10) | rot(90, 0, 0) | move(0.0, 0.12, 0.0))
+    | add(torus(0.082, 0.012, segs=28, rings=10) | rot(90, 0, 0) | move(0.0, 0.30, 0.0))
+    | add(torus(0.052, 0.010, segs=28, rings=10) | rot(90, 0, 0) | move(0.0, 0.48, 0.0))
+)
+
+mach_rings = (
+    (_ring_set | move(-0.22, 0.0, 0.0))
+    | add(_ring_set | move(0.22, 0.0, 0.0))
+    | smooth(40)
+    | mat("boost_core", color=(0.82, 0.98, 1.0), metallic=0.0, roughness=0.05, emissive=(0.75, 0.96, 1.0), emissive_strength=3.2)
+)

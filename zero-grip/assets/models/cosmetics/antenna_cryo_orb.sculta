@@ -1,20 +1,42 @@
 units("m")
 
 # ==============================================================================
-# ZERO GRIP - COSMETIC ANTENNA: CRYO ORB
+# ZERO GRIP - COSMETIC ANTENNA: CRYO ORB (Precision Gyro Cage + Crystal Core)
 # ==============================================================================
 
-# 1. Base e haste em titanio escuro
-mast = cyl(0.048, 0.06, segs=16, z0=0.0)
-  | add(cyl(0.016, 0.72, segs=14, z0=0.06))
-  | mat("antenna_dark", color=(0.22, 0.24, 0.34), metallic=0.82, roughness=0.26)
+# 1. Sculpted dark titanium emitter mount + tapered mast + forked cradle prongs
+_prong_a = arc_tube(center=(0.0, 0.0, 0.88), rx=0.125, rz=0.125, start=-165, end=-115, r=0.011, segs=16)
 
-# 2. Aneis giroscopicos duplos ao redor do nucleo
-gyro_rings = (cyl(0.15, 0.022, segs=24, at=(0.0, 0.0, 0.0)) | cut(cyl(0.125, 0.06, segs=24, at=(0.0, 0.0, 0.0))) | rot(38, 0, 0) | move(0.0, 0.0, 0.88))
-  | add(cyl(0.15, 0.022, segs=24, at=(0.0, 0.0, 0.0)) | cut(cyl(0.125, 0.06, segs=24, at=(0.0, 0.0, 0.0))) | rot(-38, 0, 60) | move(0.0, 0.0, 0.88))
-  | mat("gyro_purple", color=(0.56, 0.24, 0.96), metallic=0.65, roughness=0.22)
+mast = (
+    revolve([
+        (0.050, 0.000),
+        (0.052, 0.025),
+        (0.034, 0.055),
+        (0.018, 0.085),
+        (0.011, 0.735),
+        (0.034, 0.758),
+        (0.028, 0.775),
+        (0.004, 0.778)
+    ], segs=24)
+    | add(_prong_a)
+    | add(_prong_a | rot(0, 0, 120))
+    | add(_prong_a | rot(0, 0, 240))
+    | smooth(35)
+    | mat("antenna_dark", color=(0.20, 0.23, 0.34), metallic=0.88, roughness=0.22)
+)
 
-# 3. Nucleo criogenico luminoso
-cryo_core = sphere(0.088, at=(0.0, 0.0, 0.88))
-  | mat("cryo_orb_glow", color=(0.16, 0.92, 1.0), metallic=0.05, roughness=0.08, emissive=(0.14, 0.90, 1.0), emissive_strength=2.4)
+# 2. Dual precision-machined gyroscopic rings in vibrant neon violet
+gyro_rings = (
+    (torus(0.148, 0.013, segs=40, rings=14) | rot(36, 0, 0) | move(0.0, 0.0, 0.89))
+    | add(torus(0.132, 0.011, segs=40, rings=14) | rot(-36, 0, 62) | move(0.0, 0.0, 0.89))
+    | smooth(40)
+    | mat("gyro_purple", color=(0.56, 0.22, 0.98), metallic=0.72, roughness=0.18, emissive=(0.30, 0.10, 0.65), emissive_strength=0.45)
+)
 
+# 3. Faceted glowing cryogenic crystal core
+cryo_core = (
+    icosphere(0.084, subdiv=2)
+    | move(0.0, 0.0, 0.89)
+    | flat()
+    | mat("cryo_orb_glow", color=(0.14, 0.94, 1.0), metallic=0.08, roughness=0.06, emissive=(0.12, 0.92, 1.0), emissive_strength=2.6)
+)

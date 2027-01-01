@@ -1,23 +1,56 @@
 units("m")
 
 # ==============================================================================
-# ZERO GRIP - COSMETIC ANTENNA: RACING PENNANT
+# ZERO GRIP - COSMETIC ANTENNA: RACING PENNANT (Swallowtail Esports Flag)
 # ==============================================================================
 
-# 1. Haste metalica + esfera dourada no topo
-mast = cyl(0.048, 0.06, segs=16, z0=0.0)
-  | add(cyl(0.016, 0.84, segs=14, z0=0.06))
-  | mat("pennant_pole", color=(0.82, 0.88, 0.96), metallic=0.88, roughness=0.18)
+# 1. Tapered chrome whip mast + spring mount
+mast = (
+    revolve([
+        (0.046, 0.000),
+        (0.048, 0.025),
+        (0.028, 0.055),
+        (0.016, 0.075),
+        (0.010, 0.895),
+        (0.004, 0.900)
+    ], segs=22)
+    | smooth(35)
+    | mat("pennant_pole", color=(0.84, 0.90, 0.98), metallic=0.92, roughness=0.16)
+)
 
-finial = sphere(0.036, at=(0.0, 0.0, 0.92))
-  | mat("pennant_gold", color=(1.0, 0.84, 0.18), metallic=0.80, roughness=0.20, emissive=(0.9, 0.72, 0.1), emissive_strength=0.45)
+# 2. Gold spear finial + collar rings
+finial = (
+    torus(0.020, 0.007, segs=20, rings=10) | move(0.0, 0.0, 0.895)
+    | add(sphere(0.026, segs=20, at=(0.0, 0.0, 0.920)))
+    | add(cone(0.022, 0.002, 0.055, segs=18, z0=0.935))
+    | smooth(35)
+    | mat("pennant_gold", color=(1.0, 0.84, 0.16), metallic=0.86, roughness=0.18, emissive=(0.75, 0.58, 0.08), emissive_strength=0.35)
+)
 
-# 2. Bandeira triangular estilizada em camadas (roxo + faixa ciano)
-flag_purple = box(0.022, 0.14, 0.22, at=(0.0, 0.08, 0.76))
-  | add(box(0.022, 0.14, 0.16, at=(0.0, 0.20, 0.76)))
-  | add(box(0.022, 0.12, 0.09, at=(0.0, 0.31, 0.76)))
-  | mat("flag_purple", color=(0.48, 0.16, 0.92), metallic=0.15, roughness=0.35)
+# 3. Sleek swallowtail racing pennant extruded in YZ plane (+Y is rear windward)
+flag_pts = [
+    (0.010, 0.885),
+    (0.390, 0.830),
+    (0.305, 0.760),
+    (0.390, 0.690),
+    (0.010, 0.635)
+]
 
-flag_stripe = box(0.028, 0.30, 0.045, at=(0.0, 0.16, 0.76))
-  | mat("flag_cyan", color=(0.16, 0.90, 1.0), metallic=0.10, roughness=0.20, emissive=(0.14, 0.86, 1.0), emissive_strength=1.4)
+flag_purple = (
+    extrude2d(flag_pts, -0.010, 0.010, plane="yz")
+    | smooth(20)
+    | mat("flag_purple", color=(0.46, 0.14, 0.94), metallic=0.14, roughness=0.32)
+)
 
+# 4. Crisp neon cyan racing chevron stripe embedded through the pennant
+stripe_pts = [
+    (0.010, 0.790),
+    (0.330, 0.760),
+    (0.010, 0.730)
+]
+
+flag_stripe = (
+    extrude2d(stripe_pts, -0.014, 0.014, plane="yz")
+    | smooth(20)
+    | mat("flag_cyan", color=(0.14, 0.92, 1.0), metallic=0.12, roughness=0.16, emissive=(0.12, 0.88, 1.0), emissive_strength=1.6)
+)
