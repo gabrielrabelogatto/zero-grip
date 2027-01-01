@@ -53,13 +53,10 @@ func _process(delta: float) -> void:
 	if prop_tips != null:
 		prop_tips.rotation.y += delta * 10.0
 
-	# Pulse Sculta boost exhaust plume when viewing BOOST tab
-	var flame: Node3D = turntable.find_child("BoostPreviewFlame", true, false) as Node3D
-	if flame != null:
-		flame.visible = (_active_tab == "boost")
-		if flame.visible:
-			var pulse: float = 0.90 + sin(_time * 18.0) * 0.14
-			flame.scale = Vector3(1.0, 1.0, pulse)
+	# Drive live BoostVfx (plasma shader + sparks + trails) when viewing BOOST tab
+	var bvfx: BoostVfx = turntable.find_child("BoostVfx", true, false) as BoostVfx
+	if bvfx != null:
+		bvfx.set_boost_state(_active_tab == "boost", 1.15, 0.0)
 
 	# Smooth Rocket League category camera focus
 	%GarageCamera.position = %GarageCamera.position.lerp(_target_cam_pos, minf(1.0, delta * 6.0))

@@ -585,17 +585,10 @@ static func _mount_sculta_antenna(root: Node3D, antenna_id: String) -> void:
 
 
 static func _mount_sculta_boost_plume(root: Node3D, boost_col: Color) -> void:
-	var packed: PackedScene = load(BOOST_PLUME_SCENE) as PackedScene
-	if packed == null:
-		return
-	var inst: Node3D = packed.instantiate() as Node3D
-	if inst == null:
-		return
-	inst.name = "BoostPreviewFlame"
-	inst.position = Vector3(0.0, 0.30, 1.24)
-	inst.visible = false
-	root.add_child(inst)
-	_tint_emissive_recursive(inst, boost_col)
+	var vfx: BoostVfx = BoostVfx.new()
+	vfx.name = "BoostVfx"
+	root.add_child(vfx)
+	vfx.set_boost_color(boost_col)
 
 
 static func _tint_emissive_recursive(node: Node, col: Color) -> void:

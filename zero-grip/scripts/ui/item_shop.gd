@@ -56,13 +56,10 @@ func _process(delta: float) -> void:
 	if prop_tips != null:
 		prop_tips.rotation.y += delta * 10.0
 
-	var flame: Node3D = turntable.find_child("BoostPreviewFlame", true, false) as Node3D
-	if flame != null:
+	var bvfx: BoostVfx = turntable.find_child("BoostVfx", true, false) as BoostVfx
+	if bvfx != null:
 		var previewing_boost: bool = str(_selected_item.get("profile_key", "")) == "boost_id"
-		flame.visible = previewing_boost
-		if flame.visible:
-			var pulse: float = 0.90 + sin(_time * 18.0) * 0.14
-			flame.scale = Vector3(1.0, 1.0, pulse)
+		bvfx.set_boost_state(previewing_boost, 1.2, 0.0)
 
 	%ShopCamera.position = %ShopCamera.position.lerp(_target_cam_pos, minf(1.0, delta * 6.0))
 	%CameraRig.position = %CameraRig.position.lerp(_target_rig_pos, minf(1.0, delta * 6.0))

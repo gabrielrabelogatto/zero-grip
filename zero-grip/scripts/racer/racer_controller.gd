@@ -59,6 +59,9 @@ var _was_grounded: bool = true
 var _visual_roll: float = 0.0
 var _visual_pitch: float = 0.0
 var _visual_slip_yaw: float = 0.0
+var _boost_vfx: BoostVfx
+var _equipped_boost_color: Color = Color(0.15, 0.88, 1.0)
+var _last_snap_tier: int = 1
 
 @onready var _input_provider: Node = get_node_or_null(input_provider_path)
 @onready var _visual_pivot: Node3D = get_node_or_null(visual_pivot_path)
@@ -86,7 +89,21 @@ func _ready() -> void:
 	wall_min_slide_angle = 0.0
 	if is_player:
 		var prof: Dictionary = GarageProfile.load_profile()
+		var b_id: String = str(prof.get("boost_id", "cryo_cyan"))
+		if GarageProfile.BOOSTS.has(b_id):
+			_equipped_boost_color = GarageProfile.BOOSTS[b_id]["color"] as Color
 		GarageProfile.apply_cosmetics(self, str(prof["sled_model"]), str(prof["paint_id"]))
+		if _visual_pivot != null:
+			_boost_vfx = _visual_pivot.find_child("BoostVfx", true, false) as BoostVfx
+			if _boost_vfx != null:
+				_boost_vfx.enable_player_screen_fx()
+	else:
+		if _visual_pivot != null:
+			_boost_vfx = BoostVfx.new()
+			_boost_vfx.name = "BoostVfx"
+			_visual_pivot.add_child(_boost_vfx)
+			_equipped_boost_color = Color(1.0, 0.48, 0.16)
+			_boost_vfx.set_boost_color(_equipped_boost_color)
 
 
 func _physics_process(delta: float) -> void:
@@ -226,6 +243,9 @@ func _physics_process(delta: float) -> void:
 		snap_boost_timer = maxf(snap_boost_timer, 0.75)
 		snap_boost_bonus = maxf(snap_boost_bonus, 16.0)
 		_pad_cooldown_timer = 0.60
+		_last_snap_tier = 1
+		if _boost_vfx != null:
+			_boost_vfx.trigger_burst(Color(0.20, 0.94, 1.0))
 		cryo_pad_hit.emit()
 
 	# 6. Vertical physics & Ice-Hop
@@ -355,8 +375,11 @@ func _trigger_snap_boost(horiz_vel: Vector3, forward_dir: Vector3, tier: int) ->
 		boost_spd = config.tier3_boost_speed
 		boost_dur = config.tier3_boost_duration
 
+	_last_snap_tier = clampi(tier, 1, TIER_COLORS.size() - 1)
 	snap_boost_bonus = maxf(snap_boost_bonus, boost_spd)
 	snap_boost_timer = maxf(snap_boost_timer, boost_dur)
+	if _boost_vfx != null:
+		_boost_vfx.trigger_burst(TIER_COLORS[_last_snap_tier])
 	snap_boost_triggered.emit(tier)
 
 	# Redirect momentum cleanly into nose direction + inject Snap speed
@@ -389,13 +412,26 @@ func _update_visuals(delta: float, grounded: bool) -> void:
 			if spark_node.process_material is ParticleProcessMaterial:
 				(spark_node.process_material as ParticleProcessMaterial).color = tier_color
 
+	var boost_active: bool = (is_boosting or snap_boost_timer > 0.0) and not is_overheated
+	var active_boost_col: Color = TIER_COLORS[_last_snap_tier] if snap_boost_timer > 0.0 else _equipped_boost_color
+	if _boost_vfx != null:
+		var power: float = 0.0
+		if boost_active:
+			power = 1.0
+			if snap_boost_timer > 0.0:
+				power += 0.42
+			if is_boosting:
+				power += 0.18
+		var speed_ratio: float = clampf(speed_mps / 75.0, 0.0, 1.0)
+		_boost_vfx.set_boost_state(boost_active, power, speed_ratio, active_boost_col)
+
 	if _thruster_light != null:
 		if is_overheated:
 			_thruster_light.light_color = Color(1.0, 0.22, 0.15)
 			_thruster_light.light_energy = 1.2
-		elif snap_boost_timer > 0.0 or is_boosting:
-			_thruster_light.light_color = tier_color if snap_boost_timer > 0.0 else Color(0.15, 0.90, 1.0)
-			_thruster_light.light_energy = 4.5
+		elif boost_active:
+			_thruster_light.light_color = active_boost_col
+			_thruster_light.light_energy = 6.2 if snap_boost_timer > 0.0 else 4.8
 		else:
-			_thruster_light.light_color = Color(0.15, 0.78, 1.0)
+			_thruster_light.light_color = _equipped_boost_color
 			_thruster_light.light_energy = 1.6
