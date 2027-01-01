@@ -3,6 +3,7 @@ class_name GarageScreen
 
 const MAIN_MENU_SCENE := "res://scenes/main/main_menu.tscn"
 const TRACK_SELECT_SCENE := "res://scenes/main/track_select.tscn"
+const SHOP_SCENE := "res://scenes/main/item_shop.tscn"
 const LOCK_ICON: Texture2D = preload("res://assets/ui/icons/ic_lock.svg")
 
 var _profile: Dictionary = {}
@@ -186,7 +187,7 @@ func _rebuild_items_grid() -> void:
 
 	var unlocked_count: int = 0
 	for id in order:
-		if bool(catalog[id].get("unlocked", false)):
+		if GarageProfile.is_item_unlocked(_profile, profile_key, id, catalog):
 			unlocked_count += 1
 	%CategoryHeader.text = "%s  •  %d / %d" % [title_prefix, unlocked_count, order.size()]
 
@@ -194,7 +195,7 @@ func _rebuild_items_grid() -> void:
 
 	for id in order:
 		var item: Dictionary = catalog[id]
-		var unlocked: bool = bool(item.get("unlocked", false))
+		var unlocked: bool = GarageProfile.is_item_unlocked(_profile, profile_key, id, catalog)
 		var equipped: bool = (id == current_id)
 		var label_txt: String = str(item.get("label", id.to_upper()))
 		var swatch_col: Color = _get_item_swatch(item)
@@ -349,7 +350,7 @@ func _create_item_card(label_txt: String, swatch_col: Color, thumb_path: String,
 
 func _on_item_clicked(profile_key: String, item_id: String, label_txt: String, unlocked: bool) -> void:
 	if not unlocked:
-		_show_toast("%s IS LOCKED — ITEM SHOP COMING SOON" % label_txt)
+		_show_toast("%s IS IN THE ITEM SHOP — CLICK SHOP TO BUY!" % label_txt)
 		return
 	_profile[profile_key] = item_id
 	GarageProfile.save_profile(_profile)
@@ -372,20 +373,20 @@ func _apply_preview() -> void:
 	%EquippedSummary.text = "%s  •  %s  •  %s  |  DRAG TO ORBIT 360°" % [m_lbl, p_lbl, t_lbl]
 
 func _on_randomize_pressed() -> void:
-	_profile["sled_model"] = _pick_unlocked(GarageProfile.MODELS, GarageProfile.MODEL_ORDER)
-	_profile["paint_id"] = _pick_unlocked(GarageProfile.PAINTS, GarageProfile.PAINT_ORDER)
-	_profile["topper_id"] = _pick_unlocked(GarageProfile.TOPPERS, GarageProfile.TOPPER_ORDER)
-	_profile["antenna_id"] = _pick_unlocked(GarageProfile.ANTENNAS, GarageProfile.ANTENNA_ORDER)
-	_profile["boost_id"] = _pick_unlocked(GarageProfile.BOOSTS, GarageProfile.BOOST_ORDER)
-	_profile["blades_id"] = _pick_unlocked(GarageProfile.BLADES, GarageProfile.BLADE_ORDER)
+	_profile["sled_model"] = _pick_unlocked("sled_model", GarageProfile.MODELS, GarageProfile.MODEL_ORDER)
+	_profile["paint_id"] = _pick_unlocked("paint_id", GarageProfile.PAINTS, GarageProfile.PAINT_ORDER)
+	_profile["topper_id"] = _pick_unlocked("topper_id", GarageProfile.TOPPERS, GarageProfile.TOPPER_ORDER)
+	_profile["antenna_id"] = _pick_unlocked("antenna_id", GarageProfile.ANTENNAS, GarageProfile.ANTENNA_ORDER)
+	_profile["boost_id"] = _pick_unlocked("boost_id", GarageProfile.BOOSTS, GarageProfile.BOOST_ORDER)
+	_profile["blades_id"] = _pick_unlocked("blades_id", GarageProfile.BLADES, GarageProfile.BLADE_ORDER)
 	GarageProfile.save_profile(_profile)
 	_apply_preview()
 	_rebuild_items_grid()
 
-func _pick_unlocked(catalog: Dictionary, order: Array[String]) -> String:
+func _pick_unlocked(profile_key: String, catalog: Dictionary, order: Array[String]) -> String:
 	var pool: Array[String] = []
 	for id in order:
-		if bool(catalog[id].get("unlocked", false)):
+		if GarageProfile.is_item_unlocked(_profile, profile_key, id, catalog):
 			pool.append(id)
 	if pool.is_empty():
 		return order[0]
@@ -398,7 +399,7 @@ func _on_reset_basic_pressed() -> void:
 	_show_toast("RESET TO BASIC SLED LOADOUT")
 
 func _on_shop_locked_pressed() -> void:
-	_show_toast("ITEM SHOP IS LOCKED — COMING SOON")
+	get_tree().change_scene_to_file(SHOP_SCENE)
 
 func _show_toast(msg: String) -> void:
 	%ToastLabel.text = msg

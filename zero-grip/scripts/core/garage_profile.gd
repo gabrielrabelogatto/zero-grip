@@ -283,6 +283,30 @@ const ANTENNA_ORDER: Array[String] = ["none", "star_wand", "cryo_orb", "flag_ban
 const BOOST_ORDER: Array[String] = ["cryo_cyan", "solar_gold", "hyper_violet", "plasma_pink"]
 const BLADE_ORDER: Array[String] = ["frost_steel", "neon_cyan", "gold_edge", "obsidian_violet"]
 
+const SHOP_PRICES: Dictionary = {
+	"sled_model:hyperion": 850,
+	"paint_id:cyber_magenta": 350,
+	"paint_id:titanium_ice": 450,
+	"topper_id:traffic_cone": 300,
+	"topper_id:angel_halo": 650,
+	"antenna_id:bolt_beacon": 400,
+	"boost_id:plasma_pink": 500,
+	"blades_id:obsidian_violet": 450,
+}
+
+const SHOP_DESCRIPTIONS: Dictionary = {
+	"sled_model:hyperion": "Prototype interceptor chassis with aggressive twin-canard aero profile.",
+	"paint_id:cyber_magenta": "High-gloss neon magenta coat with electric arctic cyan trim.",
+	"paint_id:titanium_ice": "Mirror-polished titanium white finish with solar gold energy lines.",
+	"topper_id:traffic_cone": "Classic high-vis sculpted safety cone with dual reflective bands.",
+	"topper_id:angel_halo": "Floating radiant golden halo ring with orbiting light pips.",
+	"antenna_id:bolt_beacon": "Industrial Tesla coil mast crowned with an electric thunderbolt.",
+	"boost_id:plasma_pink": "Superheated magenta plasma exhaust with glowing shock rings.",
+	"blades_id:obsidian_violet": "Dark violet anodized cryo-blades with glowing neon edges.",
+}
+
+const STARTING_COINS: int = 1500
+
 
 static func default_profile() -> Dictionary:
 	return {
@@ -294,6 +318,8 @@ static func default_profile() -> Dictionary:
 		"antenna_id": "none",
 		"boost_id": "cryo_cyan",
 		"blades_id": "frost_steel",
+		"coins": STARTING_COINS,
+		"owned_items": [],
 	}
 
 
@@ -309,7 +335,18 @@ static func load_profile() -> Dictionary:
 	if typeof(parsed) == TYPE_DICTIONARY:
 		var dict: Dictionary = parsed as Dictionary
 		for key in data.keys():
-			if dict.has(key):
+			if not dict.has(key):
+				continue
+			if key == "coins":
+				data["coins"] = maxi(0, int(dict["coins"]))
+			elif key == "owned_items":
+				var raw_owned: Variant = dict["owned_items"]
+				var cleaned: Array[String] = []
+				if typeof(raw_owned) == TYPE_ARRAY:
+					for entry in (raw_owned as Array):
+						cleaned.append(str(entry))
+				data["owned_items"] = cleaned
+			else:
 				data[key] = str(dict[key])
 	return data
 
@@ -320,6 +357,94 @@ static func save_profile(profile: Dictionary) -> void:
 		return
 	file.store_string(JSON.stringify(profile, "\t"))
 	file.close()
+
+
+static func get_coins(profile: Dictionary) -> int:
+	return maxi(0, int(profile.get("coins", STARTING_COINS)))
+
+
+static func add_coins(amount: int) -> int:
+	var profile: Dictionary = load_profile()
+	var next_coins: int = maxi(0, get_coins(profile) + amount)
+	profile["coins"] = next_coins
+	save_profile(profile)
+	return next_coins
+
+
+static func make_item_key(profile_key: String, item_id: String) -> String:
+	return "%s:%s" % [profile_key, item_id]
+
+
+static func is_item_unlocked(profile: Dictionary, profile_key: String, item_id: String, catalog: Dictionary) -> bool:
+	if catalog.has(item_id) and bool(catalog[item_id].get("unlocked", false)):
+		return true
+	var owned: Variant = profile.get("owned_items", [])
+	if typeof(owned) == TYPE_ARRAY:
+		var item_key: String = make_item_key(profile_key, item_id)
+		return (owned as Array).has(item_key)
+	return false
+
+
+static func get_item_price(profile_key: String, item_id: String) -> int:
+	return int(SHOP_PRICES.get(make_item_key(profile_key, item_id), 350))
+
+
+static func buy_item(profile: Dictionary, profile_key: String, item_id: String, price: int) -> bool:
+	var item_key: String = make_item_key(profile_key, item_id)
+	var owned: Array = []
+	var raw_owned: Variant = profile.get("owned_items", [])
+	if typeof(raw_owned) == TYPE_ARRAY:
+		owned = (raw_owned as Array).duplicate()
+	if owned.has(item_key):
+		return true
+	var coins: int = get_coins(profile)
+	if coins < price:
+		return false
+	profile["coins"] = coins - price
+	owned.append(item_key)
+	profile["owned_items"] = owned
+	save_profile(profile)
+	return true
+
+
+static func get_shop_catalog() -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	var sources: Array[Dictionary] = [
+		{"tab": "hats", "cat": "HAT", "profile_key": "topper_id", "catalog": TOPPERS, "order": TOPPER_ORDER},
+		{"tab": "body", "cat": "CHASSIS", "profile_key": "sled_model", "catalog": MODELS, "order": MODEL_ORDER},
+		{"tab": "antenna", "cat": "ANTENNA", "profile_key": "antenna_id", "catalog": ANTENNAS, "order": ANTENNA_ORDER},
+		{"tab": "boost", "cat": "BOOST", "profile_key": "boost_id", "catalog": BOOSTS, "order": BOOST_ORDER},
+		{"tab": "paint", "cat": "PAINT", "profile_key": "paint_id", "catalog": PAINTS, "order": PAINT_ORDER},
+		{"tab": "blades", "cat": "BLADES", "profile_key": "blades_id", "catalog": BLADES, "order": BLADE_ORDER},
+	]
+	for src in sources:
+		var cat_dict: Dictionary = src["catalog"] as Dictionary
+		var ord: Array[String] = src["order"] as Array[String]
+		var pkey: String = str(src["profile_key"])
+		for id in ord:
+			var entry: Dictionary = cat_dict[id] as Dictionary
+			if bool(entry.get("unlocked", false)):
+				continue
+			var ikey: String = make_item_key(pkey, id)
+			var swatch: Color = Color(0.24, 0.88, 1.0)
+			if entry.has("hull"):
+				swatch = entry["hull"] as Color
+			elif entry.has("color"):
+				swatch = entry["color"] as Color
+			elif entry.has("swatch"):
+				swatch = entry["swatch"] as Color
+			items.append({
+				"tab": str(src["tab"]),
+				"cat_label": str(src["cat"]),
+				"profile_key": pkey,
+				"id": id,
+				"label": str(entry.get("label", id.to_upper())),
+				"thumb": str(entry.get("thumb", "")),
+				"swatch": swatch,
+				"price": get_item_price(pkey, id),
+				"desc": str(SHOP_DESCRIPTIONS.get(ikey, "Premium Zero Grip cosmetic item.")),
+			})
+	return items
 
 
 static func reset_basic_cosmetics(profile: Dictionary) -> Dictionary:
@@ -370,7 +495,7 @@ static func apply_cosmetics(
 			blades_id = str(saved.get("blades_id", "frost_steel"))
 
 	# 1. Swap Sculta 3D chassis model
-	var model_key: String = model_id if MODELS.has(model_id) and bool(MODELS[model_id].get("unlocked", false)) else "v1"
+	var model_key: String = model_id if MODELS.has(model_id) else "v1"
 	var existing_model: Node = visuals.get_node_or_null("AeroSledModel")
 	var target_scene_path: String = MODELS[model_key]["scene"]
 	if existing_model == null or existing_model.scene_file_path != target_scene_path:

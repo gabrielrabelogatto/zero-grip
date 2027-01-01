@@ -3,6 +3,7 @@ class_name MainMenu
 
 const TRACK_SELECT_SCENE := "res://scenes/main/track_select.tscn"
 const GARAGE_SCENE := "res://scenes/main/garage.tscn"
+const SHOP_SCENE := "res://scenes/main/item_shop.tscn"
 
 var _settings: Dictionary = {}
 var _time: float = 0.0
@@ -124,9 +125,7 @@ func _on_customize_pressed() -> void:
 	get_tree().change_scene_to_file(GARAGE_SCENE)
 
 func _on_shop_pressed() -> void:
-	%ToastLabel.text = "ITEM SHOP IS LOCKED — COMING SOON!"
-	%ToastPill.visible = true
-	_toast_timer = 2.6
+	get_tree().change_scene_to_file(SHOP_SCENE)
 
 func _on_settings_pressed() -> void:
 	_sync_settings_ui()

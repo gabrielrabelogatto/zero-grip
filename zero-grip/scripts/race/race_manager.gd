@@ -417,6 +417,18 @@ func _finish_race() -> void:
 		last_is_new_pb = _ghost.finish_run(race_time, _current_splits, _racer)
 	else:
 		last_is_new_pb = false
+	var coin_reward: int = 80
+	if total_racers > 1:
+		match player_position:
+			1:
+				coin_reward = 250
+			2:
+				coin_reward = 160
+			3:
+				coin_reward = 110
+			_:
+				coin_reward = 80
+	GarageProfile.add_coins(coin_reward)
 	if CupState.is_cup_active:
 		CupState.record_round_results(_get_ordered_racer_names())
 	race_finished.emit(race_time, best_lap_time, last_medal, last_is_new_pb)

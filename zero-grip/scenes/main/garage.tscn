@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/environment/aurora_beacon.glb" id="5_beacon"]
 [ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="6_crystal"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_back.svg" id="7_ic_back"]
-[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_lock.svg" id="8_ic_lock"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/ic_shop.svg" id="8_ic_lock"]
 [ext_resource type="Texture2D" path="res://assets/ui/icons/ic_play.svg" id="9_ic_play"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_Garage"]
