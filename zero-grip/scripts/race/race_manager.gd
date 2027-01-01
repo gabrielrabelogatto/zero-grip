@@ -75,13 +75,16 @@ func _ready() -> void:
 
 	_wire_checkpoints()
 
-	if race_mode == "versus_ai":
-		_spawn_ai_rivals()
-
 	if _ghost != null:
 		_ghost.load_pb(track_data.track_id)
 
-	call_deferred("restart_race")
+	call_deferred("_initialize_race")
+
+
+func _initialize_race() -> void:
+	if race_mode == "versus_ai":
+		_spawn_ai_rivals()
+	restart_race()
 
 
 func _wire_checkpoints() -> void:
@@ -122,6 +125,8 @@ func _spawn_ai_rivals() -> void:
 		var xform: Transform3D = _racer.global_transform
 		xform.origin += xform.basis * offset
 		parent_node.add_child(ai_racer)
+		if not ai_racer.is_inside_tree():
+			continue
 		ai_racer.global_transform = xform
 		ai_racer.spawn_transform = xform
 
@@ -398,15 +403,20 @@ func _update_live_positions() -> void:
 
 
 func _compute_racer_score(racer: RacerController) -> float:
+	if racer == null or not is_instance_valid(racer):
+		return 0.0
 	var prog: Dictionary = _racer_progress[racer]
 	if bool(prog["finished"]):
 		return 1_000_000.0 - float(prog["finish_time"])
 	var cp_score: float = float(int(prog["cp_passed"])) * 1000.0
+	if not racer.is_inside_tree():
+		return cp_score
 	var next_cp: int = int(prog["next_cp"])
 	if _checkpoints_by_idx.has(next_cp):
-		var target_pos: Vector3 = (_checkpoints_by_idx[next_cp] as Node3D).global_position
-		var dist: float = racer.global_position.distance_to(target_pos)
-		return cp_score + maxf(0.0, 500.0 - dist)
+		var cp_node: Node3D = _checkpoints_by_idx[next_cp] as Node3D
+		if cp_node != null and cp_node.is_inside_tree():
+			var dist: float = racer.global_position.distance_to(cp_node.global_position)
+			return cp_score + maxf(0.0, 500.0 - dist)
 	return cp_score
 
 
