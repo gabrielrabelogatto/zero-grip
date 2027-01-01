@@ -2,6 +2,7 @@ extends Node3D
 class_name MainMenu
 
 const TRACK_SELECT_SCENE := "res://scenes/main/track_select.tscn"
+const GARAGE_SCENE := "res://scenes/main/garage.tscn"
 
 var _settings: Dictionary = {}
 var _time: float = 0.0
@@ -19,6 +20,7 @@ func _ready() -> void:
 
 	%BtnPlay.pressed.connect(_on_play_pressed)
 	%BtnCustomize.pressed.connect(_on_customize_pressed)
+	%BtnShop.pressed.connect(_on_shop_pressed)
 	%BtnSettings.pressed.connect(_on_settings_pressed)
 	%BtnCloseX.pressed.connect(_on_close_settings_pressed)
 
@@ -31,7 +33,7 @@ func _ready() -> void:
 	%BtnCloseSettings.pressed.connect(_on_close_settings_pressed)
 
 	for btn: BaseButton in [
-		%BtnPlay, %BtnCustomize, %BtnSettings,
+		%BtnPlay, %BtnCustomize, %BtnShop, %BtnSettings,
 		%BtnResetDefaults, %BtnCloseSettings, %BtnCloseX
 	]:
 		_attach_bounce_hover(btn)
@@ -44,12 +46,17 @@ func _load_player_sled_showcase() -> void:
 	var profile: Dictionary = GarageProfile.load_profile()
 	var model_id: String = str(profile.get("sled_model", "v1"))
 	var paint_id: String = str(profile.get("paint_id", "arctic_cyan"))
-	GarageProfile.apply_cosmetics(%SledTurntable, model_id, paint_id)
+	var topper_id: String = str(profile.get("topper_id", "none"))
+	var antenna_id: String = str(profile.get("antenna_id", "none"))
+	var boost_id: String = str(profile.get("boost_id", "cryo_cyan"))
+	var blades_id: String = str(profile.get("blades_id", "frost_steel"))
+	GarageProfile.apply_cosmetics(%SledTurntable, model_id, paint_id, topper_id, antenna_id, boost_id, blades_id)
 
 	var model_label: String = str(GarageProfile.MODELS.get(model_id, {}).get("label", "AERO-SLED V1"))
 	var paint_label: String = str(GarageProfile.PAINTS.get(paint_id, {}).get("label", "ARCTIC CYAN"))
+	var topper_label: String = str(GarageProfile.TOPPERS.get(topper_id, {}).get("label", "NO HAT"))
 	%LabelSledName.text = model_label
-	%LabelSledPaint.text = paint_label
+	%LabelSledPaint.text = "%s  •  %s" % [paint_label, topper_label]
 
 func _process(delta: float) -> void:
 	_time += delta
@@ -57,6 +64,10 @@ func _process(delta: float) -> void:
 	var turntable: Node3D = %SledTurntable
 	turntable.rotation.y += delta * 0.48
 	turntable.position.y = 0.54 + sin(_time * 2.2) * 0.055
+
+	var prop: Node3D = turntable.find_child("SpinPropeller", true, false) as Node3D
+	if prop != null:
+		prop.rotation.y += delta * 11.0
 
 	# Subtle mouse parallax on the lobby camera
 	var vp_size: Vector2 = get_viewport().get_visible_rect().size
@@ -110,7 +121,10 @@ func _on_play_pressed() -> void:
 	get_tree().change_scene_to_file(TRACK_SELECT_SCENE)
 
 func _on_customize_pressed() -> void:
-	%ToastLabel.text = "CUSTOMIZE SLED — COMING SOON!"
+	get_tree().change_scene_to_file(GARAGE_SCENE)
+
+func _on_shop_pressed() -> void:
+	%ToastLabel.text = "ITEM SHOP IS LOCKED — COMING SOON!"
 	%ToastPill.visible = true
 	_toast_timer = 2.6
 

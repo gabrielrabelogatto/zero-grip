@@ -1,0 +1,599 @@
+[gd_scene load_steps=30 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/garage.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/models/sleds/aero_sled_v1.glb" id="2_sled"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/aurora_beacon.glb" id="3_beacon"]
+[ext_resource type="PackedScene" path="res://assets/models/environment/ice_crystal.glb" id="4_crystal"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Garage"]
+sky_top_color = Color(0.24, 0.08, 0.66, 1)
+sky_horizon_color = Color(0.14, 0.62, 0.96, 1)
+ground_bottom_color = Color(0.12, 0.05, 0.34, 1)
+ground_horizon_color = Color(0.96, 0.8, 0.28, 1)
+
+[sub_resource type="Sky" id="Sky_Garage"]
+sky_material = SubResource("SkyMat_Garage")
+
+[sub_resource type="Environment" id="Env_Garage"]
+background_mode = 2
+sky = SubResource("Sky_Garage")
+ambient_light_source = 3
+ambient_light_color = Color(0.8, 0.86, 1, 1)
+ambient_light_energy = 0.9
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.5
+glow_bloom = 0.12
+fog_enabled = true
+fog_light_color = Color(0.28, 0.48, 0.92, 1)
+fog_density = 0.015
+
+[sub_resource type="CylinderMesh" id="Mesh_Floor"]
+top_radius = 36.0
+bottom_radius = 36.0
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.18, 0.32, 0.72, 1)
+metallic = 0.2
+roughness = 0.14
+
+[sub_resource type="CylinderMesh" id="Mesh_RingOuter"]
+top_radius = 3.25
+bottom_radius = 3.55
+height = 0.22
+
+[sub_resource type="StandardMaterial3D" id="Mat_Purple"]
+albedo_color = Color(0.44, 0.16, 0.9, 1)
+roughness = 0.26
+
+[sub_resource type="CylinderMesh" id="Mesh_RingCyan"]
+top_radius = 2.75
+bottom_radius = 2.95
+height = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cyan"]
+albedo_color = Color(0.14, 0.78, 1, 1)
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="Mesh_RingYellow"]
+top_radius = 2.42
+bottom_radius = 2.5
+height = 0.36
+
+[sub_resource type="StandardMaterial3D" id="Mat_Yellow"]
+albedo_color = Color(1, 0.84, 0.18, 1)
+roughness = 0.18
+emission_enabled = true
+emission = Color(1, 0.82, 0.14, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="CylinderMesh" id="Mesh_TopIce"]
+top_radius = 2.25
+bottom_radius = 2.25
+height = 0.38
+
+[sub_resource type="StandardMaterial3D" id="Mat_Ice"]
+albedo_color = Color(0.86, 0.96, 1, 1)
+metallic = 0.12
+roughness = 0.08
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Panel"]
+bg_color = Color(0.15, 0.06, 0.38, 0.93)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(1, 0.84, 0.18, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+shadow_color = Color(0.05, 0.01, 0.18, 0.55)
+shadow_size = 18
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_PillInfo"]
+bg_color = Color(0.14, 0.06, 0.36, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.2, 0.84, 1, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnYellow"]
+bg_color = Color(1, 0.83, 0.16, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.24, 0.07, 0.54, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 14.0
+content_margin_right = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnYellowHover"]
+bg_color = Color(1, 0.9, 0.36, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.32, 0.12, 0.68, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 14.0
+content_margin_right = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnCyan"]
+bg_color = Color(0.1, 0.74, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.2, 0.06, 0.48, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnCyanHover"]
+bg_color = Color(0.26, 0.86, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.28, 0.1, 0.62, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnPurple"]
+bg_color = Color(0.38, 0.14, 0.78, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.68, 0.46, 1, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnPurpleHover"]
+bg_color = Color(0.5, 0.24, 0.94, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(1, 0.88, 0.26, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ShopLocked"]
+bg_color = Color(0.26, 0.16, 0.46, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(0.88, 0.72, 0.24, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 14.0
+content_margin_right = 14.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_TabIdle"]
+bg_color = Color(0.22, 0.1, 0.5, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.42, 0.24, 0.8, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_TabActive"]
+bg_color = Color(1, 0.84, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.16, 0.82, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Toast"]
+bg_color = Color(0.18, 0.07, 0.44, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(1, 0.85, 0.18, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="Garage" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Garage")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.84, -0.38, 0.39, 0, 0.72, 0.7, -0.54, -0.59, 0.6, 8, 14, 10)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="KeyLightCyan" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 3.0, 2.5)
+light_color = Color(0.18, 0.86, 1, 1)
+light_energy = 4.2
+omni_range = 16.0
+
+[node name="RimLightYellow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 2.8, -2.5)
+light_color = Color(1, 0.85, 0.24, 1)
+light_energy = 3.8
+omni_range = 15.0
+
+[node name="CameraRig" type="Node3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.95, 0)
+
+[node name="GarageCamera" type="Camera3D" parent="CameraRig"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0.955, 0.295, 0, -0.295, 0.955, 0, 1.45, 5.2)
+fov = 46.0
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_Floor")
+
+[node name="RingOuter" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("Mesh_RingOuter")
+surface_material_override/0 = SubResource("Mat_Purple")
+
+[node name="RingCyan" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = SubResource("Mesh_RingCyan")
+surface_material_override/0 = SubResource("Mat_Cyan")
+
+[node name="RingYellow" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = SubResource("Mesh_RingYellow")
+surface_material_override/0 = SubResource("Mat_Yellow")
+
+[node name="TopIce" type="MeshInstance3D" parent="Stage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19, 0)
+mesh = SubResource("Mesh_TopIce")
+surface_material_override/0 = SubResource("Mat_Ice")
+
+[node name="SledTurntable" type="Node3D" parent="Stage"]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="SledVisuals" type="Node3D" parent="Stage/SledTurntable"]
+
+[node name="AeroSledModel" parent="Stage/SledTurntable/SledVisuals" instance=ExtResource("2_sled")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="ThrusterLight" type="OmniLight3D" parent="Stage/SledTurntable/SledVisuals"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 1.55)
+light_color = Color(0.15, 0.88, 1, 1)
+light_energy = 2.8
+omni_range = 4.5
+
+[node name="BeaconLeft" parent="Stage" instance=ExtResource("3_beacon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, -9.5)
+
+[node name="BeaconRight" parent="Stage" instance=ExtResource("3_beacon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.0, 0, -9.5)
+
+[node name="CrystalBG" parent="Stage" instance=ExtResource("4_crystal")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 6.0, 0, -6.5)
+
+[node name="GarageUI" type="CanvasLayer" parent="."]
+
+[node name="UIRoot" type="Control" parent="GarageUI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LeftInventoryPanel" type="PanelContainer" parent="GarageUI/UIRoot"]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 22.0
+offset_right = 472.0
+offset_bottom = -22.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_Panel")
+
+[node name="VBox" type="VBoxContainer" parent="GarageUI/UIRoot/LeftInventoryPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleVBox" type="VBoxContainer" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="TitleLbl" type="Label" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/HeaderRow/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.22, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.04, 0.42, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 28
+text = "GARAGE"
+
+[node name="SubLbl" type="Label" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/HeaderRow/TitleVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "BASIC INVENTORY  •  COSMETIC ONLY"
+
+[node name="BtnBack" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/HeaderRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 40)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_BtnPurple")
+theme_override_styles/hover = SubResource("StyleBox_BtnPurpleHover")
+theme_override_styles/pressed = SubResource("StyleBox_BtnPurple")
+text = "< LOBBY"
+
+[node name="TabsGrid" type="GridContainer" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="TabBody" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/TabsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_TabActive")
+theme_override_styles/hover = SubResource("StyleBox_TabActive")
+text = "BODY"
+
+[node name="TabPaint" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/TabsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_TabIdle")
+theme_override_styles/hover = SubResource("StyleBox_TabActive")
+text = "PAINT"
+
+[node name="TabHats" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/TabsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_TabIdle")
+theme_override_styles/hover = SubResource("StyleBox_TabActive")
+text = "HATS"
+
+[node name="TabAntenna" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/TabsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_TabIdle")
+theme_override_styles/hover = SubResource("StyleBox_TabActive")
+text = "ANTENNA"
+
+[node name="TabBoost" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/TabsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_TabIdle")
+theme_override_styles/hover = SubResource("StyleBox_TabActive")
+text = "BOOST"
+
+[node name="TabBlades" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/TabsGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBox_TabIdle")
+theme_override_styles/hover = SubResource("StyleBox_TabActive")
+text = "BLADES"
+
+[node name="CategoryHeader" type="Label" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "CHASSIS BODIES  (2 / 3 UNLOCKED)"
+
+[node name="ItemsScroll" type="ScrollContainer" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemsGrid" type="GridContainer" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/ItemsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="FooterActions" type="HBoxContainer" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BtnRandomize" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/FooterActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_BtnCyan")
+theme_override_styles/hover = SubResource("StyleBox_BtnCyanHover")
+theme_override_styles/pressed = SubResource("StyleBox_BtnCyan")
+text = "RANDOMIZE"
+
+[node name="BtnResetBasic" type="Button" parent="GarageUI/UIRoot/LeftInventoryPanel/VBox/FooterActions"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_BtnPurple")
+theme_override_styles/hover = SubResource("StyleBox_BtnPurpleHover")
+theme_override_styles/pressed = SubResource("StyleBox_BtnPurple")
+text = "RESET BASIC"
+
+[node name="TopRightControls" type="HBoxContainer" parent="GarageUI/UIRoot"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="BtnShopLocked" type="Button" parent="GarageUI/UIRoot/TopRightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.42, 0.9)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_ShopLocked")
+theme_override_styles/hover = SubResource("StyleBox_ShopLocked")
+theme_override_styles/pressed = SubResource("StyleBox_ShopLocked")
+text = "SHOP  [LOCKED]"
+
+[node name="BtnPlayFromGarage" type="Button" parent="GarageUI/UIRoot/TopRightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.2, 0.05, 0.46, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBox_BtnYellow")
+theme_override_styles/hover = SubResource("StyleBox_BtnYellowHover")
+theme_override_styles/pressed = SubResource("StyleBox_BtnYellow")
+text = "RACE"
+
+[node name="BottomRightHud" type="VBoxContainer" parent="GarageUI/UIRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -520.0
+offset_top = -124.0
+offset_right = -24.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="ToastPill" type="PanelContainer" parent="GarageUI/UIRoot/BottomRightHud"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/panel = SubResource("StyleBox_Toast")
+
+[node name="ToastLabel" type="Label" parent="GarageUI/UIRoot/BottomRightHud/ToastPill"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.36, 1)
+theme_override_font_sizes/font_size = 14
+text = "ITEM SHOP IS LOCKED — COMING SOON!"
+
+[node name="EquippedBar" type="PanelContainer" parent="GarageUI/UIRoot/BottomRightHud"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_styles/panel = SubResource("StyleBox_PillInfo")
+
+[node name="EquippedSummary" type="Label" parent="GarageUI/UIRoot/BottomRightHud/EquippedBar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "AERO-SLED V1  •  ARCTIC CYAN  •  NO HAT  |  DRAG TO ROTATE 360°"
