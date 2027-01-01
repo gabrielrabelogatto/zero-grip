@@ -1,9 +1,10 @@
 class_name GarageProfile
 extends RefCounted
 
-## Persistent Rocket League-style basic cosmetic inventory & profile (zero stat mods).
+## Persistent Rocket League-style basic cosmetic inventory (100% Sculta 3D .glb assets, zero stat mods).
 
 const SAVE_PATH: String = "user://garage_profile.json"
+const BOOST_PLUME_SCENE: String = "res://assets/models/cosmetics/boost_plume.glb"
 
 const MODELS: Dictionary = {
 	"v1": {
@@ -91,42 +92,56 @@ const PAINTS: Dictionary = {
 const TOPPERS: Dictionary = {
 	"none": {
 		"label": "NO HAT",
+		"scene": "",
+		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.42, 0.34, 0.62),
 	},
 	"royal_crown": {
 		"label": "ROYAL CROWN",
+		"scene": "res://assets/models/cosmetics/hat_royal_crown.glb",
+		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(1.0, 0.84, 0.16),
 	},
 	"propeller_cap": {
 		"label": "PROPELLER CAP",
+		"scene": "res://assets/models/cosmetics/hat_propeller_cap.glb",
+		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.18, 0.82, 1.0),
 	},
 	"party_cone": {
 		"label": "PARTY HAT",
+		"scene": "res://assets/models/cosmetics/hat_party_cone.glb",
+		"scale": 1.0,
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.72, 0.28, 1.0),
 	},
 	"ice_crystal": {
 		"label": "CRYO CRYSTAL",
+		"scene": "res://assets/models/environment/ice_crystal.glb",
+		"scale": 0.22,
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.4, 0.95, 1.0),
 	},
 	"traffic_cone": {
 		"label": "TRAFFIC CONE",
+		"scene": "",
+		"scale": 1.0,
 		"rarity": "SHOP",
 		"unlocked": false,
 		"swatch": Color(1.0, 0.48, 0.1),
 	},
 	"angel_halo": {
 		"label": "GOLDEN HALO",
+		"scene": "",
+		"scale": 1.0,
 		"rarity": "SHOP",
 		"unlocked": false,
 		"swatch": Color(1.0, 0.92, 0.38),
@@ -136,30 +151,35 @@ const TOPPERS: Dictionary = {
 const ANTENNAS: Dictionary = {
 	"none": {
 		"label": "NO ANTENNA",
+		"scene": "",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.42, 0.34, 0.62),
 	},
 	"star_wand": {
 		"label": "STAR WAND",
+		"scene": "res://assets/models/cosmetics/antenna_star_wand.glb",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(1.0, 0.86, 0.18),
 	},
 	"cryo_orb": {
 		"label": "CRYO ORB",
+		"scene": "res://assets/models/cosmetics/antenna_cryo_orb.glb",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.16, 0.88, 1.0),
 	},
 	"flag_banner": {
 		"label": "RACING PENNANT",
+		"scene": "res://assets/models/cosmetics/antenna_pennant.glb",
 		"rarity": "BASIC",
 		"unlocked": true,
 		"swatch": Color(0.62, 0.26, 1.0),
 	},
 	"bolt_beacon": {
 		"label": "LIGHTNING ROD",
+		"scene": "",
 		"rarity": "SHOP",
 		"unlocked": false,
 		"swatch": Color(1.0, 0.78, 0.16),
@@ -307,7 +327,6 @@ static func apply_cosmetics(
 	if visuals == null:
 		return
 
-	# Resolve optional cosmetic slots from saved profile if omitted by legacy callers
 	if topper_id == "" or antenna_id == "" or boost_id == "" or blades_id == "":
 		var saved: Dictionary = load_profile()
 		if topper_id == "":
@@ -319,7 +338,7 @@ static func apply_cosmetics(
 		if blades_id == "":
 			blades_id = str(saved.get("blades_id", "frost_steel"))
 
-	# 1. Swap chassis model
+	# 1. Swap Sculta 3D chassis model
 	var model_key: String = model_id if MODELS.has(model_id) and bool(MODELS[model_id].get("unlocked", false)) else "v1"
 	var existing_model: Node = visuals.get_node_or_null("AeroSledModel")
 	var target_scene_path: String = MODELS[model_key]["scene"]
@@ -356,7 +375,7 @@ static func apply_cosmetics(
 	if thruster != null:
 		thruster.light_color = boost_col
 
-	# 4. Rebuild 3D Cosmetic Attachments (Toppers / Hats + Antennas + Boost Flame Preview)
+	# 4. Rebuild Sculta 3D Cosmetic Attachments (100% .glb models, zero Godot primitives)
 	var old_attach: Node = visuals.get_node_or_null("CosmeticAttachments")
 	if old_attach != null:
 		visuals.remove_child(old_attach)
@@ -366,198 +385,78 @@ static func apply_cosmetics(
 	attach_root.name = "CosmeticAttachments"
 	visuals.add_child(attach_root)
 
-	_build_topper(attach_root, topper_id)
-	_build_antenna(attach_root, antenna_id)
-	_build_boost_emitter(attach_root, boost_col)
+	_mount_sculta_topper(attach_root, topper_id)
+	_mount_sculta_antenna(attach_root, antenna_id)
+	_mount_sculta_boost_plume(attach_root, boost_col)
 
 
-static func _make_mat(col: Color, roughness: float = 0.28, metallic: float = 0.15, emissive_energy: float = 0.0) -> StandardMaterial3D:
-	var mat: StandardMaterial3D = StandardMaterial3D.new()
-	mat.albedo_color = col
-	mat.roughness = roughness
-	mat.metallic = metallic
-	if emissive_energy > 0.0:
-		mat.emission_enabled = true
-		mat.emission = col
-		mat.emission_energy_multiplier = emissive_energy
-	return mat
-
-
-static func _build_topper(root: Node3D, topper_id: String) -> void:
+static func _mount_sculta_topper(root: Node3D, topper_id: String) -> void:
 	if topper_id == "none" or not TOPPERS.has(topper_id):
 		return
-	var mount: Node3D = Node3D.new()
-	mount.name = "TopperMount"
-	mount.position = Vector3(0.0, 0.72, 0.05)
-	root.add_child(mount)
-
-	if topper_id == "royal_crown":
-		var gold_mat: StandardMaterial3D = _make_mat(Color(1.0, 0.84, 0.16), 0.18, 0.75, 0.25)
-		var gem_mat: StandardMaterial3D = _make_mat(Color(0.18, 0.9, 1.0), 0.12, 0.2, 1.2)
-		var band: MeshInstance3D = MeshInstance3D.new()
-		var band_mesh: CylinderMesh = CylinderMesh.new()
-		band_mesh.top_radius = 0.24
-		band_mesh.bottom_radius = 0.21
-		band_mesh.height = 0.12
-		band.mesh = band_mesh
-		band.material_override = gold_mat
-		band.position = Vector3(0.0, 0.06, 0.0)
-		mount.add_child(band)
-
-		for i in range(5):
-			var ang: float = float(i) * (TAU / 5.0)
-			var spike: MeshInstance3D = MeshInstance3D.new()
-			var sm: CylinderMesh = CylinderMesh.new()
-			sm.top_radius = 0.015
-			sm.bottom_radius = 0.055
-			sm.height = 0.16
-			spike.mesh = sm
-			spike.material_override = gold_mat
-			spike.position = Vector3(sin(ang) * 0.19, 0.18, cos(ang) * 0.19)
-			mount.add_child(spike)
-
-			var orb: MeshInstance3D = MeshInstance3D.new()
-			var om: SphereMesh = SphereMesh.new()
-			om.radius = 0.032
-			om.height = 0.064
-			orb.mesh = om
-			orb.material_override = gem_mat
-			orb.position = Vector3(sin(ang) * 0.19, 0.27, cos(ang) * 0.19)
-			mount.add_child(orb)
-
-	elif topper_id == "propeller_cap":
-		var cap_mat: StandardMaterial3D = _make_mat(Color(0.48, 0.18, 0.94), 0.35, 0.05)
-		var brim_mat: StandardMaterial3D = _make_mat(Color(0.14, 0.82, 1.0), 0.3, 0.05)
-		var prop_mat: StandardMaterial3D = _make_mat(Color(1.0, 0.84, 0.16), 0.2, 0.3, 0.2)
-
-		var dome: MeshInstance3D = MeshInstance3D.new()
-		var dm: SphereMesh = SphereMesh.new()
-		dm.radius = 0.24
-		dm.height = 0.34
-		dome.mesh = dm
-		dome.material_override = cap_mat
-		dome.position = Vector3(0.0, 0.06, 0.0)
-		mount.add_child(dome)
-
-		var brim: MeshInstance3D = MeshInstance3D.new()
-		var bm: BoxMesh = BoxMesh.new()
-		bm.size = Vector3(0.34, 0.04, 0.24)
-		brim.mesh = bm
-		brim.material_override = brim_mat
-		brim.position = Vector3(0.0, 0.03, -0.2)
-		mount.add_child(brim)
-
-		var spinner: Node3D = Node3D.new()
-		spinner.name = "SpinPropeller"
-		spinner.position = Vector3(0.0, 0.26, 0.0)
-		mount.add_child(spinner)
-
-		var blade1: MeshInstance3D = MeshInstance3D.new()
-		var b1m: BoxMesh = BoxMesh.new()
-		b1m.size = Vector3(0.48, 0.025, 0.08)
-		blade1.mesh = b1m
-		blade1.material_override = prop_mat
-		spinner.add_child(blade1)
-
-		var blade2: MeshInstance3D = MeshInstance3D.new()
-		var b2m: BoxMesh = BoxMesh.new()
-		b2m.size = Vector3(0.08, 0.025, 0.48)
-		blade2.mesh = b2m
-		blade2.material_override = brim_mat
-		spinner.add_child(blade2)
-
-	elif topper_id == "party_cone":
-		var cone_mat: StandardMaterial3D = _make_mat(Color(0.58, 0.2, 0.96), 0.25, 0.1)
-		var pom_mat: StandardMaterial3D = _make_mat(Color(1.0, 0.86, 0.18), 0.2, 0.1, 0.6)
-		var cone: MeshInstance3D = MeshInstance3D.new()
-		var cm: CylinderMesh = CylinderMesh.new()
-		cm.top_radius = 0.02
-		cm.bottom_radius = 0.22
-		cm.height = 0.42
-		cone.mesh = cm
-		cone.material_override = cone_mat
-		cone.position = Vector3(0.0, 0.21, 0.0)
-		mount.add_child(cone)
-
-		var pom: MeshInstance3D = MeshInstance3D.new()
-		var pm: SphereMesh = SphereMesh.new()
-		pm.radius = 0.075
-		pm.height = 0.15
-		pom.mesh = pm
-		pom.material_override = pom_mat
-		pom.position = Vector3(0.0, 0.44, 0.0)
-		mount.add_child(pom)
-
-	elif topper_id == "ice_crystal":
-		var packed: PackedScene = load("res://assets/models/environment/ice_crystal.glb") as PackedScene
-		if packed != null:
-			var inst: Node3D = packed.instantiate() as Node3D
-			if inst != null:
-				inst.scale = Vector3(0.22, 0.22, 0.22)
-				inst.position = Vector3(0.0, 0.04, 0.0)
-				mount.add_child(inst)
+	var scene_path: String = str(TOPPERS[topper_id].get("scene", ""))
+	if scene_path == "":
+		return
+	var packed: PackedScene = load(scene_path) as PackedScene
+	if packed == null:
+		return
+	var inst: Node3D = packed.instantiate() as Node3D
+	if inst == null:
+		return
+	inst.name = "TopperModel"
+	var sc: float = float(TOPPERS[topper_id].get("scale", 1.0))
+	inst.scale = Vector3(sc, sc, sc)
+	inst.position = Vector3(0.0, 0.56, -0.06)
+	inst.rotation = Vector3(0.0, PI, 0.0)
+	root.add_child(inst)
 
 
-static func _build_antenna(root: Node3D, antenna_id: String) -> void:
+static func _mount_sculta_antenna(root: Node3D, antenna_id: String) -> void:
 	if antenna_id == "none" or not ANTENNAS.has(antenna_id):
 		return
-	var mount: Node3D = Node3D.new()
-	mount.name = "AntennaMount"
-	mount.position = Vector3(-0.36, 0.42, 1.02)
-	root.add_child(mount)
-
-	var pole_mat: StandardMaterial3D = _make_mat(Color(0.84, 0.9, 0.98), 0.2, 0.75)
-	var pole: MeshInstance3D = MeshInstance3D.new()
-	var pm: CylinderMesh = CylinderMesh.new()
-	pm.top_radius = 0.014
-	pm.bottom_radius = 0.022
-	pm.height = 0.82
-	pole.mesh = pm
-	pole.material_override = pole_mat
-	pole.position = Vector3(0.0, 0.41, 0.0)
-	mount.add_child(pole)
-
-	if antenna_id == "star_wand":
-		var star: MeshInstance3D = MeshInstance3D.new()
-		var sm: BoxMesh = BoxMesh.new()
-		sm.size = Vector3(0.16, 0.16, 0.16)
-		star.mesh = sm
-		star.rotation = Vector3(0.78, 0.78, 0.0)
-		star.material_override = _make_mat(Color(1.0, 0.86, 0.16), 0.15, 0.4, 1.1)
-		star.position = Vector3(0.0, 0.88, 0.0)
-		mount.add_child(star)
-	elif antenna_id == "cryo_orb":
-		var orb: MeshInstance3D = MeshInstance3D.new()
-		var om: SphereMesh = SphereMesh.new()
-		om.radius = 0.1
-		om.height = 0.2
-		orb.mesh = om
-		orb.material_override = _make_mat(Color(0.16, 0.9, 1.0), 0.1, 0.2, 1.4)
-		orb.position = Vector3(0.0, 0.88, 0.0)
-		mount.add_child(orb)
-	elif antenna_id == "flag_banner":
-		var flag: MeshInstance3D = MeshInstance3D.new()
-		var fm: BoxMesh = BoxMesh.new()
-		fm.size = Vector3(0.025, 0.18, 0.34)
-		flag.mesh = fm
-		flag.material_override = _make_mat(Color(0.6, 0.22, 1.0), 0.3, 0.1, 0.45)
-		flag.position = Vector3(0.0, 0.74, 0.17)
-		mount.add_child(flag)
+	var scene_path: String = str(ANTENNAS[antenna_id].get("scene", ""))
+	if scene_path == "":
+		return
+	var packed: PackedScene = load(scene_path) as PackedScene
+	if packed == null:
+		return
+	var inst: Node3D = packed.instantiate() as Node3D
+	if inst == null:
+		return
+	inst.name = "AntennaModel"
+	inst.position = Vector3(-0.36, 0.42, 0.98)
+	inst.rotation = Vector3(0.0, PI, 0.0)
+	root.add_child(inst)
 
 
-static func _build_boost_emitter(root: Node3D, boost_col: Color) -> void:
-	var flame: MeshInstance3D = MeshInstance3D.new()
-	flame.name = "BoostPreviewFlame"
-	var cm: CylinderMesh = CylinderMesh.new()
-	cm.top_radius = 0.16
-	cm.bottom_radius = 0.02
-	cm.height = 0.85
-	flame.mesh = cm
-	flame.rotation = Vector3(PI * 0.5, 0.0, 0.0)
-	flame.position = Vector3(0.0, 0.36, 1.75)
-	flame.material_override = _make_mat(boost_col, 0.1, 0.0, 2.2)
-	flame.visible = false
-	root.add_child(flame)
+static func _mount_sculta_boost_plume(root: Node3D, boost_col: Color) -> void:
+	var packed: PackedScene = load(BOOST_PLUME_SCENE) as PackedScene
+	if packed == null:
+		return
+	var inst: Node3D = packed.instantiate() as Node3D
+	if inst == null:
+		return
+	inst.name = "BoostPreviewFlame"
+	inst.position = Vector3(0.0, 0.30, 1.24)
+	inst.visible = false
+	root.add_child(inst)
+	_tint_emissive_recursive(inst, boost_col)
+
+
+static func _tint_emissive_recursive(node: Node, col: Color) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh != null:
+			for s in range(mi.mesh.get_surface_count()):
+				var mat: Material = mi.get_active_material(s)
+				if mat is StandardMaterial3D:
+					var dup: StandardMaterial3D = (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+					dup.albedo_color = col
+					dup.emission_enabled = true
+					dup.emission = col
+					dup.emission_energy_multiplier = 2.6
+					mi.set_surface_override_material(s, dup)
+	for child in node.get_children():
+		_tint_emissive_recursive(child, col)
 
 
 static func _tint_meshes_recursive(

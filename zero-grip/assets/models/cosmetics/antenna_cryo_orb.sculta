@@ -1,0 +1,20 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - COSMETIC ANTENNA: CRYO ORB
+# ==============================================================================
+
+# 1. Base e haste em titanio escuro
+mast = cyl(0.048, 0.06, segs=16, z0=0.0)
+  | add(cyl(0.016, 0.72, segs=14, z0=0.06))
+  | mat("antenna_dark", color=(0.22, 0.24, 0.34), metallic=0.82, roughness=0.26)
+
+# 2. Aneis giroscopicos duplos ao redor do nucleo
+gyro_rings = (cyl(0.15, 0.022, segs=24, at=(0.0, 0.0, 0.0)) | cut(cyl(0.125, 0.06, segs=24, at=(0.0, 0.0, 0.0))) | rot(38, 0, 0) | move(0.0, 0.0, 0.88))
+  | add(cyl(0.15, 0.022, segs=24, at=(0.0, 0.0, 0.0)) | cut(cyl(0.125, 0.06, segs=24, at=(0.0, 0.0, 0.0))) | rot(-38, 0, 60) | move(0.0, 0.0, 0.88))
+  | mat("gyro_purple", color=(0.56, 0.24, 0.96), metallic=0.65, roughness=0.22)
+
+# 3. Nucleo criogenico luminoso
+cryo_core = sphere(0.088, at=(0.0, 0.0, 0.88))
+  | mat("cryo_orb_glow", color=(0.16, 0.92, 1.0), metallic=0.05, roughness=0.08, emissive=(0.14, 0.90, 1.0), emissive_strength=2.4)
+

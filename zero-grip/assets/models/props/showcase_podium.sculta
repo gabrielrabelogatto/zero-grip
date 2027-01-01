@@ -1,0 +1,48 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - SHOWCASE PODIUM (Championship 3D Lobby & Garage Turntable)
+# Coordinate system: X/Y = horizontal, Z = up (z0 = 0.0)
+# ==============================================================================
+
+# 1. Base estrutural escura octogonal/chanfrada
+base_dark = cyl(3.45, 0.14, segs=32, z0=0.0)
+  | add(cyl(3.15, 0.08, segs=32, z0=0.14))
+  | mat("podium_carbon", color=(0.11, 0.08, 0.22), metallic=0.65, roughness=0.34)
+
+# 2. Anel intermediario roxo anodizado
+purple_ring = cyl(2.96, 0.09, segs=32, z0=0.18)
+  | cut(cyl(2.62, 0.14, segs=32, z0=0.16))
+  | mat("podium_purple", color=(0.42, 0.16, 0.88), metallic=0.45, roughness=0.26)
+
+# 3. Aro de energia ciano luminoso
+cyan_ring = cyl(2.64, 0.06, segs=32, z0=0.23)
+  | cut(cyl(2.46, 0.12, segs=32, z0=0.20))
+  | mat("podium_cyan_glow", color=(0.15, 0.88, 1.0), metallic=0.10, roughness=0.15, emissive=(0.12, 0.86, 1.0), emissive_strength=2.20)
+
+# 4. Borda interna dourada brilhante
+gold_ring = cyl(2.45, 0.05, segs=32, z0=0.26)
+  | cut(cyl(2.30, 0.10, segs=32, z0=0.24))
+  | mat("podium_gold", color=(1.0, 0.84, 0.20), metallic=0.82, roughness=0.20, emissive=(1.0, 0.78, 0.14), emissive_strength=0.65)
+
+# 5. Plataforma central de gelo espelhado
+ice_deck = cyl(2.31, 0.29, segs=32, z0=0.0)
+  | mat("podium_ice", color=(0.76, 0.92, 1.0), metallic=0.18, roughness=0.08)
+
+# 6. 8 nervuras estruturais radiais de titanio + 4 projetores de chao
+ribs = box(0.24, 0.62, 0.18, z0=0.0) | move(0.0, 3.08, 0.0)
+  | add(box(0.24, 0.62, 0.18, z0=0.0) | move(0.0, -3.08, 0.0))
+  | add(box(0.62, 0.24, 0.18, z0=0.0) | move(3.08, 0.0, 0.0))
+  | add(box(0.62, 0.24, 0.18, z0=0.0) | move(-3.08, 0.0, 0.0))
+  | add(box(0.22, 0.56, 0.16, z0=0.0) | move(0.0, 3.05, 0.0) | rot(0, 0, 45))
+  | add(box(0.22, 0.56, 0.16, z0=0.0) | move(0.0, 3.05, 0.0) | rot(0, 0, 135))
+  | add(box(0.22, 0.56, 0.16, z0=0.0) | move(0.0, 3.05, 0.0) | rot(0, 0, 225))
+  | add(box(0.22, 0.56, 0.16, z0=0.0) | move(0.0, 3.05, 0.0) | rot(0, 0, 315))
+  | mat("podium_titanium", color=(0.24, 0.24, 0.36), metallic=0.80, roughness=0.28)
+
+spot_lenses = box(0.16, 0.12, 0.05, at=(0.0, 3.22, 0.19))
+  | add(box(0.16, 0.12, 0.05, at=(0.0, -3.22, 0.19)))
+  | add(box(0.12, 0.16, 0.05, at=(3.22, 0.0, 0.19)))
+  | add(box(0.12, 0.16, 0.05, at=(-3.22, 0.0, 0.19)))
+  | mat("spot_glow", color=(1.0, 0.90, 0.35), metallic=0.0, roughness=0.1, emissive=(1.0, 0.88, 0.28), emissive_strength=2.5)
+

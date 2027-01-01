@@ -1,0 +1,23 @@
+units("m")
+
+# ==============================================================================
+# ZERO GRIP - COSMETIC ANTENNA: RACING PENNANT
+# ==============================================================================
+
+# 1. Haste metalica + esfera dourada no topo
+mast = cyl(0.048, 0.06, segs=16, z0=0.0)
+  | add(cyl(0.016, 0.84, segs=14, z0=0.06))
+  | mat("pennant_pole", color=(0.82, 0.88, 0.96), metallic=0.88, roughness=0.18)
+
+finial = sphere(0.036, at=(0.0, 0.0, 0.92))
+  | mat("pennant_gold", color=(1.0, 0.84, 0.18), metallic=0.80, roughness=0.20, emissive=(0.9, 0.72, 0.1), emissive_strength=0.45)
+
+# 2. Bandeira triangular estilizada em camadas (roxo + faixa ciano)
+flag_purple = box(0.022, 0.14, 0.22, at=(0.0, 0.08, 0.76))
+  | add(box(0.022, 0.14, 0.16, at=(0.0, 0.20, 0.76)))
+  | add(box(0.022, 0.12, 0.09, at=(0.0, 0.31, 0.76)))
+  | mat("flag_purple", color=(0.48, 0.16, 0.92), metallic=0.15, roughness=0.35)
+
+flag_stripe = box(0.028, 0.30, 0.045, at=(0.0, 0.16, 0.76))
+  | mat("flag_cyan", color=(0.16, 0.90, 1.0), metallic=0.10, roughness=0.20, emissive=(0.14, 0.86, 1.0), emissive_strength=1.4)
+

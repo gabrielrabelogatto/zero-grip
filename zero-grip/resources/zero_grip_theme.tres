@@ -1,0 +1,28 @@
+[gd_resource type="Theme" load_steps=4 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/display.ttf" id="1_font"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SliderTrack"]
+bg_color = Color(1, 1, 1, 0.12)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SliderFill"]
+bg_color = Color(0.14, 0.86, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 15
+HSlider/styles/grabber_area = SubResource("StyleBox_SliderFill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBox_SliderFill")
+HSlider/styles/slider = SubResource("StyleBox_SliderTrack")

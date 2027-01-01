@@ -62,12 +62,12 @@ func _process(delta: float) -> void:
 	_time += delta
 	# Smooth 3D turntable showcase for the player's Aero-Sled
 	var turntable: Node3D = %SledTurntable
-	turntable.rotation.y += delta * 0.48
-	turntable.position.y = 0.54 + sin(_time * 2.2) * 0.055
+	turntable.rotation.y += delta * 0.44
+	turntable.position.y = 0.34 + sin(_time * 2.2) * 0.032
 
-	var prop: Node3D = turntable.find_child("SpinPropeller", true, false) as Node3D
+	var prop: Node3D = turntable.find_child("prop_blades", true, false) as Node3D
 	if prop != null:
-		prop.rotation.y += delta * 11.0
+		prop.rotation.y += delta * 10.0
 
 	# Subtle mouse parallax on the lobby camera
 	var vp_size: Vector2 = get_viewport().get_visible_rect().size
